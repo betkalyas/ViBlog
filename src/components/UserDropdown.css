@@ -1,0 +1,38 @@
+.user-dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--neutral-100);
+  transition: all var(--transition-fast);
+}
+
+.user-dropdown-button:hover {
+  background-color: var(--neutral-200);
+}
+
+.user-info {
+  padding: 8px 12px;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-role {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.ant-dropdown-menu-item-disabled {
+  cursor: default !important;
+}
+
+.ant-dropdown-menu-item-disabled:hover {
+  background-color: transparent !important;
+}

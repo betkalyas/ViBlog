@@ -233,3 +233,16 @@ p {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--neutral-400);
 }
+
+/* App Wrapper */
+.app-wrapper {
+  position: relative;
+}
+
+/* Admin Login Button */
+.admin-login-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+}

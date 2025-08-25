@@ -1,0 +1,36 @@
+.admin-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px 20px;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.admin-toolbar .ant-space {
+  display: flex;
+  align-items: center;
+}
+
+.admin-toolbar .ant-btn {
+  color: white;
+  border-color: white;
+}
+
+.admin-toolbar .ant-btn:hover {
+  color: #1890ff;
+  border-color: #1890ff;
+}
+
+.admin-toolbar .ant-switch {
+  background: #bfbfbf;
+}
+
+.admin-toolbar .ant-switch-checked {
+  background: #1890ff;
+}

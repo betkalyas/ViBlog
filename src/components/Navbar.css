@@ -1,7 +1,14 @@
+.navbar-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
 .navbar-menu {
   background: transparent !important;
   border: none !important;
-  width: 100%;
+  flex: 1;
 }
 
 .navbar-menu .ant-menu-item {
@@ -21,4 +28,12 @@
 
 .navbar-menu .ant-menu-item-selected::after {
   border-bottom: 2px solid var(--primary-500) !important;
+}
+
+.navbar-user {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
 }

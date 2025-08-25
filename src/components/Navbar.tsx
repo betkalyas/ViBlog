@@ -1,4 +1,5 @@
 import { Menu } from 'antd';
+import UserDropdown from './UserDropdown';
 import './Navbar.css';
 
 const menuItems = [
@@ -30,13 +31,18 @@ const Navbar = () => {
   };
 
   return (
-    <Menu 
-      mode="horizontal" 
-      defaultSelectedKeys={['1']} 
-      items={menuItems} 
-      className="navbar-menu"
-      onClick={handleMenuClick}
-    />
+    <div className="navbar-container">
+      <Menu 
+        mode="horizontal" 
+        defaultSelectedKeys={['1']} 
+        items={menuItems} 
+        className="navbar-menu"
+        onClick={handleMenuClick}
+      />
+      <div className="navbar-user">
+        <UserDropdown />
+      </div>
+    </div>
   );
 };
 
