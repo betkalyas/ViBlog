@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --background-color: #ecf0f1;
+  --text-color: #2c3e50;
+  --header-color: #ffffff;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.ant-layout-header {
+  background-color: var(--primary-color) !important;
+}
+
+.ant-menu-dark {
+  background-color: var(--primary-color) !important;
+}
+
+.ant-layout-footer {
+  background-color: var(--background-color) !important;
+}
+
+.ant-typography {
+  color: var(--text-color) !important;
+}
+
+.ant-card {
+  background-color: var(--header-color) !important;
+}
