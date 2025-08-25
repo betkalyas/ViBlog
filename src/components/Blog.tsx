@@ -37,7 +37,7 @@ const blogPosts = [
 
 const Blog = () => {
   return (
-    <div className="blog-section">
+    <div className="blog-section" id="blog-section">
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="blog-content">

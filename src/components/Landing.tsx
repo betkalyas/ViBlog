@@ -6,7 +6,7 @@ const { Title, Paragraph } = Typography;
 
 const Landing = () => {
   return (
-    <div className="landing-section">
+    <div className="landing-section" id="landing-section">
       <div className="landing-content">
         <Row justify="center" align="middle">
           <Col xs={22} sm={20} md={16} lg={12}>

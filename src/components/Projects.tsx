@@ -38,7 +38,7 @@ const projects = [
 
 const Projects = () => {
   return (
-    <div className="projects-section">
+    <div className="projects-section" id="projects-section">
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="projects-content">

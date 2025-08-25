@@ -10,12 +10,32 @@ const menuItems = [
 ];
 
 const Navbar = () => {
+  const handleMenuClick = (e: { key: string }) => {
+    // Map menu keys to section IDs
+    const sectionMap: { [key: string]: string } = {
+      '1': 'landing-section',
+      '2': 'about-section',
+      '3': 'education-section',
+      '4': 'projects-section',
+      '5': 'blog-section',
+    };
+
+    const targetId = sectionMap[e.key];
+    if (targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <Menu 
       mode="horizontal" 
       defaultSelectedKeys={['1']} 
       items={menuItems} 
       className="navbar-menu"
+      onClick={handleMenuClick}
     />
   );
 };

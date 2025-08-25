@@ -6,7 +6,7 @@ const { Title, Paragraph } = Typography;
 
 const About = () => {
   return (
-    <div className="about-section">
+    <div className="about-section" id="about-section">
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="about-content">

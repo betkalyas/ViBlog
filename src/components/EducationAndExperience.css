@@ -131,3 +131,36 @@
     font-size: 1.1rem;
   }
 }
+
+/* For small screens, adjust timeline to be more compact */
+@media (max-width: 576px) {
+  .education-timeline .ant-timeline-item {
+    padding-bottom: var(--spacing-lg);
+  }
+  
+  .education-timeline .ant-timeline-item-content {
+    margin-left: calc(var(--spacing-md) + 4px);
+    padding: var(--spacing-sm);
+  }
+  
+  .timeline-header {
+    gap: var(--spacing-xs);
+  }
+  
+  .timeline-title {
+    font-size: 1rem;
+  }
+  
+  .timeline-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .timeline-date {
+    font-size: 0.85rem;
+    gap: var(--spacing-xs);
+  }
+  
+  .timeline-description {
+    font-size: 0.9rem;
+  }
+}

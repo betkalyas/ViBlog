@@ -70,7 +70,7 @@ const timelineItems = [
 
 const EducationAndExperience = () => {
   return (
-    <div className="education-section">
+    <div className="education-section" id="education-section">
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="education-content">
@@ -78,7 +78,7 @@ const EducationAndExperience = () => {
             <Timeline 
               items={timelineItems} 
               className="education-timeline"
-              mode="alternate"
+              mode="left"
             />
           </div>
         </Col>
