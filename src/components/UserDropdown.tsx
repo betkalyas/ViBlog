@@ -1,6 +1,6 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Dropdown, Button, Avatar, message } from 'antd';
-import { UserOutlined, LogoutOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
+import { UserOutlined, LogoutOutlined, EditOutlined, EyeOutlined, GoogleOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import './UserDropdown.css';
 
@@ -11,7 +11,14 @@ const UserDropdown: React.FC = () => {
     throw new Error('UserDropdown must be used within an AdminProvider');
   }
 
-  const { user, isAdmin, isEditor, loginWithGoogle, logout, enablePreview, disablePreview, isPreviewMode } = adminContext;
+  const { user, isAdmin, isEditor, isAnonymous, loginWithGoogle, loginAnonymously, logout, enablePreview, disablePreview, isPreviewMode } = adminContext;
+
+  // Automatically sign in anonymous users
+  useEffect(() => {
+    if (!user) {
+      loginAnonymously();
+    }
+  }, [user, loginAnonymously]);
 
   const handleMenuClick = (e: { key: string }) => {
     switch (e.key) {
@@ -20,6 +27,10 @@ const UserDropdown: React.FC = () => {
         break;
       case 'logout':
         logout();
+        // After logout, sign in anonymously again
+        setTimeout(() => {
+          loginAnonymously();
+        }, 100);
         message.success('You have been logged out successfully');
         break;
       case 'enablePreview':
@@ -42,9 +53,13 @@ const UserDropdown: React.FC = () => {
           key: 'user-info',
           label: (
             <div className="user-info">
-              <div className="user-name">{user.displayName || user.email}</div>
+              <div className="user-name">
+                {isAnonymous ? 'Guest User' : user.displayName || user.email}
+              </div>
               <div className="user-role">
-                {isAdmin ? 'Administrator' : isEditor ? 'Editor' : 'User'}
+                {isAnonymous ? 'Anonymous User' : 
+                 isAdmin ? 'Administrator' : 
+                 isEditor ? 'Editor' : 'Registered User'}
               </div>
             </div>
           ),
@@ -60,16 +75,16 @@ const UserDropdown: React.FC = () => {
             ]
           : []),
         {
-          key: 'logout',
-          icon: <LogoutOutlined />,
-          label: 'Logout'
+          key: isAnonymous ? 'login' : 'logout',
+          icon: isAnonymous ? <GoogleOutlined /> : <LogoutOutlined />,
+          label: isAnonymous ? 'Sign in with Google' : 'Logout'
         }
       ]
     : [
         {
-          key: 'login',
-          icon: <UserOutlined />,
-          label: 'Login with Google'
+          key: 'loading',
+          label: 'Loading...',
+          disabled: true
         }
       ];
 

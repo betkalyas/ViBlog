@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously } from 'firebase/auth';
 import type { User } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../firebase';
@@ -170,11 +170,13 @@ interface AdminContextType {
   user: User | null;
   isAdmin: boolean;
   isEditor: boolean;
+  isAnonymous: boolean;
   isLoading: boolean;
   content: PortfolioContent;
   previewContent: PortfolioContent | null;
   isPreviewMode: boolean;
   loginWithGoogle: () => Promise<void>;
+  loginAnonymously: () => Promise<void>;
   logout: () => Promise<void>;
   updateContent: (newContent: PortfolioContent) => void;
   saveContent: () => Promise<void>;
@@ -193,6 +195,7 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isEditor, setIsEditor] = useState(false);
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [content, setContent] = useState<PortfolioContent>(defaultContent);
   const [previewContent, setPreviewContent] = useState<PortfolioContent | null>(null);
@@ -203,6 +206,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       if (user) {
+        setIsAnonymous(user.isAnonymous || false);
+        
         // Check if user is admin
         const adminDoc = await getDoc(doc(db, "admins", user.uid));
         if (adminDoc.exists()) {
@@ -222,6 +227,7 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
       } else {
         setIsAdmin(false);
         setIsEditor(false);
+        setIsAnonymous(false);
       }
       setIsLoading(false);
     });
@@ -234,6 +240,14 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
       console.error("Error signing in with Google:", error);
+    }
+  };
+
+  const loginAnonymously = async () => {
+    try {
+      await signInAnonymously(auth);
+    } catch (error) {
+      console.error("Error signing in anonymously:", error);
     }
   };
 
@@ -292,11 +306,13 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     user,
     isAdmin,
     isEditor,
+    isAnonymous,
     isLoading,
     content: isPreviewMode && previewContent ? previewContent : content,
     previewContent,
     isPreviewMode,
     loginWithGoogle,
+    loginAnonymously,
     logout,
     updateContent,
     saveContent,
