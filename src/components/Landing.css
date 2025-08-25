@@ -6,6 +6,7 @@
   background: linear-gradient(135deg, var(--primary-50), var(--neutral-100));
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .landing-section::before {
@@ -38,6 +39,9 @@
   z-index: 1;
   width: 100%;
   text-align: center;
+  padding: 0 var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .landing-text {

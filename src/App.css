@@ -129,62 +129,6 @@ p {
   color: var(--text-secondary);
 }
 
-/* Layout Components */
-.app-layout {
-  min-height: 100vh;
-  background: var(--bg-secondary);
-}
-
-.app-header {
-  background: var(--bg-primary) !important;
-  padding: 0 var(--spacing-xl);
-  box-shadow: var(--shadow-md);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.app-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.app-footer {
-  background: var(--bg-primary) !important;
-  padding: var(--spacing-xl) 0;
-  text-align: center;
-  margin-top: auto;
-  border-top: 1px solid var(--neutral-200);
-}
-
-/* Menu */
-.ant-menu {
-  background: transparent !important;
-  border: none !important;
-}
-
-.ant-menu-horizontal {
-  border: none !important;
-}
-
-.ant-menu-item {
-  font-weight: 500;
-  transition: all var(--transition-fast);
-}
-
-.ant-menu-item:hover, .ant-menu-item-active {
-  color: var(--primary-500) !important;
-}
-
-.ant-menu-item-selected {
-  color: var(--primary-500) !important;
-  background: transparent !important;
-}
-
-.ant-menu-item-selected::after {
-  border-bottom: 2px solid var(--primary-500) !important;
-}
-
 /* Cards */
 .ant-card {
   background: var(--bg-primary) !important;
@@ -250,10 +194,6 @@ p {
   
   h3 {
     font-size: 1.25rem;
-  }
-  
-  .app-header {
-    padding: 0 var(--spacing-md);
   }
 }
 

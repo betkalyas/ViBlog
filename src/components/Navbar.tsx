@@ -11,14 +11,12 @@ const menuItems = [
 
 const Navbar = () => {
   return (
-    <div className="navbar-container">
-      <Menu 
-        mode="horizontal" 
-        defaultSelectedKeys={['1']} 
-        items={menuItems} 
-        className="navbar-menu"
-      />
-    </div>
+    <Menu 
+      mode="horizontal" 
+      defaultSelectedKeys={['1']} 
+      items={menuItems} 
+      className="navbar-menu"
+    />
   );
 };
 
