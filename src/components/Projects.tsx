@@ -1,42 +1,92 @@
 
-import { Row, Col, Typography, Card } from 'antd';
+import { Row, Col, Typography, Card, Tag } from 'antd';
+import { GithubOutlined, LinkOutlined } from '@ant-design/icons';
+import './Projects.css';
 
 const { Title } = Typography;
 const { Meta } = Card;
 
+const projects = [
+  {
+    id: 1,
+    title: "E-Commerce Platform",
+    description: "A full-featured e-commerce platform built with React, Node.js, and MongoDB. Features include user authentication, product management, shopping cart, and payment processing.",
+    image: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png",
+    tags: ["React", "Node.js", "MongoDB", "Stripe"],
+    github: "#",
+    demo: "#"
+  },
+  {
+    id: 2,
+    title: "Task Management App",
+    description: "A collaborative task management application with real-time updates, drag-and-drop interface, and team collaboration features.",
+    image: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png",
+    tags: ["React", "Firebase", "Material UI", "WebSockets"],
+    github: "#",
+    demo: "#"
+  },
+  {
+    id: 3,
+    title: "Weather Dashboard",
+    description: "A responsive weather dashboard that displays current conditions and forecasts for multiple locations with beautiful data visualizations.",
+    image: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png",
+    tags: ["Vue.js", "D3.js", "OpenWeather API", "PWA"],
+    github: "#",
+    demo: "#"
+  }
+];
+
 const Projects = () => {
   return (
-    <Row justify="center" style={{ padding: '50px 0', background: 'var(--header-color)' }}>
-      <Col xs={22} sm={20} md={16} lg={12}>
-        <Title level={2} style={{ color: 'var(--primary-color)' }}>Projects</Title>
-        <Row gutter={[16, 16]}>
-          <Col xs={24} sm={12} md={8}>
-            <Card
-              hoverable
-              cover={<img alt="example" src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png" />}
-            >
-              <Meta title="Project 1" description="A short description of the project." />
-            </Card>
-          </Col>
-          <Col xs={24} sm={12} md={8}>
-            <Card
-              hoverable
-              cover={<img alt="example" src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png" />}
-            >
-              <Meta title="Project 2" description="A short description of the project." />
-            </Card>
-          </Col>
-          <Col xs={24} sm={12} md={8}>
-            <Card
-              hoverable
-              cover={<img alt="example" src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png" />}
-            >
-              <Meta title="Project 3" description="A short description of the project." />
-            </Card>
-          </Col>
-        </Row>
-      </Col>
-    </Row>
+    <div className="projects-section">
+      <Row justify="center">
+        <Col xs={24} sm={22} md={20} lg={18}>
+          <div className="projects-content">
+            <Title level={2}>Projects</Title>
+            <Row gutter={[24, 24]} className="projects-grid">
+              {projects.map(project => (
+                <Col xs={24} sm={12} md={8} key={project.id}>
+                  <Card
+                    className="project-card"
+                    cover={
+                      <div className="project-image-container">
+                        <img 
+                          alt={project.title} 
+                          src={project.image} 
+                          className="project-image"
+                        />
+                      </div>
+                    }
+                    actions={[
+                      <a href={project.github} aria-label="GitHub">
+                        <GithubOutlined key="github" />
+                      </a>,
+                      <a href={project.demo} aria-label="Live Demo">
+                        <LinkOutlined key="demo" />
+                      </a>,
+                    ]}
+                  >
+                    <Meta 
+                      title={<span className="project-title">{project.title}</span>} 
+                      description={
+                        <>
+                          <p className="project-description">{project.description}</p>
+                          <div className="project-tags">
+                            {project.tags.map((tag, index) => (
+                              <Tag color="blue" key={index}>{tag}</Tag>
+                            ))}
+                          </div>
+                        </>
+                      } 
+                    />
+                  </Card>
+                </Col>
+              ))}
+            </Row>
+          </div>
+        </Col>
+      </Row>
+    </div>
   );
 };
 

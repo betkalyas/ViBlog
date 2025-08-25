@@ -1,0 +1,132 @@
+.education-section {
+  padding: var(--spacing-2xl) 0;
+}
+
+.education-content {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.education-content h2 {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.education-content h2:after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.education-timeline {
+  margin-top: var(--spacing-xl);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.timeline-icon {
+  font-size: 1.5rem;
+  color: var(--primary-500);
+  background: var(--primary-50);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.timeline-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-xs);
+  color: var(--text-primary);
+}
+
+.timeline-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.timeline-date {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--primary-500);
+  font-weight: 500;
+  margin: var(--spacing-sm) 0;
+}
+
+.timeline-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: var(--spacing-sm) 0 0;
+}
+
+/* Customize Ant Design Timeline */
+.education-timeline .ant-timeline-item {
+  padding-bottom: var(--spacing-xl);
+}
+
+.education-timeline .ant-timeline-item-content {
+  margin: 0 0 0 calc(var(--spacing-lg) + 4px);
+  padding: var(--spacing-md);
+  background: var(--neutral-50);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.education-timeline .ant-timeline-item-head {
+  background: var(--bg-primary);
+  border-color: var(--primary-500);
+  width: 16px;
+  height: 16px;
+}
+
+.education-timeline .ant-timeline-item-head-blue {
+  border-color: var(--primary-500);
+  color: var(--primary-500);
+}
+
+.education-timeline .ant-timeline-item-tail {
+  border-left: 2px solid var(--neutral-200);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .education-content {
+    padding: var(--spacing-xl);
+  }
+  
+  .education-timeline .ant-timeline-item-content {
+    margin-left: calc(var(--spacing-lg) + 4px);
+  }
+  
+  .timeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .education-section {
+    padding: var(--spacing-xl) 0;
+  }
+  
+  .education-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .timeline-title {
+    font-size: 1.1rem;
+  }
+}

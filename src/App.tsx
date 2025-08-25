@@ -20,17 +20,39 @@ function App() {
   return (
     <Layout>
       <Header>
-        <Menu theme="dark" mode="horizontal" defaultSelectedKeys={['1']} items={menuItems} />
+        <div className="container">
+          <Menu mode="horizontal" defaultSelectedKeys={['1']} items={menuItems} />
+        </div>
       </Header>
       <Content>
-        <Landing />
-        <About />
-        <EducationAndExperience />
-        <Projects />
-        <Blog />
+        <div className="section">
+          <Landing />
+        </div>
+        <div className="section">
+          <div className="container">
+            <About />
+          </div>
+        </div>
+        <div className="section">
+          <div className="container">
+            <EducationAndExperience />
+          </div>
+        </div>
+        <div className="section">
+          <div className="container">
+            <Projects />
+          </div>
+        </div>
+        <div className="section">
+          <div className="container">
+            <Blog />
+          </div>
+        </div>
       </Content>
-      <Footer style={{ textAlign: 'center' }}>
-        Portfolio ©2025 Created by Gemini
+      <Footer>
+        <div className="container">
+          Portfolio ©2025 Created by Gemini
+        </div>
       </Footer>
     </Layout>
   );
