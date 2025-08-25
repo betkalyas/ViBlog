@@ -42,13 +42,13 @@ const Blog = () => {
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="blog-content">
             <div className="blog-header">
-              <Title level={2}>Latest Blog Posts</Title>
+              <Title level={2} className="blog-title">Latest Blog Posts</Title>
               <Text type="secondary" className="blog-subtitle">
                 Thoughts, stories and ideas from my journey as a developer
               </Text>
             </div>
             
-            <Divider />
+            <Divider className="blog-divider" />
             
             <List
               itemLayout="vertical"
@@ -81,7 +81,7 @@ const Blog = () => {
                       <Card.Meta
                         className="blog-card-meta"
                         title={
-                          <a href="#" className="blog-title">
+                          <a href="#" className="blog-post-title">
                             {post.title}
                           </a>
                         }

@@ -14,17 +14,23 @@
   margin-bottom: var(--spacing-xl);
 }
 
-.blog-header h2 {
+.blog-title {
   margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
 }
 
-.blog-header h2:after {
+.blog-title:after {
   left: 50%;
   transform: translateX(-50%);
 }
 
 .blog-subtitle {
   font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.blog-divider {
+  margin: var(--spacing-lg) 0;
 }
 
 .blog-list-item {
@@ -102,7 +108,7 @@
   flex: 1;
 }
 
-.blog-title {
+.blog-post-title {
   color: var(--text-primary);
   font-weight: 700;
   font-size: 1.5rem;
@@ -111,7 +117,7 @@
   display: inline-block;
 }
 
-.blog-title:hover {
+.blog-post-title:hover {
   color: var(--primary-500);
   text-decoration: none;
 }
@@ -177,7 +183,7 @@
     padding: var(--spacing-md);
   }
   
-  .blog-title {
+  .blog-post-title {
     font-size: 1.25rem;
   }
 }

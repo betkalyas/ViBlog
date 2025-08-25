@@ -10,15 +10,15 @@ const About = () => {
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="about-content">
-            <Title level={2}>About Me</Title>
+            <Title level={2} className="about-title">About Me</Title>
             <div className="about-text">
-              <Paragraph>
+              <Paragraph className="about-paragraph">
                 Hello! I'm a software developer with a passion for building beautiful and functional applications. I have experience in various technologies, including React, TypeScript, and Node.js. I'm always eager to learn new things and take on new challenges.
               </Paragraph>
-              <Paragraph>
+              <Paragraph className="about-paragraph">
                 With a strong foundation in computer science and years of hands-on experience, I've worked on projects ranging from small business websites to large-scale enterprise applications. My approach combines technical expertise with an eye for design, ensuring that every project I work on is both functional and aesthetically pleasing.
               </Paragraph>
-              <Paragraph>
+              <Paragraph className="about-paragraph">
                 When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through blog posts and mentoring.
               </Paragraph>
             </div>

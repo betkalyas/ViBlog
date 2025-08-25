@@ -42,7 +42,7 @@ const Projects = () => {
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="projects-content">
-            <Title level={2}>Projects</Title>
+            <Title level={2} className="projects-title">Projects</Title>
             <Row gutter={[24, 24]} className="projects-grid">
               {projects.map(project => (
                 <Col xs={24} sm={12} md={8} key={project.id}>
@@ -58,11 +58,11 @@ const Projects = () => {
                       </div>
                     }
                     actions={[
-                      <a href={project.github} aria-label="GitHub">
-                        <GithubOutlined key="github" />
+                      <a href={project.github} aria-label="GitHub" key="github">
+                        <GithubOutlined />
                       </a>,
-                      <a href={project.demo} aria-label="Live Demo">
-                        <LinkOutlined key="demo" />
+                      <a href={project.demo} aria-label="Live Demo" key="demo">
+                        <LinkOutlined />
                       </a>,
                     ]}
                   >

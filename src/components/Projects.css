@@ -9,12 +9,13 @@
   box-shadow: var(--shadow-md);
 }
 
-.projects-content h2 {
+.projects-title {
   text-align: center;
   margin-bottom: var(--spacing-xl);
+  color: var(--text-primary);
 }
 
-.projects-content h2:after {
+.projects-title:after {
   left: 50%;
   transform: translateX(-50%);
 }

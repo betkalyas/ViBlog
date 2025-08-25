@@ -130,12 +130,12 @@ p {
 }
 
 /* Layout Components */
-.ant-layout {
+.app-layout {
   min-height: 100vh;
   background: var(--bg-secondary);
 }
 
-.ant-layout-header {
+.app-header {
   background: var(--bg-primary) !important;
   padding: 0 var(--spacing-xl);
   box-shadow: var(--shadow-md);
@@ -144,12 +144,12 @@ p {
   z-index: 100;
 }
 
-.ant-layout-content {
+.app-content {
   display: flex;
   flex-direction: column;
 }
 
-.ant-layout-footer {
+.app-footer {
   background: var(--bg-primary) !important;
   padding: var(--spacing-xl) 0;
   text-align: center;
@@ -252,7 +252,7 @@ p {
     font-size: 1.25rem;
   }
   
-  .ant-layout-header {
+  .app-header {
     padding: 0 var(--spacing-md);
   }
 }
