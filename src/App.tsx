@@ -18,6 +18,17 @@ import EducationAndExperience from './components/EducationAndExperience';
 import Projects from './components/Projects';
 import Blog from './components/Blog';
 
+// Admin components
+import AdminDashboard from './components/AdminDashboard';
+import LandingAdmin from './components/LandingAdmin';
+import AboutAdmin from './components/AboutAdmin';
+import EducationExperienceAdmin from './components/EducationExperienceAdmin';
+import ProjectsAdmin from './components/ProjectsAdmin';
+import BlogAdmin from './components/BlogAdmin';
+
+// React Router
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
 const AppContent = () => {
   const adminContext = useContext(AdminContext);
   const [currentView, setCurrentView] = useState('home');
@@ -73,7 +84,7 @@ const AppContent = () => {
   
   return (
     <div className="app-wrapper">
-      {(isAdmin || isEditor) && <AdminToolbar />}
+      {(isAdmin || isEditor) && isPreviewMode && <AdminToolbar />}
       <PageLayout>
         <div className="section">
           {showEditableComponents ? <EditableLanding /> : <Landing />}
@@ -106,10 +117,48 @@ const AppContent = () => {
 function App() {
   return (
     <AdminProvider>
-      <AppContent />
+      <Router>
+        <Routes>
+          <Route path="/" element={<AppContent />} />
+          <Route path="/profile" element={<AppContent />} />
+          <Route path="/admin" element={
+            <ProtectedRoute>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }>
+            <Route index element={<div>Welcome to the Admin Dashboard</div>} />
+            <Route path="landing" element={<LandingAdmin />} />
+            <Route path="about" element={<AboutAdmin />} />
+            <Route path="education-experience" element={<EducationExperienceAdmin />} />
+            <Route path="projects" element={<ProjectsAdmin />} />
+            <Route path="blog" element={<BlogAdmin />} />
+          </Route>
+        </Routes>
+      </Router>
     </AdminProvider>
   );
 }
+
+// Protected route component to ensure only admins can access admin routes
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const adminContext = useContext(AdminContext);
+  
+  if (!adminContext) {
+    return <div>Loading...</div>;
+  }
+  
+  const { isAdmin, isLoading } = adminContext;
+  
+  if (isLoading) {
+    return <div className="loading">Loading...</div>;
+  }
+  
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
+  
+  return <>{children}</>;
+};
 
 export default App;
 
