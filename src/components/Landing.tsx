@@ -1,10 +1,28 @@
 
 import { Row, Col, Typography, Button } from 'antd';
+import { useContext } from 'react';
+import { AdminContext } from '../contexts/AdminContext';
 import './Landing.css';
 
 const { Title, Paragraph } = Typography;
 
 const Landing = () => {
+  const adminContext = useContext(AdminContext);
+  
+  // Get content from context or use defaults
+  const landingContent = adminContext?.content?.landing || {
+    title: "Welcome to My Portfolio",
+    subtitle: "I'm a passionate developer creating beautiful and functional applications",
+    primaryButtonText: "View My Work",
+    secondaryButtonText: "Contact Me"
+  };
+
+  const handleLogin = () => {
+    if (adminContext) {
+      adminContext.loginWithGoogle();
+    }
+  };
+
   return (
     <div className="landing-section" id="landing-section">
       <div className="landing-content">
@@ -12,18 +30,30 @@ const Landing = () => {
           <Col xs={22} sm={20} md={16} lg={12}>
             <div className="landing-text">
               <Title className="landing-title">
-                Welcome to My <span className="highlight">Portfolio</span>
+                {landingContent.title.split(' ').map((word, index) => 
+                  word === 'My' ? (
+                    <span key={index} className="highlight">My</span>
+                  ) : (
+                    word + ' '
+                  )
+                )}
+                <span className="highlight">Portfolio</span>
               </Title>
               <Paragraph className="landing-subtitle">
-                I'm a passionate developer creating beautiful and functional applications
+                {landingContent.subtitle}
               </Paragraph>
               <div className="landing-buttons">
                 <Button type="primary" size="large" className="landing-button">
-                  View My Work
+                  {landingContent.primaryButtonText}
                 </Button>
                 <Button size="large" className="landing-button secondary">
-                  Contact Me
+                  {landingContent.secondaryButtonText}
                 </Button>
+                {adminContext && !adminContext.user && (
+                  <Button size="large" className="landing-button" onClick={handleLogin}>
+                    Admin Login
+                  </Button>
+                )}
               </div>
             </div>
           </Col>

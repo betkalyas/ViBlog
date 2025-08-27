@@ -100,6 +100,12 @@
   background: var(--primary-50);
 }
 
+/* Add item button */
+.add-item-button {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .projects-content {

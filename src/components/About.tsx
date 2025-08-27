@@ -1,40 +1,49 @@
 
 import { Row, Col, Typography } from 'antd';
+import { useContext } from 'react';
+import { AdminContext } from '../contexts/AdminContext';
 import './About.css';
 
 const { Title, Paragraph } = Typography;
 
 const About = () => {
+  const adminContext = useContext(AdminContext);
+  
+  // Get content from context or use defaults
+  const aboutContent = adminContext?.content?.about || {
+    title: "About Me",
+    paragraphs: [
+      "Hello! I'm a software developer with a passion for building beautiful and functional applications. I have experience in various technologies, including React, TypeScript, and Node.js. I'm always eager to learn new things and take on new challenges.",
+      "With a strong foundation in computer science and years of hands-on experience, I've worked on projects ranging from small business websites to large-scale enterprise applications. My approach combines technical expertise with an eye for design, ensuring that every project I work on is both functional and aesthetically pleasing.",
+      "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through blog posts and mentoring."
+    ],
+    stats: [
+      { number: "50+", label: "Projects" },
+      { number: "5+", label: "Years Experience" },
+      { number: "20+", label: "Technologies" }
+    ]
+  };
+
   return (
     <div className="about-section" id="about-section">
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="about-content">
-            <Title level={2} className="about-title">About Me</Title>
+            <Title level={2} className="about-title">{aboutContent.title}</Title>
             <div className="about-text">
-              <Paragraph className="about-paragraph">
-                Hello! I'm a software developer with a passion for building beautiful and functional applications. I have experience in various technologies, including React, TypeScript, and Node.js. I'm always eager to learn new things and take on new challenges.
-              </Paragraph>
-              <Paragraph className="about-paragraph">
-                With a strong foundation in computer science and years of hands-on experience, I've worked on projects ranging from small business websites to large-scale enterprise applications. My approach combines technical expertise with an eye for design, ensuring that every project I work on is both functional and aesthetically pleasing.
-              </Paragraph>
-              <Paragraph className="about-paragraph">
-                When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through blog posts and mentoring.
-              </Paragraph>
+              {aboutContent.paragraphs.map((paragraph, index) => (
+                <Paragraph className="about-paragraph" key={index}>
+                  {paragraph}
+                </Paragraph>
+              ))}
             </div>
             <div className="about-stats">
-              <div className="stat-item">
-                <div className="stat-number">50+</div>
-                <div className="stat-label">Projects</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">5+</div>
-                <div className="stat-label">Years Experience</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">20+</div>
-                <div className="stat-label">Technologies</div>
-              </div>
+              {aboutContent.stats.map((stat, index) => (
+                <div className="stat-item" key={index}>
+                  <div className="stat-number">{stat.number}</div>
+                  <div className="stat-label">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </Col>

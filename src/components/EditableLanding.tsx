@@ -12,7 +12,7 @@ const EditableLanding: React.FC = () => {
     throw new Error('EditableLanding must be used within an AdminProvider');
   }
 
-  const { content, updateContent } = adminContext;
+  const { content, updateContent, loginWithGoogle } = adminContext;
   const landingContent = content.landing;
 
   const handleContentChange = (field: string, value: string) => {
@@ -24,6 +24,10 @@ const EditableLanding: React.FC = () => {
       }
     };
     updateContent(updatedContent);
+  };
+
+  const handleLogin = () => {
+    loginWithGoogle();
   };
 
   return (
@@ -82,6 +86,11 @@ const EditableLanding: React.FC = () => {
                     <Button size="large" className="landing-button secondary">
                       {landingContent.secondaryButtonText}
                     </Button>
+                    {!adminContext.user && (
+                      <Button size="large" className="landing-button" onClick={handleLogin}>
+                        Admin Login
+                      </Button>
+                    )}
                   </div>
                 </>
               )}

@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import { Row, Col, Typography, Card, Tag, Input, Form } from 'antd';
-import { GithubOutlined, LinkOutlined } from '@ant-design/icons';
+import { Row, Col, Typography, Card, Tag, Input, Form, Button } from 'antd';
+import { GithubOutlined, LinkOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import './EditableProjects.css';
 
@@ -14,7 +14,7 @@ const EditableProjects: React.FC = () => {
     throw new Error('EditableProjects must be used within an AdminProvider');
   }
 
-  const { content, updateContent } = adminContext;
+  const { content, updateContent, addProject, removeProject } = adminContext;
   const projectsContent = content.projects;
 
   const handleTitleChange = (value: string) => {
@@ -34,6 +34,23 @@ const EditableProjects: React.FC = () => {
       projects: newProjects
     };
     updateContent(updatedContent);
+  };
+
+  const handleAddProject = () => {
+    const newProject: any = {
+      id: Date.now().toString(),
+      title: 'New Project',
+      description: 'Project description',
+      tags: ['React', 'TypeScript'],
+      githubUrl: '#',
+      demoUrl: '#',
+      imageUrl: 'https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png'
+    };
+    addProject(newProject);
+  };
+
+  const handleRemoveProject = (id: string) => {
+    removeProject(id);
   };
 
   return (
@@ -96,6 +113,16 @@ const EditableProjects: React.FC = () => {
                             onChange={(e) => handleProjectChange(index, 'imageUrl', e.target.value)}
                           />
                         </Form.Item>
+                        <Form.Item>
+                          <Button 
+                            type="primary" 
+                            danger 
+                            icon={<DeleteOutlined />} 
+                            onClick={() => handleRemoveProject(project.id)}
+                          >
+                            Remove Project
+                          </Button>
+                        </Form.Item>
                       </Form>
                     </Card>
                   ) : (
@@ -137,6 +164,17 @@ const EditableProjects: React.FC = () => {
                 </Col>
               ))}
             </Row>
+            {adminContext.isAdmin && adminContext.isPreviewMode && (
+              <div className="add-item-button">
+                <Button 
+                  type="primary" 
+                  icon={<PlusOutlined />} 
+                  onClick={handleAddProject}
+                >
+                  Add Project
+                </Button>
+              </div>
+            )}
           </div>
         </Col>
       </Row>

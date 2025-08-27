@@ -3,29 +3,48 @@ import UserDropdown from './UserDropdown';
 import './Navbar.css';
 
 const menuItems = [
-  { key: '1', label: 'Home' },
-  { key: '2', label: 'About' },
-  { key: '3', label: 'Education & Experience' },
-  { key: '4', label: 'Projects' },
-  { key: '5', label: 'Blog' },
+  { key: 'home', label: 'Home' },
+  { key: 'about', label: 'About' },
+  { key: 'education', label: 'Education & Experience' },
+  { key: 'projects', label: 'Projects' },
+  { key: 'blog', label: 'Blog' },
 ];
 
 const Navbar = () => {
-  const handleMenuClick = (e: { key: string }) => {
-    // Map menu keys to section IDs
+  const handleMenuClick = (e: { key: string, domEvent: React.MouseEvent }) => {
+    // Prevent default behavior which adds hash to URL
+    e.domEvent.preventDefault();
+    
+    // If we're on the profile page, navigate back to home
+    if (window.location.hash === '#/profile') {
+      window.location.hash = '';
+      // For home menu item, we're done
+      if (e.key === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+    
+    // Map menu keys to section IDs (only for home view)
     const sectionMap: { [key: string]: string } = {
-      '1': 'landing-section',
-      '2': 'about-section',
-      '3': 'education-section',
-      '4': 'projects-section',
-      '5': 'blog-section',
+      'home': 'landing-section',
+      'about': 'about-section',
+      'education': 'education-section',
+      'projects': 'projects-section',
+      'blog': 'blog-section',
     };
 
     const targetId = sectionMap[e.key];
     if (targetId) {
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
+      if (targetId === 'landing-section') {
+        // For home, scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        // For other sections, scroll to element
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
       }
     }
   };
@@ -34,7 +53,7 @@ const Navbar = () => {
     <div className="navbar-container">
       <Menu 
         mode="horizontal" 
-        defaultSelectedKeys={['1']} 
+        defaultSelectedKeys={['home']} 
         items={menuItems} 
         className="navbar-menu"
         onClick={handleMenuClick}

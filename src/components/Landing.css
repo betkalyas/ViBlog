@@ -1,5 +1,6 @@
 .landing-section {
   height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,6 +8,8 @@
   position: relative;
   overflow: hidden;
   width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .landing-section::before {
@@ -40,6 +43,7 @@
   width: 100%;
   text-align: center;
   padding: 0 var(--spacing-lg);
+  max-width: 100%;
 }
 
 .landing-text {
@@ -50,6 +54,7 @@
   box-shadow: var(--shadow-lg);
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
 }
 
 .landing-title {
@@ -128,5 +133,13 @@
   
   .landing-title {
     font-size: 1.75rem;
+  }
+}
+
+/* Large screen adjustments */
+@media (min-width: 1200px) {
+  .landing-content {
+    max-width: 1200px;
+    margin: 0 auto;
   }
 }

@@ -101,6 +101,20 @@
   border-left: 2px solid var(--neutral-200);
 }
 
+/* Add item button */
+.add-item-button {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+}
+
+/* Editable timeline item */
+.editable-timeline-item {
+  background: var(--neutral-50);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .education-content {

@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import { Row, Col, Typography, Timeline, Input, Form, Select } from 'antd';
-import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
+import { Row, Col, Typography, Timeline, Input, Form, Select, Button, Space } from 'antd';
+import { ClockCircleOutlined, BankOutlined, CodeOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import './EditableEducationAndExperience.css';
 
@@ -14,7 +14,7 @@ const EditableEducationAndExperience: React.FC = () => {
     throw new Error('EditableEducationAndExperience must be used within an AdminProvider');
   }
 
-  const { content, updateContent } = adminContext;
+  const { content, updateContent, addEducationExperienceItem, removeEducationExperienceItem } = adminContext;
   const educationContent = content.educationExperience;
 
   const handleTitleChange = (value: string) => {
@@ -36,6 +36,22 @@ const EditableEducationAndExperience: React.FC = () => {
     updateContent(updatedContent);
   };
 
+  const handleAddItem = () => {
+    const newItem: any = {
+      id: Date.now().toString(),
+      title: 'New Experience',
+      subtitle: 'Company/Organization',
+      date: 'YYYY - Present',
+      description: 'Description of your experience',
+      icon: 'BankOutlined'
+    };
+    addEducationExperienceItem(newItem);
+  };
+
+  const handleRemoveItem = (id: string) => {
+    removeEducationExperienceItem(id);
+  };
+
   const getIconComponent = (iconName: string) => {
     switch (iconName) {
       case 'BankOutlined':
@@ -49,42 +65,54 @@ const EditableEducationAndExperience: React.FC = () => {
 
   const timelineItems = educationContent.map((item, index) => ({
     children: adminContext.isAdmin && adminContext.isPreviewMode ? (
-      <Form layout="vertical">
-        <Form.Item label="Title">
-          <Input
-            value={item.title}
-            onChange={(e) => handleItemChange(index, 'title', e.target.value)}
-          />
-        </Form.Item>
-        <Form.Item label="Subtitle">
-          <Input
-            value={item.subtitle}
-            onChange={(e) => handleItemChange(index, 'subtitle', e.target.value)}
-          />
-        </Form.Item>
-        <Form.Item label="Date">
-          <Input
-            value={item.date}
-            onChange={(e) => handleItemChange(index, 'date', e.target.value)}
-          />
-        </Form.Item>
-        <Form.Item label="Description">
-          <Input.TextArea
-            value={item.description}
-            onChange={(e) => handleItemChange(index, 'description', e.target.value)}
-            rows={3}
-          />
-        </Form.Item>
-        <Form.Item label="Icon">
-          <Select
-            value={item.icon}
-            onChange={(value) => handleItemChange(index, 'icon', value)}
-          >
-            <Option value="BankOutlined">Bank</Option>
-            <Option value="CodeOutlined">Code</Option>
-          </Select>
-        </Form.Item>
-      </Form>
+      <div className="editable-timeline-item">
+        <Form layout="vertical">
+          <Form.Item label="Title">
+            <Input
+              value={item.title}
+              onChange={(e) => handleItemChange(index, 'title', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label="Subtitle">
+            <Input
+              value={item.subtitle}
+              onChange={(e) => handleItemChange(index, 'subtitle', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label="Date">
+            <Input
+              value={item.date}
+              onChange={(e) => handleItemChange(index, 'date', e.target.value)}
+            />
+          </Form.Item>
+          <Form.Item label="Description">
+            <Input.TextArea
+              value={item.description}
+              onChange={(e) => handleItemChange(index, 'description', e.target.value)}
+              rows={3}
+            />
+          </Form.Item>
+          <Form.Item label="Icon">
+            <Select
+              value={item.icon}
+              onChange={(value) => handleItemChange(index, 'icon', value)}
+            >
+              <Option value="BankOutlined">Bank</Option>
+              <Option value="CodeOutlined">Code</Option>
+            </Select>
+          </Form.Item>
+          <Form.Item>
+            <Button 
+              type="primary" 
+              danger 
+              icon={<DeleteOutlined />} 
+              onClick={() => handleRemoveItem(item.id)}
+            >
+              Remove Item
+            </Button>
+          </Form.Item>
+        </Form>
+      </div>
     ) : (
       <>
         <div className="timeline-header">
@@ -126,6 +154,17 @@ const EditableEducationAndExperience: React.FC = () => {
               className="education-timeline"
               mode="left"
             />
+            {adminContext.isAdmin && adminContext.isPreviewMode && (
+              <div className="add-item-button">
+                <Button 
+                  type="primary" 
+                  icon={<PlusOutlined />} 
+                  onClick={handleAddItem}
+                >
+                  Add Experience/Education
+                </Button>
+              </div>
+            )}
           </div>
         </Col>
       </Row>

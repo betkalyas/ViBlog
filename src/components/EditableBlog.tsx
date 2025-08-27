@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import { Row, Col, Typography, Card, List, Divider, Input, Form } from 'antd';
-import { CalendarOutlined, UserOutlined, ClockCircleOutlined } from '@ant-design/icons';
+import { Row, Col, Typography, Card, List, Divider, Input, Form, Button } from 'antd';
+import { CalendarOutlined, UserOutlined, ClockCircleOutlined, PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import './EditableBlog.css';
 
@@ -13,7 +13,7 @@ const EditableBlog: React.FC = () => {
     throw new Error('EditableBlog must be used within an AdminProvider');
   }
 
-  const { content, updateContent } = adminContext;
+  const { content, updateContent, addBlogPost, removeBlogPost } = adminContext;
   const blogContent = content.blog;
 
   const handleTitleChange = (value: string) => {
@@ -33,6 +33,23 @@ const EditableBlog: React.FC = () => {
       blog: newPosts
     };
     updateContent(updatedContent);
+  };
+
+  const handleAddPost = () => {
+    const newPost: any = {
+      id: Date.now().toString(),
+      title: 'New Blog Post',
+      description: 'Brief description of your blog post',
+      date: 'Month DD, YYYY',
+      author: 'Your Name',
+      readTime: '5 min read',
+      category: 'Technology'
+    };
+    addBlogPost(newPost);
+  };
+
+  const handleRemovePost = (id: string) => {
+    removeBlogPost(id);
   };
 
   return (
@@ -112,6 +129,16 @@ const EditableBlog: React.FC = () => {
                             onChange={(e) => handlePostChange(index, 'category', e.target.value)}
                           />
                         </Form.Item>
+                        <Form.Item>
+                          <Button 
+                            type="primary" 
+                            danger 
+                            icon={<DeleteOutlined />} 
+                            onClick={() => handleRemovePost(post.id)}
+                          >
+                            Remove Post
+                          </Button>
+                        </Form.Item>
                       </Form>
                     </Card>
                   ) : (
@@ -153,6 +180,17 @@ const EditableBlog: React.FC = () => {
                 </List.Item>
               )}
             />
+            {adminContext.isAdmin && adminContext.isPreviewMode && (
+              <div className="add-item-button">
+                <Button 
+                  type="primary" 
+                  icon={<PlusOutlined />} 
+                  onClick={handleAddPost}
+                >
+                  Add Blog Post
+                </Button>
+              </div>
+            )}
           </div>
         </Col>
       </Row>

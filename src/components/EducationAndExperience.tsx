@@ -1,74 +1,74 @@
 
 import { Row, Col, Typography, Timeline } from 'antd';
 import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
+import { useContext } from 'react';
+import { AdminContext } from '../contexts/AdminContext';
 import './EducationAndExperience.css';
 
 const { Title } = Typography;
 
-const timelineItems = [
-  {
-    children: (
-      <>
-        <div className="timeline-header">
-          <BankOutlined className="timeline-icon" />
-          <div>
-            <h3 className="timeline-title">Software Engineer at Google</h3>
-            <p className="timeline-subtitle">Mountain View, CA</p>
-          </div>
-        </div>
-        <p className="timeline-date">
-          <ClockCircleOutlined /> 2022 - Present
-        </p>
-        <p className="timeline-description">
-          Working on the Gemini team, developing cutting-edge AI technologies. 
-          Responsible for full-stack development of web applications and APIs.
-        </p>
-      </>
-    ),
-  },
-  {
-    children: (
-      <>
-        <div className="timeline-header">
-          <BankOutlined className="timeline-icon" />
-          <div>
-            <h3 className="timeline-title">University of California, Berkeley</h3>
-            <p className="timeline-subtitle">Berkeley, CA</p>
-          </div>
-        </div>
-        <p className="timeline-date">
-          <ClockCircleOutlined /> 2018 - 2022
-        </p>
-        <p className="timeline-description">
-          B.S. in Computer Science with a focus on Artificial Intelligence and Machine Learning.
-          Graduated with honors and completed several research projects in collaboration with faculty.
-        </p>
-      </>
-    ),
-  },
-  {
-    children: (
-      <>
-        <div className="timeline-header">
-          <CodeOutlined className="timeline-icon" />
-          <div>
-            <h3 className="timeline-title">Frontend Developer Intern</h3>
-            <p className="timeline-subtitle">TechStart Inc.</p>
-          </div>
-        </div>
-        <p className="timeline-date">
-          <ClockCircleOutlined /> 2021 (Summer)
-        </p>
-        <p className="timeline-description">
-          Developed responsive web applications using React and TypeScript. 
-          Collaborated with design team to implement UI/UX improvements that increased user engagement by 25%.
-        </p>
-      </>
-    ),
-  },
-];
+const getIconComponent = (iconName: string) => {
+  switch (iconName) {
+    case 'BankOutlined':
+      return <BankOutlined className="timeline-icon" />;
+    case 'CodeOutlined':
+      return <CodeOutlined className="timeline-icon" />;
+    default:
+      return <BankOutlined className="timeline-icon" />;
+  }
+};
 
 const EducationAndExperience = () => {
+  const adminContext = useContext(AdminContext);
+  
+  // Get content from context or use defaults
+  const educationContent = adminContext?.content?.educationExperience || [
+    {
+      id: "1",
+      title: "Software Engineer at Google",
+      subtitle: "Mountain View, CA",
+      date: "2022 - Present",
+      description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
+      icon: "BankOutlined"
+    },
+    {
+      id: "2",
+      title: "University of California, Berkeley",
+      subtitle: "Berkeley, CA",
+      date: "2018 - 2022",
+      description: "B.S. in Computer Science with a focus on Artificial Intelligence and Machine Learning. Graduated with honors and completed several research projects in collaboration with faculty.",
+      icon: "BankOutlined"
+    },
+    {
+      id: "3",
+      title: "Frontend Developer Intern",
+      subtitle: "TechStart Inc.",
+      date: "2021 (Summer)",
+      description: "Developed responsive web applications using React and TypeScript. Collaborated with design team to implement UI/UX improvements that increased user engagement by 25%.",
+      icon: "CodeOutlined"
+    }
+  ];
+
+  const timelineItems = educationContent.map((item) => ({
+    children: (
+      <>
+        <div className="timeline-header">
+          {getIconComponent(item.icon)}
+          <div>
+            <h3 className="timeline-title">{item.title}</h3>
+            <p className="timeline-subtitle">{item.subtitle}</p>
+          </div>
+        </div>
+        <p className="timeline-date">
+          <ClockCircleOutlined /> {item.date}
+        </p>
+        <p className="timeline-description">
+          {item.description}
+        </p>
+      </>
+    ),
+  }));
+
   return (
     <div className="education-section" id="education-section">
       <Row justify="center">

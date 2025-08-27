@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from 'react';
 import { Dropdown, Button, Avatar, message } from 'antd';
-import { UserOutlined, LogoutOutlined, EditOutlined, EyeOutlined, GoogleOutlined } from '@ant-design/icons';
+import { UserOutlined, LogoutOutlined, EditOutlined, EyeOutlined, GoogleOutlined, ProfileOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import './UserDropdown.css';
 
@@ -42,6 +42,10 @@ const UserDropdown: React.FC = () => {
         disablePreview();
         message.success('Preview mode disabled');
         break;
+      case 'profile':
+        // Navigate to profile page
+        window.location.hash = '#/profile';
+        break;
       default:
         break;
     }
@@ -64,6 +68,11 @@ const UserDropdown: React.FC = () => {
             </div>
           ),
           disabled: true
+        },
+        {
+          key: 'profile',
+          icon: <ProfileOutlined />,
+          label: 'Profile'
         },
         ...(isEditor || isAdmin
           ? [
