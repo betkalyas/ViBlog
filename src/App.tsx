@@ -31,6 +31,7 @@ import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
+import EducationAndExperiencePage from './pages/EducationAndExperiencePage';
 
 // React Router
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -124,6 +125,7 @@ function App() {
           <Route path="/" element={<AppContent />} />
           <Route path="/profile" element={<AppContent />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/education-experience" element={<EducationAndExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/contact" element={<ContactPage />} />

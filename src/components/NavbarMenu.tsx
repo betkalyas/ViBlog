@@ -6,6 +6,7 @@ import './NavbarMenu.css';
 const menuItems = [
   { key: '/', label: 'Home' },
   { key: '/about', label: 'About' },
+  { key: '/education-experience', label: 'Education & Experience' },
   { key: '/projects', label: 'Projects' },
   { key: '/blog', label: 'Blog' },
   { key: '/contact', label: 'Contact' },
@@ -27,7 +28,10 @@ const NavbarMenu = () => {
   
   return (
     <div className="navbar-menu-container">
-      <Dropdown overlay={menu} trigger={['click']} placement="bottomLeft">
+      <Dropdown menu={{ items: menuItems.map(item => ({
+        key: item.key,
+        label: <Link to={item.key}>{item.label}</Link>,
+      })) }} trigger={['click']} placement="bottomLeft">
         <MenuOutlined className="menu-icon" />
       </Dropdown>
     </div>
