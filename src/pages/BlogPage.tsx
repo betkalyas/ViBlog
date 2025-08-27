@@ -3,6 +3,7 @@ import { CalendarOutlined, UserOutlined, ClockCircleOutlined } from '@ant-design
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
 import PageLayout from '../components/PageLayout';
+import EditButton from '../components/EditButton';
 import './Page.css';
 
 const { Title, Text } = Typography;
@@ -43,6 +44,7 @@ const BlogPage = () => {
 
   return (
     <PageLayout>
+      <EditButton section="blog" />
       <div className="page blog-page">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>

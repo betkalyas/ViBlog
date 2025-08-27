@@ -3,6 +3,7 @@ import { Row, Col, Typography, Button } from 'antd';
 import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import EditButton from './EditButton';
 import './Landing.css';
 
 const { Title, Paragraph } = Typography;
@@ -26,6 +27,7 @@ const Landing = () => {
 
   return (
     <div className="landing-section" id="landing-section">
+      <EditButton section="landing" />
       <div className="landing-content">
         <Row justify="center" align="middle">
           <Col xs={22} sm={20} md={16} lg={12}>

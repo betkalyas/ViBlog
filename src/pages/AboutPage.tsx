@@ -2,6 +2,7 @@ import { Row, Col, Typography } from 'antd';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
 import PageLayout from '../components/PageLayout';
+import EditButton from '../components/EditButton';
 import './Page.css';
 
 const { Title, Paragraph } = Typography;
@@ -26,6 +27,7 @@ const AboutPage = () => {
 
   return (
     <PageLayout>
+      <EditButton section="about" />
       <div className="page about-page">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>

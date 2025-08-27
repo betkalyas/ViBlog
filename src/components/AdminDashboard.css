@@ -12,6 +12,9 @@
   color: white;
   font-weight: bold;
   font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .admin-header {
@@ -50,4 +53,44 @@
 .edit-section h3 {
   margin-top: 0;
   color: #1d39c4;
+}
+
+/* Fix for logo and menu overlap */
+.admin-sider {
+  position: relative;
+}
+
+.admin-sider .logo {
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.admin-menu {
+  position: relative;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Ensure menu items don't overflow */
+.admin-menu .ant-menu-item a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Adjust collapsed state */
+.ant-layout-sider-collapsed .logo {
+  font-size: 14px;
+}
+
+.ant-layout-sider-collapsed .admin-menu .ant-menu-item {
+  padding: 0 24px !important;
+  text-align: center;
+}
+
+.ant-layout-sider-collapsed .admin-menu .ant-menu-item .anticon {
+  margin-right: 0;
+  font-size: 16px;
 }

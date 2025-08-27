@@ -3,6 +3,7 @@ import { GithubOutlined, LinkOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
 import PageLayout from '../components/PageLayout';
+import EditButton from '../components/EditButton';
 import './Page.css';
 
 const { Title } = Typography;
@@ -44,6 +45,7 @@ const ProjectsPage = () => {
 
   return (
     <PageLayout>
+      <EditButton section="projects" />
       <div className="page projects-page">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>

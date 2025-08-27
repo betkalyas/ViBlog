@@ -3,6 +3,7 @@ import { Row, Col, Typography, Timeline } from 'antd';
 import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import EditButton from './EditButton';
 import './EducationAndExperience.css';
 
 const { Title } = Typography;
@@ -71,6 +72,7 @@ const EducationAndExperience = () => {
 
   return (
     <div className="education-section" id="education-section">
+      <EditButton section="education-experience" />
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="education-content">

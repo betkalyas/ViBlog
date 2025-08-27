@@ -3,6 +3,7 @@ import { Row, Col, Typography, Card, Tag } from 'antd';
 import { GithubOutlined, LinkOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import EditButton from './EditButton';
 import './Projects.css';
 
 const { Title } = Typography;
@@ -44,6 +45,7 @@ const Projects = () => {
 
   return (
     <div className="projects-section" id="projects-section">
+      <EditButton section="projects" />
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="projects-content">

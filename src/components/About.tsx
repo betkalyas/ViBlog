@@ -2,6 +2,7 @@
 import { Row, Col, Typography } from 'antd';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import EditButton from './EditButton';
 import './About.css';
 
 const { Title, Paragraph } = Typography;
@@ -26,6 +27,7 @@ const About = () => {
 
   return (
     <div className="about-section" id="about-section">
+      <EditButton section="about" />
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="about-content">

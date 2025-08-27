@@ -1,0 +1,27 @@
+.edit-button {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--border-radius-full);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .edit-button {
+    top: 70px;
+    right: 15px;
+    font-size: 0.8rem;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-button {
+    top: 65px;
+    right: 10px;
+    font-size: 0.7rem;
+    padding: 0 8px;
+  }
+}

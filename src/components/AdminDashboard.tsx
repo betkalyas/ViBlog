@@ -74,15 +74,25 @@ const AdminDashboard: React.FC = () => {
 
   return (
     <Layout className="admin-dashboard">
-      <Sider trigger={null} collapsible collapsed={collapsed}>
+      <Sider 
+        trigger={null} 
+        collapsible 
+        collapsed={collapsed}
+        width={250}
+        collapsedWidth={80}
+        className="admin-sider"
+      >
         <div className="logo">
-          {collapsed ? 'AD' : 'Admin Dashboard'}
+          {collapsed ? 'MP' : 'MyPortfolio'}
         </div>
         <Menu
           theme="dark"
           mode="inline"
           selectedKeys={[location.pathname]}
           items={menuItems}
+          inlineIndent={16}
+          className="admin-menu"
+          style={{ marginTop: 0, paddingTop: 0 }}
         />
       </Sider>
       <Layout>

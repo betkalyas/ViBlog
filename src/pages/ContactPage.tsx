@@ -1,6 +1,7 @@
 import { Row, Col, Typography, Form, Input, Button, message } from 'antd';
 import { MailOutlined, PhoneOutlined, EnvironmentOutlined } from '@ant-design/icons';
 import PageLayout from '../components/PageLayout';
+import EditButton from '../components/EditButton';
 import './Page.css';
 
 const { Title, Paragraph } = Typography;
@@ -17,6 +18,7 @@ const ContactPage = () => {
 
   return (
     <PageLayout>
+      <EditButton section="contact" />
       <div className="page contact-page" id="contact-section">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>

@@ -3,6 +3,7 @@ import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/ico
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
 import PageLayout from '../components/PageLayout';
+import EditButton from '../components/EditButton';
 import './Page.css';
 
 const { Title } = Typography;
@@ -71,6 +72,7 @@ const EducationAndExperiencePage = () => {
 
   return (
     <PageLayout>
+      <EditButton section="education-experience" />
       <div className="page education-page" id="education-section">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>
