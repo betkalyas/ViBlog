@@ -19,12 +19,12 @@ const ContactPage = () => {
   return (
     <PageLayout>
       <EditButton section="contact" />
-      <div className="page contact-page" id="contact-section">
+      <div className="page contact-page">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>
             <div className="page-content">
               <Title level={2} className="page-title">
-                <a href="#contact-section" className="section-link">Contact Me</a>
+                Contact Me
               </Title>
               <Row gutter={[48, 24]}>
                 <Col xs={24} md={12}>

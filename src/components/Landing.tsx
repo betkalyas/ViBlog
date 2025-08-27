@@ -26,7 +26,7 @@ const Landing = () => {
   };
 
   return (
-    <div className="landing-section" id="landing-section">
+    <div className="landing-section">
       <EditButton section="landing" />
       <div className="landing-content">
         <Row justify="center" align="middle">

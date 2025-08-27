@@ -33,7 +33,7 @@ const AboutPage = () => {
           <Col xs={24} sm={22} md={20} lg={18}>
             <div className="page-content">
               <Title level={2} className="page-title">
-                <a href="#about-section" className="section-link">{aboutContent.title}</a>
+                {aboutContent.title}
               </Title>
               <div className="about-text">
                 {aboutContent.paragraphs.map((paragraph, index) => (

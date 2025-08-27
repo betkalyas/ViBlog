@@ -51,7 +51,7 @@ const BlogPage = () => {
             <div className="page-content">
               <div className="blog-header">
                 <Title level={2} className="page-title">
-                  <a href="#blog-section" className="section-link">Latest Blog Posts</a>
+                  Latest Blog Posts
                 </Title>
                 <Text type="secondary" className="blog-subtitle">
                   Thoughts, stories and ideas from my journey as a developer

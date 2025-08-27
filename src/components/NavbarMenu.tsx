@@ -15,17 +15,6 @@ const menuItems = [
 const NavbarMenu = () => {
   const location = useLocation();
   
-  // Create the menu for the dropdown
-  const menu = (
-    <Menu
-      selectedKeys={[location.pathname]}
-      items={menuItems.map(item => ({
-        key: item.key,
-        label: <Link to={item.key}>{item.label}</Link>,
-      }))}
-    />
-  );
-  
   return (
     <div className="navbar-menu-container">
       <Dropdown menu={{ items: menuItems.map(item => ({

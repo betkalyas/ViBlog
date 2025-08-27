@@ -183,27 +183,21 @@ interface AdminContextType {
   user: User | null;
   userProfile: UserProfile | null;
   isAdmin: boolean;
-  isEditor: boolean;
   isAnonymous: boolean;
   isLoading: boolean;
   content: PortfolioContent;
-  previewContent: PortfolioContent | null;
-  isPreviewMode: boolean;
   loginWithGoogle: () => Promise<void>;
   loginAnonymously: () => Promise<void>;
   logout: () => Promise<void>;
   updateContent: (newContent: PortfolioContent) => void;
   saveContent: () => Promise<void>;
-  enablePreview: (previewContent: PortfolioContent) => void;
-  disablePreview: () => void;
-  publishContent: () => Promise<void>;
   updateUserProfile: (profileData: Partial<UserProfile>) => Promise<void>;
-  addEducationExperienceItem: (item: EducationExperienceItem) => void;
-  removeEducationExperienceItem: (id: string) => void;
-  addProject: (project: Project) => void;
-  removeProject: (id: string) => void;
-  addBlogPost: (post: BlogPost) => void;
-  removeBlogPost: (id: string) => void;
+  addEducationExperienceItem: (item: EducationExperienceItem) => Promise<void>;
+  removeEducationExperienceItem: (id: string) => Promise<void>;
+  addProject: (project: Project) => Promise<void>;
+  removeProject: (id: string) => Promise<void>;
+  addBlogPost: (post: BlogPost) => Promise<void>;
+  removeBlogPost: (id: string) => Promise<void>;
 }
 
 export const AdminContext = createContext<AdminContextType | undefined>(undefined);
@@ -216,7 +210,6 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [isEditor, setIsEditor] = useState(false);
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [landingContent, setLandingContent] = useState<LandingContent>(defaultLandingContent);
@@ -224,8 +217,6 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const [educationExperience, setEducationExperience] = useState<EducationExperienceItem[]>(defaultEducationExperience);
   const [projects, setProjects] = useState<Project[]>(defaultProjects);
   const [blog, setBlog] = useState<BlogPost[]>(defaultBlog);
-  const [previewContent, setPreviewContent] = useState<PortfolioContent | null>(null);
-  const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   // Function to create or update user profile
   const createUserProfile = async (user: User): Promise<UserProfile> => {
@@ -338,17 +329,14 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
           
           // Set role flags based on profile
           setIsAdmin(profile.role === 'admin');
-          setIsEditor(profile.role === 'editor' || profile.role === 'admin');
         } catch (error) {
           console.error("Error creating user profile:", error);
           setUserProfile(null);
           setIsAdmin(false);
-          setIsEditor(false);
         }
       } else {
         setUserProfile(null);
         setIsAdmin(false);
-        setIsEditor(false);
         setIsAnonymous(false);
       }
     });
@@ -380,11 +368,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  // Get current content based on preview mode
+  // Get current content
   const getCurrentContent = (): PortfolioContent => {
-    if (isPreviewMode && previewContent) {
-      return previewContent;
-    }
     return {
       landing: landingContent,
       about: aboutContent,
@@ -396,15 +381,11 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
 
   // Update content in state
   const updateContent = (newContent: PortfolioContent) => {
-    if (isPreviewMode && previewContent) {
-      setPreviewContent(newContent);
-    } else {
-      setLandingContent(newContent.landing);
-      setAboutContent(newContent.about);
-      setEducationExperience(newContent.educationExperience);
-      setProjects(newContent.projects);
-      setBlog(newContent.blog);
-    }
+    setLandingContent(newContent.landing);
+    setAboutContent(newContent.about);
+    setEducationExperience(newContent.educationExperience);
+    setProjects(newContent.projects);
+    setBlog(newContent.blog);
   };
 
   // Save all content to Firestore
@@ -462,78 +443,6 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  const enablePreview = (previewContent: PortfolioContent) => {
-    setPreviewContent(previewContent);
-    setIsPreviewMode(true);
-  };
-
-  const disablePreview = () => {
-    setPreviewContent(null);
-    setIsPreviewMode(false);
-  };
-
-  const publishContent = async () => {
-    if (!user || !isAdmin) return;
-    
-    try {
-      const contentToPublish = previewContent || getCurrentContent();
-      
-      // Save landing content
-      await setDoc(doc(db, "content", "landing"), contentToPublish.landing);
-      
-      // Save about content
-      await setDoc(doc(db, "content", "about"), contentToPublish.about);
-      
-      // Save education and experience items
-      // First, delete all existing items
-      const educationSnapshot = await getDocs(collection(db, "educationExperience"));
-      const deleteEducationPromises = educationSnapshot.docs.map(doc => deleteDoc(doc.ref));
-      await Promise.all(deleteEducationPromises);
-      
-      // Then add all current items
-      const addEducationPromises = contentToPublish.educationExperience.map(item => 
-        setDoc(doc(db, "educationExperience", item.id), item)
-      );
-      await Promise.all(addEducationPromises);
-      
-      // Save projects
-      // First, delete all existing projects
-      const projectsSnapshot = await getDocs(collection(db, "projects"));
-      const deleteProjectsPromises = projectsSnapshot.docs.map(doc => deleteDoc(doc.ref));
-      await Promise.all(deleteProjectsPromises);
-      
-      // Then add all current projects
-      const addProjectsPromises = contentToPublish.projects.map(project => 
-        setDoc(doc(db, "projects", project.id), project)
-      );
-      await Promise.all(addProjectsPromises);
-      
-      // Save blog posts
-      // First, delete all existing blog posts
-      const blogSnapshot = await getDocs(collection(db, "blog"));
-      const deleteBlogPromises = blogSnapshot.docs.map(doc => deleteDoc(doc.ref));
-      await Promise.all(deleteBlogPromises);
-      
-      // Then add all current blog posts
-      const addBlogPromises = contentToPublish.blog.map(post => 
-        setDoc(doc(db, "blog", post.id), post)
-      );
-      await Promise.all(addBlogPromises);
-      
-      // Update state
-      setLandingContent(contentToPublish.landing);
-      setAboutContent(contentToPublish.about);
-      setEducationExperience(contentToPublish.educationExperience);
-      setProjects(contentToPublish.projects);
-      setBlog(contentToPublish.blog);
-      
-      disablePreview();
-      console.log("Content published successfully");
-    } catch (error) {
-      console.error("Error publishing content:", error);
-    }
-  };
-
   const updateUserProfile = async (profileData: Partial<UserProfile>) => {
     if (!user) return;
     
@@ -556,126 +465,78 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const addEducationExperienceItem = async (item: EducationExperienceItem) => {
     const currentContent = getCurrentContent();
     const updatedEducation = [...currentContent.educationExperience, item];
-    const updatedContent = {
-      ...currentContent,
-      educationExperience: updatedEducation
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setEducationExperience(updatedEducation);
-      // Save to Firestore
-      try {
-        await setDoc(doc(db, "educationExperience", item.id), item);
-      } catch (error) {
-        console.error("Error adding education/experience item:", error);
-      }
+    setEducationExperience(updatedEducation);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "educationExperience", item.id), item);
+    } catch (error) {
+      console.error("Error adding education/experience item:", error);
     }
   };
 
   const removeEducationExperienceItem = async (id: string) => {
     const currentContent = getCurrentContent();
     const updatedEducation = currentContent.educationExperience.filter(item => item.id !== id);
-    const updatedContent = {
-      ...currentContent,
-      educationExperience: updatedEducation
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setEducationExperience(updatedEducation);
-      // Remove from Firestore
-      try {
-        await deleteDoc(doc(db, "educationExperience", id));
-      } catch (error) {
-        console.error("Error removing education/experience item:", error);
-      }
+    setEducationExperience(updatedEducation);
+    // Remove from Firestore
+    try {
+      await deleteDoc(doc(db, "educationExperience", id));
+    } catch (error) {
+      console.error("Error removing education/experience item:", error);
     }
   };
 
   const addProject = async (project: Project) => {
     const currentContent = getCurrentContent();
     const updatedProjects = [...currentContent.projects, project];
-    const updatedContent = {
-      ...currentContent,
-      projects: updatedProjects
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setProjects(updatedProjects);
-      // Save to Firestore
-      try {
-        await setDoc(doc(db, "projects", project.id), project);
-      } catch (error) {
-        console.error("Error adding project:", error);
-      }
+    setProjects(updatedProjects);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "projects", project.id), project);
+    } catch (error) {
+      console.error("Error adding project:", error);
     }
   };
 
   const removeProject = async (id: string) => {
     const currentContent = getCurrentContent();
     const updatedProjects = currentContent.projects.filter(project => project.id !== id);
-    const updatedContent = {
-      ...currentContent,
-      projects: updatedProjects
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setProjects(updatedProjects);
-      // Remove from Firestore
-      try {
-        await deleteDoc(doc(db, "projects", id));
-      } catch (error) {
-        console.error("Error removing project:", error);
-      }
+    setProjects(updatedProjects);
+    // Remove from Firestore
+    try {
+      await deleteDoc(doc(db, "projects", id));
+    } catch (error) {
+      console.error("Error removing project:", error);
     }
   };
 
   const addBlogPost = async (post: BlogPost) => {
     const currentContent = getCurrentContent();
     const updatedBlog = [...currentContent.blog, post];
-    const updatedContent = {
-      ...currentContent,
-      blog: updatedBlog
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setBlog(updatedBlog);
-      // Save to Firestore
-      try {
-        await setDoc(doc(db, "blog", post.id), post);
-      } catch (error) {
-        console.error("Error adding blog post:", error);
-      }
+    setBlog(updatedBlog);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "blog", post.id), post);
+    } catch (error) {
+      console.error("Error adding blog post:", error);
     }
   };
 
   const removeBlogPost = async (id: string) => {
     const currentContent = getCurrentContent();
     const updatedBlog = currentContent.blog.filter(post => post.id !== id);
-    const updatedContent = {
-      ...currentContent,
-      blog: updatedBlog
-    };
     
-    if (isPreviewMode) {
-      setPreviewContent(updatedContent);
-    } else {
-      setBlog(updatedBlog);
-      // Remove from Firestore
-      try {
-        await deleteDoc(doc(db, "blog", id));
-      } catch (error) {
-        console.error("Error removing blog post:", error);
-      }
+    setBlog(updatedBlog);
+    // Remove from Firestore
+    try {
+      await deleteDoc(doc(db, "blog", id));
+    } catch (error) {
+      console.error("Error removing blog post:", error);
     }
   };
 
@@ -683,20 +544,14 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     user,
     userProfile,
     isAdmin,
-    isEditor,
     isAnonymous,
     isLoading,
     content: getCurrentContent(),
-    previewContent,
-    isPreviewMode,
     loginWithGoogle,
     loginAnonymously,
     logout,
     updateContent,
     saveContent,
-    enablePreview,
-    disablePreview,
-    publishContent,
     updateUserProfile,
     addEducationExperienceItem,
     removeEducationExperienceItem,

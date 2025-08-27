@@ -17,10 +17,10 @@ const EditButton: React.FC<EditButtonProps> = ({ section }) => {
     return null;
   }
   
-  const { isAdmin, isEditor } = adminContext;
+  const { isAdmin } = adminContext;
   
-  // Only show the edit button for admins and editors
-  if (!(isAdmin || isEditor)) {
+  // Only show the edit button for admins
+  if (!isAdmin) {
     return null;
   }
   

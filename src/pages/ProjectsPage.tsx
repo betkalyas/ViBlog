@@ -51,7 +51,7 @@ const ProjectsPage = () => {
           <Col xs={24} sm={22} md={20} lg={18}>
             <div className="page-content">
               <Title level={2} className="page-title">
-                <a href="#projects-section" className="section-link">Projects</a>
+                Projects
               </Title>
               <Row gutter={[24, 24]} className="projects-grid">
                 {projectsContent.map(project => (

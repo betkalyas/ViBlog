@@ -73,12 +73,12 @@ const EducationAndExperiencePage = () => {
   return (
     <PageLayout>
       <EditButton section="education-experience" />
-      <div className="page education-page" id="education-section">
+      <div className="page education-page">
         <Row justify="center">
           <Col xs={24} sm={22} md={20} lg={18}>
             <div className="page-content">
               <Title level={2} className="page-title">
-                <a href="#education-section" className="section-link">Education & Experience</a>
+                Education & Experience
               </Title>
               <Timeline 
                 items={timelineItems} 

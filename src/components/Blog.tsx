@@ -43,14 +43,14 @@ const Blog = () => {
   ];
 
   return (
-    <div className="blog-section" id="blog-section">
+    <div className="blog-section">
       <EditButton section="blog" />
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="blog-content">
             <div className="blog-header">
               <Title level={2} className="blog-title">
-                <a href="#blog-section" className="section-link">Latest Blog Posts</a>
+                Latest Blog Posts
               </Title>
               <Text type="secondary" className="blog-subtitle">
                 Thoughts, stories and ideas from my journey as a developer

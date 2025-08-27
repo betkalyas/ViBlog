@@ -1,17 +1,19 @@
 import React, { useContext, useEffect } from 'react';
 import { Dropdown, Button, Avatar, message } from 'antd';
-import { UserOutlined, LogoutOutlined, EditOutlined, EyeOutlined, GoogleOutlined, ProfileOutlined } from '@ant-design/icons';
+import { UserOutlined, LogoutOutlined, GoogleOutlined, ProfileOutlined } from '@ant-design/icons';
+import { useNavigate } from 'react-router-dom';
 import { AdminContext } from '../contexts/AdminContext';
 import './UserDropdown.css';
 
 const UserDropdown: React.FC = () => {
   const adminContext = useContext(AdminContext);
+  const navigate = useNavigate();
 
   if (!adminContext) {
     throw new Error('UserDropdown must be used within an AdminProvider');
   }
 
-  const { user, isAdmin, isEditor, isAnonymous, loginWithGoogle, loginAnonymously, logout, enablePreview, disablePreview, isPreviewMode } = adminContext;
+  const { user, isAdmin, isAnonymous, loginWithGoogle, loginAnonymously, logout } = adminContext;
 
   // Automatically sign in anonymous users
   useEffect(() => {
@@ -33,18 +35,13 @@ const UserDropdown: React.FC = () => {
         }, 100);
         message.success('You have been logged out successfully');
         break;
-      case 'enablePreview':
-        // In a real implementation, you would pass the actual content
-        enablePreview(adminContext.content);
-        message.success('Preview mode enabled');
-        break;
-      case 'disablePreview':
-        disablePreview();
-        message.success('Preview mode disabled');
-        break;
       case 'profile':
         // Navigate to profile page
-        window.location.hash = '#/profile';
+        navigate('/profile');
+        break;
+      case 'admin':
+        // Navigate to admin dashboard
+        navigate('/admin');
         break;
       default:
         break;
@@ -62,8 +59,7 @@ const UserDropdown: React.FC = () => {
               </div>
               <div className="user-role">
                 {isAnonymous ? 'Anonymous User' : 
-                 isAdmin ? 'Administrator' : 
-                 isEditor ? 'Editor' : 'Registered User'}
+                 isAdmin ? 'Administrator' : 'Registered User'}
               </div>
             </div>
           ),
@@ -74,12 +70,12 @@ const UserDropdown: React.FC = () => {
           icon: <ProfileOutlined />,
           label: 'Profile'
         },
-        ...(isEditor || isAdmin
+        ...(isAdmin
           ? [
               {
-                key: isPreviewMode ? 'disablePreview' : 'enablePreview',
-                icon: isPreviewMode ? <EyeOutlined /> : <EditOutlined />,
-                label: isPreviewMode ? 'View Published' : 'Edit Content'
+                key: 'admin',
+                icon: <ProfileOutlined />,
+                label: 'Admin Dashboard'
               }
             ]
           : []),

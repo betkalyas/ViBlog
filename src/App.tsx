@@ -1,11 +1,5 @@
 import './App.css';
 import { AdminProvider } from './contexts/AdminContext';
-import AdminToolbar from './components/AdminToolbar';
-import EditableLanding from './components/EditableLanding';
-import EditableAbout from './components/EditableAbout';
-import EditableEducationAndExperience from './components/EditableEducationAndExperience';
-import EditableProjects from './components/EditableProjects';
-import EditableBlog from './components/EditableBlog';
 import PageLayout from './components/PageLayout';
 import UserProfile from './components/UserProfile';
 import { useContext, useState, useEffect } from 'react';
@@ -20,6 +14,8 @@ import Blog from './components/Blog';
 
 // Admin components
 import AdminDashboard from './components/AdminDashboard';
+
+// Admin section components
 import LandingAdmin from './components/LandingAdmin';
 import AboutAdmin from './components/AboutAdmin';
 import EducationExperienceAdmin from './components/EducationExperienceAdmin';
@@ -32,6 +28,7 @@ import ProjectsPage from './pages/ProjectsPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import EducationAndExperiencePage from './pages/EducationAndExperiencePage';
+import ProfilePage from './pages/ProfilePage';
 
 // React Router
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -44,7 +41,7 @@ const AppContent = () => {
     throw new Error('AppContent must be used within an AdminProvider');
   }
 
-  const { isAdmin, isEditor, isPreviewMode, isLoading } = adminContext;
+  const { isAdmin, isLoading } = adminContext;
 
   // Handle hash-based routing
   useEffect(() => {
@@ -84,33 +81,29 @@ const AppContent = () => {
   }
   
   // Render home view
-  // Determine which components to show based on user role and preview mode
-  const showEditableComponents = (isAdmin || isEditor) && isPreviewMode;
-  
   return (
     <PageLayout>
-      {(isAdmin || isEditor) && isPreviewMode && <AdminToolbar />}
       <div className="section">
-        {showEditableComponents ? <EditableLanding /> : <Landing />}
+        <Landing />
       </div>
       <div className="section">
         <div className="container">
-          {showEditableComponents ? <EditableAbout /> : <About />}
+          <About />
         </div>
       </div>
       <div className="section">
         <div className="container">
-          {showEditableComponents ? <EditableEducationAndExperience /> : <EducationAndExperience />}
+          <EducationAndExperience />
         </div>
       </div>
       <div className="section">
         <div className="container">
-          {showEditableComponents ? <EditableProjects /> : <Projects />}
+          <Projects />
         </div>
       </div>
       <div className="section">
         <div className="container">
-          {showEditableComponents ? <EditableBlog /> : <Blog />}
+          <Blog />
         </div>
       </div>
     </PageLayout>
@@ -123,7 +116,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<AppContent />} />
-          <Route path="/profile" element={<AppContent />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/education-experience" element={<EducationAndExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />

@@ -71,13 +71,13 @@ const EducationAndExperience = () => {
   }));
 
   return (
-    <div className="education-section" id="education-section">
+    <div className="education-section">
       <EditButton section="education-experience" />
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="education-content">
             <Title level={2} className="education-title">
-              <a href="#education-section" className="section-link">Education & Experience</a>
+              Education & Experience
             </Title>
             <Timeline 
               items={timelineItems} 
