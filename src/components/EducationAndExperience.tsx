@@ -74,7 +74,9 @@ const EducationAndExperience = () => {
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="education-content">
-            <Title level={2} className="education-title">Education & Experience</Title>
+            <Title level={2} className="education-title">
+              <a href="#education-section" className="section-link">Education & Experience</a>
+            </Title>
             <Timeline 
               items={timelineItems} 
               className="education-timeline"

@@ -29,7 +29,9 @@ const About = () => {
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="about-content">
-            <Title level={2} className="about-title">{aboutContent.title}</Title>
+            <Title level={2} className="about-title">
+              <a href="#about-section" className="section-link">{aboutContent.title}</a>
+            </Title>
             <div className="about-text">
               {aboutContent.paragraphs.map((paragraph, index) => (
                 <Paragraph className="about-paragraph" key={index}>

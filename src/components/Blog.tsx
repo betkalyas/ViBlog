@@ -47,7 +47,9 @@ const Blog = () => {
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="blog-content">
             <div className="blog-header">
-              <Title level={2} className="blog-title">Latest Blog Posts</Title>
+              <Title level={2} className="blog-title">
+                <a href="#blog-section" className="section-link">Latest Blog Posts</a>
+              </Title>
               <Text type="secondary" className="blog-subtitle">
                 Thoughts, stories and ideas from my journey as a developer
               </Text>

@@ -1,5 +1,6 @@
 
 import { Row, Col, Typography, Button } from 'antd';
+import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
 import './Landing.css';
@@ -43,12 +44,16 @@ const Landing = () => {
                 {landingContent.subtitle}
               </Paragraph>
               <div className="landing-buttons">
-                <Button type="primary" size="large" className="landing-button">
-                  {landingContent.primaryButtonText}
-                </Button>
-                <Button size="large" className="landing-button secondary">
-                  {landingContent.secondaryButtonText}
-                </Button>
+                <Link to="/projects">
+                  <Button type="primary" size="large" className="landing-button">
+                    {landingContent.primaryButtonText}
+                  </Button>
+                </Link>
+                <Link to="/contact">
+                  <Button size="large" className="landing-button secondary">
+                    {landingContent.secondaryButtonText}
+                  </Button>
+                </Link>
                 {adminContext && !adminContext.user && (
                   <Button size="large" className="landing-button" onClick={handleLogin}>
                     Admin Login

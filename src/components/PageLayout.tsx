@@ -1,6 +1,6 @@
 import { Layout } from 'antd';
-import './PageLayout.css';
 import Navbar from './Navbar';
+import './PageLayout.css';
 
 const { Header, Content, Footer } = Layout;
 
@@ -14,6 +14,10 @@ const PageLayout = ({ children }: PageLayoutProps) => {
       <Header className="page-header">
         <div className="header-container">
           <Navbar />
+          <div className="logo">
+            <a href="/">My Portfolio</a>
+          </div>
+          <div className="header-spacer"></div>
         </div>
       </Header>
       <Content className="page-content">
@@ -21,7 +25,7 @@ const PageLayout = ({ children }: PageLayoutProps) => {
       </Content>
       <Footer className="page-footer">
         <div className="footer-container">
-          Portfolio ©2025 Created by Gemini
+          Portfolio ©2025 Created by Me
         </div>
       </Footer>
     </Layout>

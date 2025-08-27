@@ -47,7 +47,9 @@ const Projects = () => {
       <Row justify="center">
         <Col xs={24} sm={22} md={20} lg={18}>
           <div className="projects-content">
-            <Title level={2} className="projects-title">Projects</Title>
+            <Title level={2} className="projects-title">
+              <a href="#projects-section" className="section-link">Projects</a>
+            </Title>
             <Row gutter={[24, 24]} className="projects-grid">
               {projectsContent.map(project => (
                 <Col xs={24} sm={12} md={8} key={project.id}>

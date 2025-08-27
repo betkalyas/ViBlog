@@ -26,6 +26,12 @@ import EducationExperienceAdmin from './components/EducationExperienceAdmin';
 import ProjectsAdmin from './components/ProjectsAdmin';
 import BlogAdmin from './components/BlogAdmin';
 
+// New pages
+import AboutPage from './pages/AboutPage';
+import ProjectsPage from './pages/ProjectsPage';
+import BlogPage from './pages/BlogPage';
+import ContactPage from './pages/ContactPage';
+
 // React Router
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
@@ -66,15 +72,13 @@ const AppContent = () => {
   // Render profile view
   if (currentView === 'profile') {
     return (
-      <div className="app-wrapper">
-        <PageLayout>
-          <div className="section profile-section">
-            <div className="container-full">
-              <UserProfile />
-            </div>
+      <PageLayout>
+        <div className="section profile-section">
+          <div className="container-full">
+            <UserProfile />
           </div>
-        </PageLayout>
-      </div>
+        </div>
+      </PageLayout>
     );
   }
   
@@ -83,34 +87,32 @@ const AppContent = () => {
   const showEditableComponents = (isAdmin || isEditor) && isPreviewMode;
   
   return (
-    <div className="app-wrapper">
+    <PageLayout>
       {(isAdmin || isEditor) && isPreviewMode && <AdminToolbar />}
-      <PageLayout>
-        <div className="section">
-          {showEditableComponents ? <EditableLanding /> : <Landing />}
+      <div className="section">
+        {showEditableComponents ? <EditableLanding /> : <Landing />}
+      </div>
+      <div className="section">
+        <div className="container">
+          {showEditableComponents ? <EditableAbout /> : <About />}
         </div>
-        <div className="section">
-          <div className="container">
-            {showEditableComponents ? <EditableAbout /> : <About />}
-          </div>
+      </div>
+      <div className="section">
+        <div className="container">
+          {showEditableComponents ? <EditableEducationAndExperience /> : <EducationAndExperience />}
         </div>
-        <div className="section">
-          <div className="container">
-            {showEditableComponents ? <EditableEducationAndExperience /> : <EducationAndExperience />}
-          </div>
+      </div>
+      <div className="section">
+        <div className="container">
+          {showEditableComponents ? <EditableProjects /> : <Projects />}
         </div>
-        <div className="section">
-          <div className="container">
-            {showEditableComponents ? <EditableProjects /> : <Projects />}
-          </div>
+      </div>
+      <div className="section">
+        <div className="container">
+          {showEditableComponents ? <EditableBlog /> : <Blog />}
         </div>
-        <div className="section">
-          <div className="container">
-            {showEditableComponents ? <EditableBlog /> : <Blog />}
-          </div>
-        </div>
-      </PageLayout>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 
@@ -121,6 +123,10 @@ function App() {
         <Routes>
           <Route path="/" element={<AppContent />} />
           <Route path="/profile" element={<AppContent />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={
             <ProtectedRoute>
               <AdminDashboard />
