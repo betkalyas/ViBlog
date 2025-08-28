@@ -2,7 +2,7 @@
   height: 100vh;
 }
 
-.admin-dashboard .logo {
+.custom-logo {
   height: 32px;
   margin: 16px;
   background: rgba(255, 255, 255, 0.3);
@@ -12,12 +12,12 @@
   color: white;
   font-weight: bold;
   font-size: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
 }
 
-.admin-header {
+.custom-header {
   background: #fff;
   padding: 0;
   display: flex;
@@ -26,11 +26,13 @@
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
 }
 
-.header-actions {
+.custom-header-actions {
   margin-right: 24px;
+  display: flex;
+  align-items: center;
 }
 
-.admin-content {
+.custom-content {
   margin: 24px 16px;
   padding: 24px;
   background: #fff;
@@ -38,59 +40,82 @@
   overflow: auto;
 }
 
-.section-title {
-  margin-bottom: 24px;
-  color: #1d39c4;
+/* Ensure proper stacking */
+.custom-sider {
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
 }
 
-.edit-section {
-  background: #f0f5ff;
-  padding: 24px;
-  border-radius: 8px;
-  margin-bottom: 24px;
-}
-
-.edit-section h3 {
-  margin-top: 0;
-  color: #1d39c4;
-}
-
-/* Fix for logo and menu overlap */
-.admin-sider {
-  position: relative;
-}
-
-.admin-sider .logo {
-  position: relative;
-  z-index: 10;
+/* Fix logo positioning */
+.custom-sider .custom-logo {
+  order: -1;
   flex-shrink: 0;
 }
 
-.admin-menu {
-  position: relative;
+/* Menu container */
+.custom-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-sider .custom-menu {
+  flex: 1;
   margin-top: 0 !important;
-  padding-top: 0 !important;
 }
 
-/* Ensure menu items don't overflow */
-.admin-menu .ant-menu-item a {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Adjust collapsed state */
-.ant-layout-sider-collapsed .logo {
+/* Collapsed mode specific fixes */
+.ant-layout-sider-collapsed .custom-logo {
   font-size: 14px;
+  margin: 16px 8px;
 }
 
-.ant-layout-sider-collapsed .admin-menu .ant-menu-item {
-  padding: 0 24px !important;
-  text-align: center;
+/* Center menu items when collapsed */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  text-align: center !important;
+  height: 40px !important;
 }
 
-.ant-layout-sider-collapsed .admin-menu .ant-menu-item .anticon {
-  margin-right: 0;
-  font-size: 16px;
+/* Center icons in collapsed mode */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item .anticon {
+  margin: 0 !important;
+  font-size: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Hide text in collapsed mode */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item .ant-menu-title-content {
+  display: none !important;
+}
+
+/* Ensure active item styling */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item-selected {
+  background-color: #1890ff !important;
+}
+
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item-selected .anticon {
+  color: white !important;
+}
+
+/* Fix for menu item clickability */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item {
+  pointer-events: auto !important;
+}
+
+/* Hover effect for menu items */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* User dropdown in admin header */
+.admin-user-dropdown {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }

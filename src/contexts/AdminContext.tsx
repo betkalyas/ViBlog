@@ -54,7 +54,8 @@ export interface BlogPost {
 export interface PortfolioContent {
   landing: LandingContent;
   about: AboutContent;
-  educationExperience: EducationExperienceItem[];
+  education: EducationExperienceItem[];
+  experience: EducationExperienceItem[];
   projects: Project[];
   blog: BlogPost[];
 }
@@ -92,21 +93,24 @@ const defaultAboutContent: AboutContent = {
   ]
 };
 
-const defaultEducationExperience: EducationExperienceItem[] = [
-  {
-    id: "1",
-    title: "Software Engineer at Google",
-    subtitle: "Mountain View, CA",
-    date: "2022 - Present",
-    description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
-    icon: "BankOutlined"
-  },
+const defaultEducation: EducationExperienceItem[] = [
   {
     id: "2",
     title: "University of California, Berkeley",
     subtitle: "Berkeley, CA",
     date: "2018 - 2022",
     description: "B.S. in Computer Science with a focus on Artificial Intelligence and Machine Learning. Graduated with honors and completed several research projects in collaboration with faculty.",
+    icon: "BankOutlined"
+  }
+];
+
+const defaultExperience: EducationExperienceItem[] = [
+  {
+    id: "1",
+    title: "Software Engineer at Google",
+    subtitle: "Mountain View, CA",
+    date: "2022 - Present",
+    description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
     icon: "BankOutlined"
   },
   {
@@ -214,7 +218,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [landingContent, setLandingContent] = useState<LandingContent>(defaultLandingContent);
   const [aboutContent, setAboutContent] = useState<AboutContent>(defaultAboutContent);
-  const [educationExperience, setEducationExperience] = useState<EducationExperienceItem[]>(defaultEducationExperience);
+  const [education, setEducation] = useState<EducationExperienceItem[]>(defaultEducation);
+  const [experience, setExperience] = useState<EducationExperienceItem[]>(defaultExperience);
   const [projects, setProjects] = useState<Project[]>(defaultProjects);
   const [blog, setBlog] = useState<BlogPost[]>(defaultBlog);
 
@@ -280,11 +285,18 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
         setAboutContent(aboutDoc.data() as AboutContent);
       }
 
-      // Load education and experience
-      const educationSnapshot = await getDocs(collection(db, "educationExperience"));
+      // Load education
+      const educationSnapshot = await getDocs(collection(db, "education"));
       if (!educationSnapshot.empty) {
         const educationData = educationSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as EducationExperienceItem));
-        setEducationExperience(educationData);
+        setEducation(educationData);
+      }
+
+      // Load experience
+      const experienceSnapshot = await getDocs(collection(db, "experience"));
+      if (!experienceSnapshot.empty) {
+        const experienceData = experienceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as EducationExperienceItem));
+        setExperience(experienceData);
       }
 
       // Load projects
@@ -373,7 +385,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     return {
       landing: landingContent,
       about: aboutContent,
-      educationExperience,
+      education,
+      experience,
       projects,
       blog
     };
@@ -383,7 +396,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const updateContent = (newContent: PortfolioContent) => {
     setLandingContent(newContent.landing);
     setAboutContent(newContent.about);
-    setEducationExperience(newContent.educationExperience);
+    setEducation(newContent.education);
+    setExperience(newContent.experience);
     setProjects(newContent.projects);
     setBlog(newContent.blog);
   };
@@ -401,17 +415,29 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
       // Save about content
       await setDoc(doc(db, "content", "about"), currentContent.about);
       
-      // Save education and experience items
+      // Save education items
       // First, delete all existing items
-      const educationSnapshot = await getDocs(collection(db, "educationExperience"));
+      const educationSnapshot = await getDocs(collection(db, "education"));
       const deleteEducationPromises = educationSnapshot.docs.map(doc => deleteDoc(doc.ref));
       await Promise.all(deleteEducationPromises);
       
       // Then add all current items
-      const addEducationPromises = currentContent.educationExperience.map(item => 
-        setDoc(doc(db, "educationExperience", item.id), item)
+      const addEducationPromises = currentContent.education.map(item => 
+        setDoc(doc(db, "education", item.id), item)
       );
       await Promise.all(addEducationPromises);
+      
+      // Save experience items
+      // First, delete all existing items
+      const experienceSnapshot = await getDocs(collection(db, "experience"));
+      const deleteExperiencePromises = experienceSnapshot.docs.map(doc => deleteDoc(doc.ref));
+      await Promise.all(deleteExperiencePromises);
+      
+      // Then add all current items
+      const addExperiencePromises = currentContent.experience.map(item => 
+        setDoc(doc(db, "experience", item.id), item)
+      );
+      await Promise.all(addExperiencePromises);
       
       // Save projects
       // First, delete all existing projects
@@ -462,29 +488,55 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  const addEducationExperienceItem = async (item: EducationExperienceItem) => {
+  const addEducationItem = async (item: EducationExperienceItem) => {
     const currentContent = getCurrentContent();
-    const updatedEducation = [...currentContent.educationExperience, item];
+    const updatedEducation = [...currentContent.education, item];
     
-    setEducationExperience(updatedEducation);
+    setEducation(updatedEducation);
     // Save to Firestore
     try {
-      await setDoc(doc(db, "educationExperience", item.id), item);
+      await setDoc(doc(db, "education", item.id), item);
     } catch (error) {
-      console.error("Error adding education/experience item:", error);
+      console.error("Error adding education item:", error);
     }
   };
 
-  const removeEducationExperienceItem = async (id: string) => {
+  const removeEducationItem = async (id: string) => {
     const currentContent = getCurrentContent();
-    const updatedEducation = currentContent.educationExperience.filter(item => item.id !== id);
+    const updatedEducation = currentContent.education.filter(item => item.id !== id);
     
-    setEducationExperience(updatedEducation);
+    setEducation(updatedEducation);
     // Remove from Firestore
     try {
-      await deleteDoc(doc(db, "educationExperience", id));
+      await deleteDoc(doc(db, "education", id));
     } catch (error) {
-      console.error("Error removing education/experience item:", error);
+      console.error("Error removing education item:", error);
+    }
+  };
+
+  const addExperienceItem = async (item: EducationExperienceItem) => {
+    const currentContent = getCurrentContent();
+    const updatedExperience = [...currentContent.experience, item];
+    
+    setExperience(updatedExperience);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "experience", item.id), item);
+    } catch (error) {
+      console.error("Error adding experience item:", error);
+    }
+  };
+
+  const removeExperienceItem = async (id: string) => {
+    const currentContent = getCurrentContent();
+    const updatedExperience = currentContent.experience.filter(item => item.id !== id);
+    
+    setExperience(updatedExperience);
+    // Remove from Firestore
+    try {
+      await deleteDoc(doc(db, "experience", id));
+    } catch (error) {
+      console.error("Error removing experience item:", error);
     }
   };
 
@@ -553,8 +605,10 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     updateContent,
     saveContent,
     updateUserProfile,
-    addEducationExperienceItem,
-    removeEducationExperienceItem,
+    addEducationItem,
+    removeEducationItem,
+    addExperienceItem,
+    removeExperienceItem,
     addProject,
     removeProject,
     addBlogPost,

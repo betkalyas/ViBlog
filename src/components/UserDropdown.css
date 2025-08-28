@@ -37,6 +37,15 @@
   background-color: transparent !important;
 }
 
+/* Admin dropdown specific styling */
+.admin-user-dropdown .user-dropdown-button {
+  background-color: transparent;
+}
+
+.admin-user-dropdown .user-dropdown-button:hover {
+  background-color: var(--neutral-100);
+}
+
 /* Responsive adjustments for small screens */
 @media (max-width: 768px) {
   .user-dropdown-button {

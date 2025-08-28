@@ -5,6 +5,7 @@
   --primary-500: #1890ff;
   --primary-600: #096dd9;
   --secondary-500: #52c41a;
+  --accent-500: #722ed1;
   --neutral-100: #f5f5f5;
   --neutral-200: #e8e8e8;
   --neutral-800: #262626;
@@ -30,12 +31,14 @@
   
   /* Transitions */
   --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
   --transition-medium: 0.3s ease;
   
   /* Border radius */
-  --border-radius-sm: 4px;
-  --border-radius-md: 8px;
-  --border-radius-lg: 12px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
 }
 
 body {

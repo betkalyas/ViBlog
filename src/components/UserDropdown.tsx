@@ -1,13 +1,14 @@
 import React, { useContext, useEffect } from 'react';
 import { Dropdown, Button, Avatar, message } from 'antd';
-import { UserOutlined, LogoutOutlined, GoogleOutlined, ProfileOutlined } from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom';
+import { UserOutlined, LogoutOutlined, GoogleOutlined, ProfileOutlined, DashboardOutlined, HomeOutlined, FolderOutlined, FileTextOutlined } from '@ant-design/icons';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { AdminContext } from '../contexts/AdminContext';
 import './UserDropdown.css';
 
 const UserDropdown: React.FC = () => {
   const adminContext = useContext(AdminContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
   if (!adminContext) {
     throw new Error('UserDropdown must be used within an AdminProvider');
@@ -43,10 +44,17 @@ const UserDropdown: React.FC = () => {
         // Navigate to admin dashboard
         navigate('/admin');
         break;
+      case 'public-view':
+        // Navigate to home page
+        navigate('/');
+        break;
       default:
         break;
     }
   };
+
+  // Check if we're in the admin area
+  const isAdminArea = location.pathname.startsWith('/admin');
 
   const menuItems = user
     ? [
@@ -73,9 +81,56 @@ const UserDropdown: React.FC = () => {
         ...(isAdmin
           ? [
               {
-                key: 'admin',
-                icon: <ProfileOutlined />,
-                label: 'Admin Dashboard'
+                key: 'admin-submenu',
+                icon: <DashboardOutlined />,
+                label: 'Admin',
+                children: [
+                  {
+                    key: 'admin-dashboard',
+                    icon: <DashboardOutlined />,
+                    label: 'Dashboard',
+                    onClick: () => navigate('/admin')
+                  },
+                  {
+                    key: 'admin-landing',
+                    icon: <HomeOutlined />,
+                    label: 'Landing',
+                    onClick: () => navigate('/admin/landing')
+                  },
+                  {
+                    key: 'admin-about',
+                    icon: <UserOutlined />,
+                    label: 'About',
+                    onClick: () => navigate('/admin/about')
+                  },
+                  {
+                    key: 'admin-education-experience',
+                    icon: <ProfileOutlined />,
+                    label: 'Education & Experience',
+                    onClick: () => navigate('/admin/education-experience')
+                  },
+                  {
+                    key: 'admin-projects',
+                    icon: <FolderOutlined />,
+                    label: 'Projects',
+                    onClick: () => navigate('/admin/projects')
+                  },
+                  {
+                    key: 'admin-blog',
+                    icon: <FileTextOutlined />,
+                    label: 'Blog',
+                    onClick: () => navigate('/admin/blog')
+                  }
+                ]
+              }
+            ]
+          : []),
+        ...(isAdminArea
+          ? [
+              {
+                key: 'public-view',
+                icon: <HomeOutlined />,
+                label: 'Public View'
               }
             ]
           : []),

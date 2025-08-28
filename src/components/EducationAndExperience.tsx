@@ -23,21 +23,24 @@ const EducationAndExperience = () => {
   const adminContext = useContext(AdminContext);
   
   // Get content from context or use defaults
-  const educationContent = adminContext?.content?.educationExperience || [
-    {
-      id: "1",
-      title: "Software Engineer at Google",
-      subtitle: "Mountain View, CA",
-      date: "2022 - Present",
-      description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
-      icon: "BankOutlined"
-    },
+  const educationContent = adminContext?.content?.education || [
     {
       id: "2",
       title: "University of California, Berkeley",
       subtitle: "Berkeley, CA",
       date: "2018 - 2022",
       description: "B.S. in Computer Science with a focus on Artificial Intelligence and Machine Learning. Graduated with honors and completed several research projects in collaboration with faculty.",
+      icon: "BankOutlined"
+    }
+  ];
+
+  const experienceContent = adminContext?.content?.experience || [
+    {
+      id: "1",
+      title: "Software Engineer at Google",
+      subtitle: "Mountain View, CA",
+      date: "2022 - Present",
+      description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
       icon: "BankOutlined"
     },
     {
@@ -50,7 +53,10 @@ const EducationAndExperience = () => {
     }
   ];
 
-  const timelineItems = educationContent.map((item) => ({
+  // Combine education and experience items
+  const allItems = [...educationContent, ...experienceContent];
+
+  const timelineItems = allItems.map((item) => ({
     children: (
       <>
         <div className="timeline-header">

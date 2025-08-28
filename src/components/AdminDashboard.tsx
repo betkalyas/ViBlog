@@ -12,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import UserDropdown from './UserDropdown';
 import './AdminDashboard.css';
 
 const { Header, Sider, Content } = Layout;
@@ -80,9 +81,9 @@ const AdminDashboard: React.FC = () => {
         collapsed={collapsed}
         width={250}
         collapsedWidth={80}
-        className="admin-sider"
+        className="admin-sider custom-sider"
       >
-        <div className="logo">
+        <div className="logo custom-logo">
           {collapsed ? 'MP' : 'MyPortfolio'}
         </div>
         <Menu
@@ -91,12 +92,11 @@ const AdminDashboard: React.FC = () => {
           selectedKeys={[location.pathname]}
           items={menuItems}
           inlineIndent={16}
-          className="admin-menu"
-          style={{ marginTop: 0, paddingTop: 0 }}
+          className="admin-menu custom-menu"
         />
       </Sider>
       <Layout>
-        <Header className="admin-header">
+        <Header className="admin-header custom-header">
           <Button
             type="text"
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
@@ -107,18 +107,14 @@ const AdminDashboard: React.FC = () => {
               height: 64,
             }}
           />
-          <div className="header-actions">
-            <Button 
-              type="primary" 
-              icon={<LogoutOutlined />} 
-              onClick={handleLogout}
-            >
-              Logout
-            </Button>
+          <div className="header-actions custom-header-actions">
+            <div className="admin-user-dropdown">
+              <UserDropdown />
+            </div>
           </div>
         </Header>
         <Content
-          className="admin-content"
+          className="admin-content custom-content"
         >
           <Outlet />
         </Content>

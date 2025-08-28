@@ -295,6 +295,106 @@
   color: var(--text-secondary);
 }
 
+/* Education & Experience Overview */
+.page-description {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.overview-card {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+  height: 100%;
+  transition: all var(--transition-normal);
+  text-align: center;
+}
+
+.overview-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.card-title {
+  color: white !important;
+  margin-bottom: 0 !important;
+}
+
+.overview-card .ant-card-body {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 120px);
+}
+
+.overview-card .ant-card-body p {
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Education & Experience Pages */
+.education-timeline .ant-timeline-item {
+  padding-bottom: var(--spacing-xl);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-sm);
+}
+
+.timeline-icon {
+  font-size: 1.2rem;
+  color: var(--primary-500);
+  margin-right: var(--spacing-md);
+  margin-top: 2px;
+}
+
+.timeline-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.timeline-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.timeline-date {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.timeline-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .page {
