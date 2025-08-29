@@ -18,7 +18,6 @@ import AdminDashboard from './components/AdminDashboard';
 // Admin section components
 import LandingAdmin from './components/LandingAdmin';
 import AboutAdmin from './components/AboutAdmin';
-import EducationExperienceAdmin from './components/EducationExperienceAdmin';
 import EducationAdmin from './components/EducationAdmin';
 import ExperienceAdmin from './components/ExperienceAdmin';
 import ProjectsAdmin from './components/ProjectsAdmin';
@@ -112,7 +111,6 @@ function App() {
             <Route index element={<div>Welcome to the Admin Dashboard</div>} />
             <Route path="landing" element={<LandingAdmin />} />
             <Route path="about" element={<AboutAdmin />} />
-            <Route path="education-experience" element={<EducationExperienceAdmin />} />
             <Route path="education" element={<EducationAdmin />} />
             <Route path="experience" element={<ExperienceAdmin />} />
             <Route path="projects" element={<ProjectsAdmin />} />

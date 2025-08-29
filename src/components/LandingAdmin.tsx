@@ -26,16 +26,16 @@ const LandingAdmin: React.FC = () => {
       };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Landing content saved successfully');
+      message.success('Contenu de la page d\'accueil enregistré avec succès');
     } catch (error) {
-      message.error('Failed to save landing content');
+      message.error('Échec de l\'enregistrement du contenu de la page d\'accueil');
       console.error('Save error:', error);
     }
   };
 
   return (
     <div className="admin-section">
-      <h2 className="section-title">Landing Section</h2>
+      <h2 className="section-title">Section Page d'accueil</h2>
       <Card>
         <Form
           form={form}
@@ -47,20 +47,20 @@ const LandingAdmin: React.FC = () => {
             <Col span={24}>
               <Form.Item
                 name="title"
-                label="Title"
-                rules={[{ required: true, message: 'Please input the title!' }]}
+                label="Titre"
+                rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
               >
-                <Input placeholder="Welcome to My Portfolio" />
+                <Input placeholder="Bienvenue sur mon portfolio" />
               </Form.Item>
             </Col>
             <Col span={24}>
               <Form.Item
                 name="subtitle"
-                label="Subtitle"
-                rules={[{ required: true, message: 'Please input the subtitle!' }]}
+                label="Sous-titre"
+                rules={[{ required: true, message: 'Veuillez entrer le sous-titre !' }]}
               >
                 <Input.TextArea 
-                  placeholder="I'm a passionate developer creating beautiful and functional applications"
+                  placeholder="Je suis un développeur passionné créant des applications belles et fonctionnelles"
                   rows={3}
                 />
               </Form.Item>
@@ -68,25 +68,25 @@ const LandingAdmin: React.FC = () => {
             <Col span={12}>
               <Form.Item
                 name="primaryButtonText"
-                label="Primary Button Text"
-                rules={[{ required: true, message: 'Please input the primary button text!' }]}
+                label="Texte du bouton principal"
+                rules={[{ required: true, message: 'Veuillez entrer le texte du bouton principal !' }]}
               >
-                <Input placeholder="View My Work" />
+                <Input placeholder="Voir mes projets" />
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item
                 name="secondaryButtonText"
-                label="Secondary Button Text"
-                rules={[{ required: true, message: 'Please input the secondary button text!' }]}
+                label="Texte du bouton secondaire"
+                rules={[{ required: true, message: 'Veuillez entrer le texte du bouton secondaire !' }]}
               >
-                <Input placeholder="Contact Me" />
+                <Input placeholder="Me contacter" />
               </Form.Item>
             </Col>
           </Row>
           <Form.Item>
             <Button type="primary" htmlType="submit">
-              Save Changes
+              Enregistrer les modifications
             </Button>
           </Form.Item>
         </Form>

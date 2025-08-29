@@ -51,10 +51,17 @@
   color: var(--text-primary);
 }
 
-.timeline-subtitle {
+.timeline-subtitle, .timeline-company, .timeline-institute {
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.9rem;
+}
+
+.timeline-location {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 .timeline-date {
@@ -70,6 +77,21 @@
   color: var(--text-secondary);
   line-height: 1.6;
   margin: var(--spacing-sm) 0 0;
+}
+
+.timeline-tags, .timeline-technologies {
+  margin-top: var(--spacing-sm);
+}
+
+.timeline-tag, .timeline-tech {
+  display: inline-block;
+  background: var(--primary-50);
+  color: var(--primary-500);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  margin-right: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
 }
 
 /* Customize Ant Design Timeline */
@@ -151,7 +173,7 @@
     font-size: 1rem;
   }
   
-  .timeline-subtitle {
+  .timeline-subtitle, .timeline-company, .timeline-institute {
     font-size: 0.8rem;
   }
   
@@ -162,5 +184,10 @@
   
   .timeline-description {
     font-size: 0.9rem;
+  }
+  
+  .timeline-tag, .timeline-tech {
+    font-size: 0.7rem;
+    padding: var(--spacing-xs);
   }
 }

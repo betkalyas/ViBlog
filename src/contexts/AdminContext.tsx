@@ -1,75 +1,25 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously, setPersistence, browserLocalPersistence } from 'firebase/auth';
 import type { User } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../firebase';
 import type { ReactNode } from 'react';
+import type { 
+  LandingContent, 
+  AboutContent, 
+  EducationItem, 
+  ExperienceItem, 
+  Project, 
+  BlogPost, 
+  PortfolioContent,
+  UserProfile
+} from '../types';
 
-// Define types for our content
-export interface LandingContent {
-  title: string;
-  subtitle: string;
-  primaryButtonText: string;
-  secondaryButtonText: string;
-}
-
-export interface AboutContent {
-  title: string;
-  paragraphs: string[];
-  stats: {
-    number: string;
-    label: string;
-  }[];
-}
-
-export interface EducationExperienceItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  date: string;
-  description: string;
-  icon: string;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  githubUrl: string;
-  demoUrl: string;
-  imageUrl: string;
-}
-
-export interface BlogPost {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  author: string;
-  readTime: string;
-  category: string;
-}
-
-export interface PortfolioContent {
-  landing: LandingContent;
-  about: AboutContent;
-  education: EducationExperienceItem[];
-  experience: EducationExperienceItem[];
-  projects: Project[];
-  blog: BlogPost[];
-}
-
-// Define type for user profile
-export interface UserProfile {
-  uid: string;
-  displayName: string | null;
-  email: string | null;
-  photoURL: string | null;
-  role: 'admin' | 'editor' | 'user' | 'anonymous';
-  createdAt: Date;
-  lastLoginAt: Date;
-}
+// Enable persistence for auth
+setPersistence(auth, browserLocalPersistence)
+  .catch((error) => {
+    console.error("Error enabling auth persistence:", error);
+  });
 
 // Default content (empty)
 const defaultLandingContent: LandingContent = {
@@ -85,9 +35,9 @@ const defaultAboutContent: AboutContent = {
   stats: []
 };
 
-const defaultEducation: EducationExperienceItem[] = [];
+const defaultEducation: EducationItem[] = [];
 
-const defaultExperience: EducationExperienceItem[] = [];
+const defaultExperience: ExperienceItem[] = [];
 
 const defaultProjects: Project[] = [];
 
@@ -106,8 +56,10 @@ interface AdminContextType {
   updateContent: (newContent: PortfolioContent) => void;
   saveContent: () => Promise<void>;
   updateUserProfile: (profileData: Partial<UserProfile>) => Promise<void>;
-  addEducationExperienceItem: (item: EducationExperienceItem) => Promise<void>;
-  removeEducationExperienceItem: (id: string) => Promise<void>;
+  addEducationItem: (item: EducationItem) => Promise<void>;
+  removeEducationItem: (id: string) => Promise<void>;
+  addExperienceItem: (item: ExperienceItem) => Promise<void>;
+  removeExperienceItem: (id: string) => Promise<void>;
   addProject: (project: Project) => Promise<void>;
   removeProject: (id: string) => Promise<void>;
   addBlogPost: (post: BlogPost) => Promise<void>;
@@ -128,8 +80,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [landingContent, setLandingContent] = useState<LandingContent>(defaultLandingContent);
   const [aboutContent, setAboutContent] = useState<AboutContent>(defaultAboutContent);
-  const [education, setEducation] = useState<EducationExperienceItem[]>(defaultEducation);
-  const [experience, setExperience] = useState<EducationExperienceItem[]>(defaultExperience);
+  const [education, setEducation] = useState<EducationItem[]>(defaultEducation);
+  const [experience, setExperience] = useState<ExperienceItem[]>(defaultExperience);
   const [projects, setProjects] = useState<Project[]>(defaultProjects);
   const [blog, setBlog] = useState<BlogPost[]>(defaultBlog);
 
@@ -227,21 +179,22 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  // Load content when component mounts
+  // Load content when auth state is determined
   useEffect(() => {
-    const loadContent = async () => {
-      await loadContentFromFirestore();
-      setIsLoading(false);
-    };
-    
-    loadContent();
-  }, []);
+    if (!isLoading) {
+      const loadContent = async () => {
+        await loadContentFromFirestore();
+      };
+      
+      loadContent();
+    }
+  }, [isLoading]);
 
   // Check auth state
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setUser(user);
       if (user) {
+        setUser(user);
         setIsAnonymous(user.isAnonymous || false);
         
         // Create or update user profile
@@ -257,10 +210,12 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
           setIsAdmin(false);
         }
       } else {
+        setUser(null);
         setUserProfile(null);
         setIsAdmin(false);
         setIsAnonymous(false);
       }
+      setIsLoading(false);
     });
 
     return () => unsubscribe();
@@ -398,7 +353,7 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  const addEducationItem = async (item: EducationExperienceItem) => {
+  const addEducationItem = async (item: EducationItem) => {
     const currentContent = getCurrentContent();
     const updatedEducation = [...currentContent.education, item];
     
@@ -424,7 +379,7 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     }
   };
 
-  const addExperienceItem = async (item: EducationExperienceItem) => {
+  const addExperienceItem = async (item: ExperienceItem) => {
     const currentContent = getCurrentContent();
     const updatedExperience = [...currentContent.experience, item];
     

@@ -23,9 +23,9 @@ const ProjectsAdmin: React.FC = () => {
       };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Projects content saved successfully');
+      message.success('Contenu des projets enregistré avec succès');
     } catch (error) {
-      message.error('Failed to save projects content');
+      message.error('Échec de l\'enregistrement du contenu des projets');
       console.error('Save error:', error);
     }
   };
@@ -33,8 +33,8 @@ const ProjectsAdmin: React.FC = () => {
   const handleAddProject = () => {
     const newProject = {
       id: Date.now().toString(),
-      title: 'New Project',
-      description: 'Project description',
+      title: 'Nouveau projet',
+      description: 'Description du projet',
       tags: ['React', 'TypeScript'],
       githubUrl: '#',
       demoUrl: '#',
@@ -49,7 +49,7 @@ const ProjectsAdmin: React.FC = () => {
 
   return (
     <div className="admin-section">
-      <h2 className="section-title">Projects Section</h2>
+      <h2 className="section-title">Section Projets</h2>
       <Card>
         <Form
           form={form}
@@ -64,7 +64,7 @@ const ProjectsAdmin: React.FC = () => {
                   <Card 
                     key={key} 
                     className="item-card"
-                    title={`Project ${name + 1}`}
+                    title={`Projet ${name + 1}`}
                     extra={
                       <Button 
                         type="text" 
@@ -79,18 +79,18 @@ const ProjectsAdmin: React.FC = () => {
                         <Form.Item
                           {...restField}
                           name={[name, 'title']}
-                          label="Title"
-                          rules={[{ required: true, message: 'Please input the title!' }]}
+                          label="Titre"
+                          rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
                         >
-                          <Input placeholder="Project Title" />
+                          <Input placeholder="Titre du projet" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'imageUrl']}
-                          label="Image URL"
-                          rules={[{ required: true, message: 'Please input the image URL!' }]}
+                          label="URL de l'image"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'URL de l\'image !' }]}
                         >
                           <Input placeholder="https://example.com/image.jpg" />
                         </Form.Item>
@@ -100,27 +100,27 @@ const ProjectsAdmin: React.FC = () => {
                           {...restField}
                           name={[name, 'description']}
                           label="Description"
-                          rules={[{ required: true, message: 'Please input the description!' }]}
+                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
                         >
-                          <Input.TextArea rows={3} placeholder="Project description" />
+                          <Input.TextArea rows={3} placeholder="Description du projet" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'githubUrl']}
-                          label="GitHub URL"
-                          rules={[{ required: true, message: 'Please input the GitHub URL!' }]}
+                          label="URL GitHub"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'URL GitHub !' }]}
                         >
-                          <Input placeholder="https://github.com/username/project" />
+                          <Input placeholder="https://github.com/username/projet" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'demoUrl']}
-                          label="Demo URL"
-                          rules={[{ required: true, message: 'Please input the demo URL!' }]}
+                          label="URL de démonstration"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'URL de démonstration !' }]}
                         >
                           <Input placeholder="https://demo.example.com" />
                         </Form.Item>
@@ -130,11 +130,11 @@ const ProjectsAdmin: React.FC = () => {
                           {...restField}
                           name={[name, 'tags']}
                           label="Tags"
-                          rules={[{ required: true, message: 'Please input at least one tag!' }]}
+                          rules={[{ required: true, message: 'Veuillez entrer au moins un tag !' }]}
                         >
                           <Select 
                             mode="tags" 
-                            placeholder="Add tags"
+                            placeholder="Ajouter des tags"
                             tokenSeparators={[',']}
                           />
                         </Form.Item>
@@ -149,7 +149,7 @@ const ProjectsAdmin: React.FC = () => {
                     block 
                     icon={<PlusOutlined />}
                   >
-                    Add Project
+                    Ajouter un projet
                   </Button>
                 </Form.Item>
               </>
@@ -157,7 +157,7 @@ const ProjectsAdmin: React.FC = () => {
           </Form.List>
           <Form.Item>
             <Button type="primary" htmlType="submit">
-              Save Changes
+              Enregistrer les modifications
             </Button>
           </Form.Item>
         </Form>

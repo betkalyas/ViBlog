@@ -2,6 +2,7 @@ import { Typography, Timeline } from 'antd';
 import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import type { ExperienceItem } from '../types';
 
 const { Title } = Typography;
 
@@ -20,29 +21,30 @@ const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
   
   // Get content from context (from Firebase)
-  const experienceContent = adminContext?.content?.experience;
+  const experienceContent = adminContext?.content?.experience || [];
 
-  // Don't render if no content is available
-  if (!experienceContent) {
-    return null;
-  }
-
-  const timelineItems = experienceContent.map((item) => ({
+  const timelineItems = experienceContent.map((item: ExperienceItem) => ({
     children: (
       <>
         <div className="timeline-header">
           {getIconComponent(item.icon)}
           <div>
             <h3 className="timeline-title">{item.title}</h3>
-            <p className="timeline-subtitle">{item.subtitle}</p>
+            <p className="timeline-company">{item.company}</p>
+            <p className="timeline-location">{item.city}, {item.country}</p>
           </div>
         </div>
         <p className="timeline-date">
-          <ClockCircleOutlined /> {item.date}
+          <ClockCircleOutlined /> {item.from} - {item.to}
         </p>
         <p className="timeline-description">
           {item.description}
         </p>
+        <div className="timeline-technologies">
+          {item.technologies && item.technologies.map((tech, index) => (
+            <span key={index} className="timeline-tech">{tech}</span>
+          ))}
+        </div>
       </>
     ),
   }));

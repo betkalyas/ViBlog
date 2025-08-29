@@ -30,16 +30,16 @@ const AboutAdmin: React.FC = () => {
       };
       updateContent(updatedContent);
       await saveContent();
-      message.success('About content saved successfully');
+      message.success('Contenu "À propos" enregistré avec succès');
     } catch (error) {
-      message.error('Failed to save about content');
+      message.error('Échec de l\'enregistrement du contenu "À propos"');
       console.error('Save error:', error);
     }
   };
 
   return (
     <div className="admin-section">
-      <h2 className="section-title">About Section</h2>
+      <h2 className="section-title">Section À propos</h2>
       <Card>
         <Form
           form={form}
@@ -55,42 +55,42 @@ const AboutAdmin: React.FC = () => {
             <Col span={24}>
               <Form.Item
                 name="title"
-                label="Title"
-                rules={[{ required: true, message: 'Please input the title!' }]}
+                label="Titre"
+                rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
               >
-                <Input placeholder="About Me" />
+                <Input placeholder="À propos de moi" />
               </Form.Item>
             </Col>
             {aboutContent.paragraphs.map((_, index) => (
               <Col span={24} key={index}>
                 <Form.Item
                   name={['paragraphs', index]}
-                  label={`Paragraph ${index + 1}`}
-                  rules={[{ required: true, message: `Please input paragraph ${index + 1}!` }]}
+                  label={`Paragraphe ${index + 1}`}
+                  rules={[{ required: true, message: `Veuillez entrer le paragraphe ${index + 1} !` }]}
                 >
                   <Input.TextArea rows={4} />
                 </Form.Item>
               </Col>
             ))}
             <Col span={24}>
-              <h3>Statistics</h3>
+              <h3>Statistiques</h3>
             </Col>
             {aboutContent.stats.map((_, index) => (
               <Col span={8} key={index}>
-                <Card size="small" title={`Stat ${index + 1}`}>
+                <Card size="small" title={`Statistique ${index + 1}`}>
                   <Form.Item
                     name={['stats', index, 'number']}
-                    label="Number"
-                    rules={[{ required: true, message: 'Please input the number!' }]}
+                    label="Nombre"
+                    rules={[{ required: true, message: 'Veuillez entrer le nombre !' }]}
                   >
                     <Input placeholder="50+" />
                   </Form.Item>
                   <Form.Item
                     name={['stats', index, 'label']}
-                    label="Label"
-                    rules={[{ required: true, message: 'Please input the label!' }]}
+                    label="Libellé"
+                    rules={[{ required: true, message: 'Veuillez entrer le libellé !' }]}
                   >
-                    <Input placeholder="Projects" />
+                    <Input placeholder="Projets" />
                   </Form.Item>
                 </Card>
               </Col>
@@ -98,7 +98,7 @@ const AboutAdmin: React.FC = () => {
           </Row>
           <Form.Item>
             <Button type="primary" htmlType="submit">
-              Save Changes
+              Enregistrer les modifications
             </Button>
           </Form.Item>
         </Form>

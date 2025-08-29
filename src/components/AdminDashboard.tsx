@@ -61,12 +61,12 @@ const AdminDashboard: React.FC = () => {
     {
       key: '/admin/education',
       icon: <BankOutlined />,
-      label: <Link to="/admin/education-experience">Éducation</Link>,
+      label: <Link to="/admin/education">Éducation</Link>,
     },
     {
       key: '/admin/experience',
       icon: <CodeOutlined />,
-      label: <Link to="/admin/education-experience">Expérience</Link>,
+      label: <Link to="/admin/experience">Expérience</Link>,
     },
     {
       key: '/admin/projects',

@@ -23,9 +23,9 @@ const BlogAdmin: React.FC = () => {
       };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Blog content saved successfully');
+      message.success('Contenu du blog enregistré avec succès');
     } catch (error) {
-      message.error('Failed to save blog content');
+      message.error('Échec de l\'enregistrement du contenu du blog');
       console.error('Save error:', error);
     }
   };
@@ -33,12 +33,12 @@ const BlogAdmin: React.FC = () => {
   const handleAddPost = () => {
     const newPost = {
       id: Date.now().toString(),
-      title: 'New Blog Post',
-      description: 'Brief description of your blog post',
-      date: 'Month DD, YYYY',
-      author: 'Your Name',
-      readTime: '5 min read',
-      category: 'Technology'
+      title: 'Nouvel article de blog',
+      description: 'Brève description de votre article',
+      date: 'Mois JJ, AAAA',
+      author: 'Votre nom',
+      readTime: '5 min de lecture',
+      category: 'Technologie'
     };
     addBlogPost(newPost);
   };
@@ -49,7 +49,7 @@ const BlogAdmin: React.FC = () => {
 
   return (
     <div className="admin-section">
-      <h2 className="section-title">Blog Section</h2>
+      <h2 className="section-title">Section Blog</h2>
       <Card>
         <Form
           form={form}
@@ -64,7 +64,7 @@ const BlogAdmin: React.FC = () => {
                   <Card 
                     key={key} 
                     className="item-card"
-                    title={`Blog Post ${name + 1}`}
+                    title={`Article de blog ${name + 1}`}
                     extra={
                       <Button 
                         type="text" 
@@ -79,20 +79,20 @@ const BlogAdmin: React.FC = () => {
                         <Form.Item
                           {...restField}
                           name={[name, 'title']}
-                          label="Title"
-                          rules={[{ required: true, message: 'Please input the title!' }]}
+                          label="Titre"
+                          rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
                         >
-                          <Input placeholder="Blog Post Title" />
+                          <Input placeholder="Titre de l'article" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'category']}
-                          label="Category"
-                          rules={[{ required: true, message: 'Please input the category!' }]}
+                          label="Catégorie"
+                          rules={[{ required: true, message: 'Veuillez entrer la catégorie !' }]}
                         >
-                          <Input placeholder="Technology" />
+                          <Input placeholder="Technologie" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
@@ -100,29 +100,29 @@ const BlogAdmin: React.FC = () => {
                           {...restField}
                           name={[name, 'date']}
                           label="Date"
-                          rules={[{ required: true, message: 'Please input the date!' }]}
+                          rules={[{ required: true, message: 'Veuillez entrer la date !' }]}
                         >
-                          <Input placeholder="Month DD, YYYY" />
+                          <Input placeholder="Mois JJ, AAAA" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'author']}
-                          label="Author"
-                          rules={[{ required: true, message: 'Please input the author!' }]}
+                          label="Auteur"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'auteur !' }]}
                         >
-                          <Input placeholder="Your Name" />
+                          <Input placeholder="Votre nom" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
                           name={[name, 'readTime']}
-                          label="Read Time"
-                          rules={[{ required: true, message: 'Please input the read time!' }]}
+                          label="Temps de lecture"
+                          rules={[{ required: true, message: 'Veuillez entrer le temps de lecture !' }]}
                         >
-                          <Input placeholder="5 min read" />
+                          <Input placeholder="5 min de lecture" />
                         </Form.Item>
                       </Col>
                       <Col span={24}>
@@ -130,9 +130,9 @@ const BlogAdmin: React.FC = () => {
                           {...restField}
                           name={[name, 'description']}
                           label="Description"
-                          rules={[{ required: true, message: 'Please input the description!' }]}
+                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
                         >
-                          <Input.TextArea rows={3} placeholder="Brief description of your blog post" />
+                          <Input.TextArea rows={3} placeholder="Brève description de votre article" />
                         </Form.Item>
                       </Col>
                     </Row>
@@ -145,7 +145,7 @@ const BlogAdmin: React.FC = () => {
                     block 
                     icon={<PlusOutlined />}
                   >
-                    Add Blog Post
+                    Ajouter un article de blog
                   </Button>
                 </Form.Item>
               </>
@@ -153,7 +153,7 @@ const BlogAdmin: React.FC = () => {
           </Form.List>
           <Form.Item>
             <Button type="primary" htmlType="submit">
-              Save Changes
+              Enregistrer les modifications
             </Button>
           </Form.Item>
         </Form>

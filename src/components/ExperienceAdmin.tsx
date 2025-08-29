@@ -1,7 +1,8 @@
 import React, { useContext } from 'react';
-import { Form, Input, Button, Card, message, Row, Col, Select } from 'antd';
+import { Form, Input, Button, Card, message, Row, Col, Select, Alert } from 'antd';
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
+import type { ExperienceItem } from '../types';
 import './AdminSection.css';
 
 const { Option } = Select;
@@ -33,12 +34,16 @@ const ExperienceAdmin: React.FC = () => {
   };
 
   const handleAddItem = () => {
-    const newItem = {
+    const newItem: ExperienceItem = {
       id: Date.now().toString(),
-      title: 'Nouvel élément d\'expérience',
-      subtitle: 'Sous-titre',
-      date: 'AAAA - Présent',
-      description: 'Description',
+      title: 'Nouveau poste',
+      company: 'Nom de l\'entreprise',
+      from: '2020',
+      to: '2021',
+      city: 'Ville',
+      country: 'Pays',
+      description: 'Description du poste',
+      technologies: ['Tech1', 'Tech2'],
       icon: 'CodeOutlined'
     };
     addExperienceItem(newItem);
@@ -80,30 +85,84 @@ const ExperienceAdmin: React.FC = () => {
                         <Form.Item
                           {...restField}
                           name={[name, 'title']}
-                          label="Titre"
-                          rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
+                          label="Titre du poste"
+                          rules={[{ required: true, message: 'Veuillez entrer le titre du poste !' }]}
                         >
-                          <Input placeholder="Ingénieur logiciel chez Google" />
+                          <Input placeholder="Développeur Frontend" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'subtitle']}
-                          label="Sous-titre"
-                          rules={[{ required: true, message: 'Veuillez entrer le sous-titre !' }]}
+                          name={[name, 'company']}
+                          label="Entreprise"
+                          rules={[{ required: true, message: 'Veuillez entrer le nom de l\'entreprise !' }]}
                         >
-                          <Input placeholder="Mountain View, CA" />
+                          <Input placeholder="Nom de l'entreprise" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={6}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'from']}
+                          label="De"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'année de début !' }]}
+                        >
+                          <Input placeholder="2022" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={6}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'to']}
+                          label="À"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'année de fin !' }]}
+                        >
+                          <Input placeholder="Présent" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'date']}
-                          label="Date"
-                          rules={[{ required: true, message: 'Veuillez entrer la date !' }]}
+                          name={[name, 'city']}
+                          label="Ville"
+                          rules={[{ required: true, message: 'Veuillez entrer la ville !' }]}
                         >
-                          <Input placeholder="2022 - Présent" />
+                          <Input placeholder="Casablanca" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={12}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'country']}
+                          label="Pays"
+                          rules={[{ required: true, message: 'Veuillez entrer le pays !' }]}
+                        >
+                          <Input placeholder="Maroc" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={24}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'description']}
+                          label="Description"
+                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
+                        >
+                          <Input.TextArea rows={3} placeholder="Description du poste et responsabilités" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={24}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'technologies']}
+                          label="Technologies"
+                          rules={[{ required: true, message: 'Veuillez entrer les technologies !' }]}
+                        >
+                          <Select mode="tags" placeholder="Sélectionnez ou entrez des technologies">
+                            <Option value="React">React</Option>
+                            <Option value="TypeScript">TypeScript</Option>
+                            <Option value="Node.js">Node.js</Option>
+                          </Select>
                         </Form.Item>
                       </Col>
                       <Col span={12}>
@@ -117,16 +176,6 @@ const ExperienceAdmin: React.FC = () => {
                             <Option value="BankOutlined">Banque</Option>
                             <Option value="CodeOutlined">Code</Option>
                           </Select>
-                        </Form.Item>
-                      </Col>
-                      <Col span={24}>
-                        <Form.Item
-                          {...restField}
-                          name={[name, 'description']}
-                          label="Description"
-                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
-                        >
-                          <Input.TextArea rows={3} placeholder="Description de votre expérience" />
                         </Form.Item>
                       </Col>
                     </Row>

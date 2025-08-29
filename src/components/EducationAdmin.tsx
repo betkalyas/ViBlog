@@ -1,7 +1,8 @@
 import React, { useContext } from 'react';
-import { Form, Input, Button, Card, message, Row, Col, Select } from 'antd';
+import { Form, Input, Button, Card, message, Row, Col, Select, Tag, Alert } from 'antd';
 import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
+import type { EducationItem } from '../types';
 import './AdminSection.css';
 
 const { Option } = Select;
@@ -33,12 +34,16 @@ const EducationAdmin: React.FC = () => {
   };
 
   const handleAddItem = () => {
-    const newItem = {
+    const newItem: EducationItem = {
       id: Date.now().toString(),
-      title: 'Nouvel élément d\'éducation',
+      titlle: 'Nouveau titre',
       subtitle: 'Sous-titre',
-      date: 'AAAA - Présent',
-      description: 'Description',
+      institute: 'Institut',
+      from: '2020',
+      to: '2021',
+      city: 'Ville',
+      country: 'Pays',
+      tages: ['Tag1', 'Tag2'],
       icon: 'BankOutlined'
     };
     addEducationItem(newItem);
@@ -79,11 +84,11 @@ const EducationAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'title']}
+                          name={[name, 'titlle']}
                           label="Titre"
                           rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
                         >
-                          <Input placeholder="Université de Californie, Berkeley" />
+                          <Input placeholder="Baccalaureat professionnelle energie renouvelables" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
@@ -93,17 +98,71 @@ const EducationAdmin: React.FC = () => {
                           label="Sous-titre"
                           rules={[{ required: true, message: 'Veuillez entrer le sous-titre !' }]}
                         >
-                          <Input placeholder="Berkeley, CA" />
+                          <Input placeholder="Énergies renouvelables" />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'date']}
-                          label="Date"
-                          rules={[{ required: true, message: 'Veuillez entrer la date !' }]}
+                          name={[name, 'institute']}
+                          label="Institut"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'institut !' }]}
                         >
-                          <Input placeholder="2018 - 2022" />
+                          <Input placeholder="Université Ibn Tofail" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={6}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'from']}
+                          label="De"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'année de début !' }]}
+                        >
+                          <Input placeholder="2011" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={6}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'to']}
+                          label="À"
+                          rules={[{ required: true, message: 'Veuillez entrer l\'année de fin !' }]}
+                        >
+                          <Input placeholder="2012" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={12}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'city']}
+                          label="Ville"
+                          rules={[{ required: true, message: 'Veuillez entrer la ville !' }]}
+                        >
+                          <Input placeholder="Kenitra" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={12}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'country']}
+                          label="Pays"
+                          rules={[{ required: true, message: 'Veuillez entrer le pays !' }]}
+                        >
+                          <Input placeholder="Maroc" />
+                        </Form.Item>
+                      </Col>
+                      <Col span={24}>
+                        <Form.Item
+                          {...restField}
+                          name={[name, 'tages']}
+                          label="Tags"
+                          rules={[{ required: true, message: 'Veuillez entrer les tags !' }]}
+                        >
+                          <Select mode="tags" placeholder="Sélectionnez ou entrez des tags">
+                            <Option value="Science">Science</Option>
+                            <Option value="Énergies">Énergies</Option>
+                            <Option value="Bâtiment">Bâtiment</Option>
+                          </Select>
                         </Form.Item>
                       </Col>
                       <Col span={12}>
@@ -117,16 +176,6 @@ const EducationAdmin: React.FC = () => {
                             <Option value="BankOutlined">Banque</Option>
                             <Option value="CodeOutlined">Code</Option>
                           </Select>
-                        </Form.Item>
-                      </Col>
-                      <Col span={24}>
-                        <Form.Item
-                          {...restField}
-                          name={[name, 'description']}
-                          label="Description"
-                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
-                        >
-                          <Input.TextArea rows={3} placeholder="Description de votre éducation" />
                         </Form.Item>
                       </Col>
                     </Row>
