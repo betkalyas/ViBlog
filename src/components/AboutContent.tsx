@@ -1,0 +1,42 @@
+import { Typography } from 'antd';
+import { useContext } from 'react';
+import { AdminContext } from '../contexts/AdminContext';
+
+const { Title, Paragraph } = Typography;
+
+const AboutContent = ({ isPage = false }: { isPage?: boolean }) => {
+  const adminContext = useContext(AdminContext);
+  
+  // Get content from context (from Firebase)
+  const aboutContent = adminContext?.content?.about;
+
+  // Don't render if no content is available
+  if (!aboutContent) {
+    return null;
+  }
+
+  return (
+    <div className={isPage ? "page-content" : "about-content"}>
+      <Title level={2} className={isPage ? "page-title" : "about-title"}>
+        {aboutContent.title || "À propos de moi"}
+      </Title>
+      <div className="about-text">
+        {aboutContent.paragraphs.map((paragraph, index) => (
+          <Paragraph className="about-paragraph" key={index}>
+            {paragraph}
+          </Paragraph>
+        ))}
+      </div>
+      <div className="about-stats">
+        {aboutContent.stats.map((stat, index) => (
+          <div className="stat-item" key={index}>
+            <div className="stat-number">{stat.number}</div>
+            <div className="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default AboutContent;

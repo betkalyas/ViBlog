@@ -71,117 +71,27 @@ export interface UserProfile {
   lastLoginAt: Date;
 }
 
-// Default content
+// Default content (empty)
 const defaultLandingContent: LandingContent = {
-  title: "Welcome to My Portfolio",
-  subtitle: "I'm a passionate developer creating beautiful and functional applications",
-  primaryButtonText: "View My Work",
-  secondaryButtonText: "Contact Me"
+  title: "",
+  subtitle: "",
+  primaryButtonText: "",
+  secondaryButtonText: ""
 };
 
 const defaultAboutContent: AboutContent = {
-  title: "About Me",
-  paragraphs: [
-    "Hello! I'm a software developer with a passion for building beautiful and functional applications. I have experience in various technologies, including React, TypeScript, and Node.js. I'm always eager to learn new things and take on new challenges.",
-    "With a strong foundation in computer science and years of hands-on experience, I've worked on projects ranging from small business websites to large-scale enterprise applications. My approach combines technical expertise with an eye for design, ensuring that every project I work on is both functional and aesthetically pleasing.",
-    "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing my knowledge through blog posts and mentoring."
-  ],
-  stats: [
-    { number: "50+", label: "Projects" },
-    { number: "5+", label: "Years Experience" },
-    { number: "20+", label: "Technologies" }
-  ]
+  title: "",
+  paragraphs: [],
+  stats: []
 };
 
-const defaultEducation: EducationExperienceItem[] = [
-  {
-    id: "2",
-    title: "University of California, Berkeley",
-    subtitle: "Berkeley, CA",
-    date: "2018 - 2022",
-    description: "B.S. in Computer Science with a focus on Artificial Intelligence and Machine Learning. Graduated with honors and completed several research projects in collaboration with faculty.",
-    icon: "BankOutlined"
-  }
-];
+const defaultEducation: EducationExperienceItem[] = [];
 
-const defaultExperience: EducationExperienceItem[] = [
-  {
-    id: "1",
-    title: "Software Engineer at Google",
-    subtitle: "Mountain View, CA",
-    date: "2022 - Present",
-    description: "Working on the Gemini team, developing cutting-edge AI technologies. Responsible for full-stack development of web applications and APIs.",
-    icon: "BankOutlined"
-  },
-  {
-    id: "3",
-    title: "Frontend Developer Intern",
-    subtitle: "TechStart Inc.",
-    date: "2021 (Summer)",
-    description: "Developed responsive web applications using React and TypeScript. Collaborated with design team to implement UI/UX improvements that increased user engagement by 25%.",
-    icon: "CodeOutlined"
-  }
-];
+const defaultExperience: EducationExperienceItem[] = [];
 
-const defaultProjects: Project[] = [
-  {
-    id: "1",
-    title: "E-Commerce Platform",
-    description: "A full-featured e-commerce platform built with React, Node.js, and MongoDB. Features include user authentication, product management, shopping cart, and payment processing.",
-    tags: ["React", "Node.js", "MongoDB", "Stripe"],
-    githubUrl: "#",
-    demoUrl: "#",
-    imageUrl: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-  },
-  {
-    id: "2",
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates, drag-and-drop interface, and team collaboration features.",
-    tags: ["React", "Firebase", "Material UI", "WebSockets"],
-    githubUrl: "#",
-    demoUrl: "#",
-    imageUrl: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-  },
-  {
-    id: "3",
-    title: "Weather Dashboard",
-    description: "A responsive weather dashboard that displays current conditions and forecasts for multiple locations with beautiful data visualizations.",
-    tags: ["Vue.js", "D3.js", "OpenWeather API", "PWA"],
-    githubUrl: "#",
-    demoUrl: "#",
-    imageUrl: "https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-  }
-];
+const defaultProjects: Project[] = [];
 
-const defaultBlog: BlogPost[] = [
-  {
-    id: "1",
-    title: "Getting Started with React Hooks",
-    description: "Learn how to use React Hooks to simplify your functional components and manage state effectively.",
-    date: "May 15, 2025",
-    author: "Alex Johnson",
-    readTime: "5 min read",
-    category: "React"
-  },
-  {
-    id: "2",
-    title: "Modern CSS Techniques for Responsive Design",
-    description: "Explore cutting-edge CSS features that make creating responsive layouts easier than ever.",
-    date: "April 28, 2025",
-    author: "Alex Johnson",
-    readTime: "8 min read",
-    category: "CSS"
-  },
-  {
-    id: "3",
-    title: "Building Scalable APIs with Node.js",
-    description: "Best practices for creating robust and scalable APIs using Node.js and Express.",
-    date: "March 10, 2025",
-    author: "Alex Johnson",
-    readTime: "10 min read",
-    category: "Node.js"
-  }
-];
+const defaultBlog: BlogPost[] = [];
 
 interface AdminContextType {
   user: User | null;

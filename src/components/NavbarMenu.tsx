@@ -4,11 +4,11 @@ import { MenuOutlined } from '@ant-design/icons';
 import './NavbarMenu.css';
 
 const menuItems = [
-  { key: '/', label: 'Home' },
-  { key: '/about', label: 'About' },
-  { key: '/education', label: 'Education' },
-  { key: '/experience', label: 'Experience' },
-  { key: '/projects', label: 'Projects' },
+  { key: '/', label: 'Accueil' },
+  { key: '/about', label: 'À propos' },
+  { key: '/education', label: 'Éducation' },
+  { key: '/experience', label: 'Expérience' },
+  { key: '/projects', label: 'Projets' },
   { key: '/blog', label: 'Blog' },
   { key: '/contact', label: 'Contact' },
 ];

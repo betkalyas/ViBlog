@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from 'react';
 import { Dropdown, Button, Avatar, message } from 'antd';
-import { UserOutlined, LogoutOutlined, GoogleOutlined, ProfileOutlined, DashboardOutlined, HomeOutlined, FolderOutlined, FileTextOutlined } from '@ant-design/icons';
+import { UserOutlined, LogoutOutlined, GoogleOutlined, ProfileOutlined, HomeOutlined, DashboardOutlined } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AdminContext } from '../contexts/AdminContext';
 import './UserDropdown.css';
@@ -34,13 +34,13 @@ const UserDropdown: React.FC = () => {
         setTimeout(() => {
           loginAnonymously();
         }, 100);
-        message.success('You have been logged out successfully');
+        message.success('Vous avez été déconnecté avec succès');
         break;
       case 'profile':
         // Navigate to profile page
         navigate('/profile');
         break;
-      case 'admin':
+      case 'admin-view':
         // Navigate to admin dashboard
         navigate('/admin');
         break;
@@ -63,11 +63,11 @@ const UserDropdown: React.FC = () => {
           label: (
             <div className="user-info">
               <div className="user-name">
-                {isAnonymous ? 'Guest User' : user.displayName || user.email}
+                {isAnonymous ? 'Utilisateur invité' : user.displayName || user.email}
               </div>
               <div className="user-role">
-                {isAnonymous ? 'Anonymous User' : 
-                 isAdmin ? 'Administrator' : 'Registered User'}
+                {isAnonymous ? 'Utilisateur anonyme' : 
+                 isAdmin ? 'Administrateur' : 'Utilisateur enregistré'}
               </div>
             </div>
           ),
@@ -76,74 +76,33 @@ const UserDropdown: React.FC = () => {
         {
           key: 'profile',
           icon: <ProfileOutlined />,
-          label: 'Profile'
+          label: 'Profil'
         },
-        ...(isAdmin
-          ? [
-              {
-                key: 'admin-submenu',
-                icon: <DashboardOutlined />,
-                label: 'Admin',
-                children: [
-                  {
-                    key: 'admin-dashboard',
-                    icon: <DashboardOutlined />,
-                    label: 'Dashboard',
-                    onClick: () => navigate('/admin')
-                  },
-                  {
-                    key: 'admin-landing',
-                    icon: <HomeOutlined />,
-                    label: 'Landing',
-                    onClick: () => navigate('/admin/landing')
-                  },
-                  {
-                    key: 'admin-about',
-                    icon: <UserOutlined />,
-                    label: 'About',
-                    onClick: () => navigate('/admin/about')
-                  },
-                  {
-                    key: 'admin-education-experience',
-                    icon: <ProfileOutlined />,
-                    label: 'Education & Experience',
-                    onClick: () => navigate('/admin/education-experience')
-                  },
-                  {
-                    key: 'admin-projects',
-                    icon: <FolderOutlined />,
-                    label: 'Projects',
-                    onClick: () => navigate('/admin/projects')
-                  },
-                  {
-                    key: 'admin-blog',
-                    icon: <FileTextOutlined />,
-                    label: 'Blog',
-                    onClick: () => navigate('/admin/blog')
-                  }
-                ]
-              }
-            ]
-          : []),
-        ...(isAdminArea
-          ? [
-              {
-                key: 'public-view',
-                icon: <HomeOutlined />,
-                label: 'Public View'
-              }
-            ]
-          : []),
+        // Show either "Admin View" or "Public View" based on current location
+        ...(!isAdminArea && isAdmin ? [
+          {
+            key: 'admin-view',
+            icon: <DashboardOutlined />,
+            label: 'Vue Admin'
+          }
+        ] : []),
+        ...(isAdminArea ? [
+          {
+            key: 'public-view',
+            icon: <HomeOutlined />,
+            label: 'Vue Publique'
+          }
+        ] : []),
         {
           key: isAnonymous ? 'login' : 'logout',
           icon: isAnonymous ? <GoogleOutlined /> : <LogoutOutlined />,
-          label: isAnonymous ? 'Sign in with Google' : 'Logout'
+          label: isAnonymous ? 'Se connecter avec Google' : 'Déconnexion'
         }
       ]
     : [
         {
           key: 'loading',
-          label: 'Loading...',
+          label: 'Chargement...',
           disabled: true
         }
       ];

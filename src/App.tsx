@@ -8,9 +8,9 @@ import { AdminContext } from './contexts/AdminContext';
 // Regular components for non-admin users
 import Landing from './components/Landing';
 import About from './components/About';
-import EducationAndExperience from './components/EducationAndExperience';
 import Projects from './components/Projects';
 import Blog from './components/Blog';
+import HomePageContent from './components/HomePageContent';
 
 // Admin components
 import AdminDashboard from './components/AdminDashboard';
@@ -19,6 +19,8 @@ import AdminDashboard from './components/AdminDashboard';
 import LandingAdmin from './components/LandingAdmin';
 import AboutAdmin from './components/AboutAdmin';
 import EducationExperienceAdmin from './components/EducationExperienceAdmin';
+import EducationAdmin from './components/EducationAdmin';
+import ExperienceAdmin from './components/ExperienceAdmin';
 import ProjectsAdmin from './components/ProjectsAdmin';
 import BlogAdmin from './components/BlogAdmin';
 
@@ -84,29 +86,7 @@ const AppContent = () => {
   // Render home view
   return (
     <PageLayout>
-      <div className="section">
-        <Landing />
-      </div>
-      <div className="section">
-        <div className="container">
-          <About />
-        </div>
-      </div>
-      <div className="section">
-        <div className="container">
-          <EducationAndExperience />
-        </div>
-      </div>
-      <div className="section">
-        <div className="container">
-          <Projects />
-        </div>
-      </div>
-      <div className="section">
-        <div className="container">
-          <Blog />
-        </div>
-      </div>
+      <HomePageContent />
     </PageLayout>
   );
 };
@@ -133,6 +113,8 @@ function App() {
             <Route path="landing" element={<LandingAdmin />} />
             <Route path="about" element={<AboutAdmin />} />
             <Route path="education-experience" element={<EducationExperienceAdmin />} />
+            <Route path="education" element={<EducationAdmin />} />
+            <Route path="experience" element={<ExperienceAdmin />} />
             <Route path="projects" element={<ProjectsAdmin />} />
             <Route path="blog" element={<BlogAdmin />} />
           </Route>

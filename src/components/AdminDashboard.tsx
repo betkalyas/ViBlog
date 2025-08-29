@@ -8,7 +8,9 @@ import {
   FileTextOutlined,
   LogoutOutlined,
   MenuUnfoldOutlined,
-  MenuFoldOutlined
+  MenuFoldOutlined,
+  BankOutlined,
+  CodeOutlined
 } from '@ant-design/icons';
 import { AdminContext } from '../contexts/AdminContext';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -32,10 +34,10 @@ const AdminDashboard: React.FC = () => {
   const handleLogout = async () => {
     try {
       await logout();
-      message.success('Logged out successfully');
+      message.success('Déconnecté avec succès');
       navigate('/');
     } catch (error) {
-      message.error('Failed to logout');
+      message.error('Échec de la déconnexion');
       console.error('Logout error:', error);
     }
   };
@@ -44,27 +46,32 @@ const AdminDashboard: React.FC = () => {
     {
       key: '/admin',
       icon: <HomeOutlined />,
-      label: <Link to="/admin">Dashboard</Link>,
+      label: <Link to="/admin">Tableau de bord</Link>,
     },
     {
       key: '/admin/landing',
       icon: <HomeOutlined />,
-      label: <Link to="/admin/landing">Landing</Link>,
+      label: <Link to="/admin/landing">Page d'accueil</Link>,
     },
     {
       key: '/admin/about',
       icon: <UserOutlined />,
-      label: <Link to="/admin/about">About</Link>,
+      label: <Link to="/admin/about">À propos</Link>,
     },
     {
-      key: '/admin/education-experience',
-      icon: <ReadOutlined />,
-      label: <Link to="/admin/education-experience">Education & Experience</Link>,
+      key: '/admin/education',
+      icon: <BankOutlined />,
+      label: <Link to="/admin/education-experience">Éducation</Link>,
+    },
+    {
+      key: '/admin/experience',
+      icon: <CodeOutlined />,
+      label: <Link to="/admin/education-experience">Expérience</Link>,
     },
     {
       key: '/admin/projects',
       icon: <FolderOutlined />,
-      label: <Link to="/admin/projects">Projects</Link>,
+      label: <Link to="/admin/projects">Projets</Link>,
     },
     {
       key: '/admin/blog',
