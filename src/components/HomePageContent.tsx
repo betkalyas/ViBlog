@@ -1,10 +1,9 @@
-import { Row, Col } from 'antd';
-import Landing from './Landing';
-import About from './About';
-import Experience from './Experience';
-import Education from './Education';
-import Projects from './Projects';
-import Blog from './Blog';
+import Landing from "./Landing";
+import About from "./About";
+import Experience from "./Experience";
+import Education from "./Education";
+import Projects from "./Projects";
+import Blog from "./Blog";
 
 const HomePageContent = () => {
   return (

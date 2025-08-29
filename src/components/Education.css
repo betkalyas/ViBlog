@@ -1,23 +1,14 @@
-.education-section {
-  padding: var(--spacing-2xl) 0;
-}
-
-.education-content {
+.education-content, .page-content {
   background: var(--bg-primary);
   border-radius: var(--radius-lg);
   padding: var(--spacing-2xl);
   box-shadow: var(--shadow-md);
 }
 
-.education-title {
+.education-title, .page-title {
   text-align: center;
   margin-bottom: var(--spacing-xl);
   color: var(--text-primary);
-}
-
-.education-title:after {
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 .education-timeline {
@@ -26,42 +17,9 @@
 
 .timeline-header {
   display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-sm);
-}
-
-.timeline-icon {
-  font-size: 1.5rem;
-  color: var(--primary-500);
-  background: var(--primary-50);
-  border-radius: var(--radius-full);
-  padding: var(--spacing-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-}
-
-.timeline-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 var(--spacing-xs);
-  color: var(--text-primary);
-}
-
-.timeline-subtitle, .timeline-company, .timeline-institute {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.timeline-location {
-  margin: var(--spacing-xs) 0 0;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-style: italic;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
 }
 
 .timeline-date {
@@ -70,28 +28,42 @@
   gap: var(--spacing-sm);
   color: var(--primary-500);
   font-weight: 500;
-  margin: var(--spacing-sm) 0;
+  font-size: 0.9rem;
 }
 
-.timeline-description {
+.timeline-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: var(--spacing-xs) 0;
+}
+
+.timeline-subtitle {
+  font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin: var(--spacing-sm) 0 0;
+  margin: var(--spacing-xs) 0;
 }
 
-.timeline-tags, .timeline-technologies {
+.timeline-institute-location {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: var(--spacing-xs) 0;
+  font-style: italic;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
   margin-top: var(--spacing-sm);
 }
 
-.timeline-tag, .timeline-tech {
-  display: inline-block;
+.timeline-tag {
   background: var(--primary-50);
   color: var(--primary-500);
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
-  margin-right: var(--spacing-xs);
-  margin-bottom: var(--spacing-xs);
 }
 
 /* Customize Ant Design Timeline */
@@ -101,7 +73,7 @@
 
 .education-timeline .ant-timeline-item-content {
   margin: 0 0 0 calc(var(--spacing-lg) + 4px);
-  padding: var(--spacing-md);
+  padding: var(--spacing-lg);
   background: var(--neutral-50);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -125,37 +97,37 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .education-content {
+  .education-content, .page-content {
     padding: var(--spacing-xl);
   }
   
   .education-timeline .ant-timeline-item-content {
     margin-left: calc(var(--spacing-lg) + 4px);
+    padding: var(--spacing-md);
   }
   
   .timeline-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
-  }
-}
-
-@media (max-width: 480px) {
-  .education-section {
-    padding: var(--spacing-xl) 0;
-  }
-  
-  .education-content {
-    padding: var(--spacing-lg);
+    gap: var(--spacing-xs);
   }
   
   .timeline-title {
     font-size: 1.1rem;
   }
+  
+  .timeline-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .timeline-institute-location {
+    font-size: 0.85rem;
+  }
 }
 
-/* For small screens, adjust timeline to be more compact */
-@media (max-width: 576px) {
+@media (max-width: 480px) {
+  .education-content, .page-content {
+    padding: var(--spacing-lg);
+  }
+  
   .education-timeline .ant-timeline-item {
     padding-bottom: var(--spacing-lg);
   }
@@ -165,29 +137,27 @@
     padding: var(--spacing-sm);
   }
   
-  .timeline-header {
-    gap: var(--spacing-xs);
-  }
-  
   .timeline-title {
     font-size: 1rem;
   }
   
-  .timeline-subtitle, .timeline-company, .timeline-institute {
+  .timeline-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .timeline-institute-location {
     font-size: 0.8rem;
   }
   
-  .timeline-date {
-    font-size: 0.85rem;
-    gap: var(--spacing-xs);
-  }
-  
-  .timeline-description {
-    font-size: 0.9rem;
-  }
-  
-  .timeline-tag, .timeline-tech {
-    font-size: 0.7rem;
+  .timeline-tag {
+    font-size: 0.75rem;
     padding: var(--spacing-xs);
   }
+}
+
+/* Hover effects for better UX */
+.timeline-tag:hover {
+  background: var(--primary-100);
+  transform: translateY(-1px);
+  transition: all var(--transition-fast);
 }

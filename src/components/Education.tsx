@@ -1,6 +1,6 @@
-import { Row, Col } from 'antd';
-import EducationContent from './EducationContent';
-import './EducationAndExperience.css';
+import { Row, Col } from "antd";
+import EducationContent from "./EducationContent";
+import "./Education.css";
 
 const Education = () => {
   return (

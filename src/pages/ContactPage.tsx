@@ -13,7 +13,6 @@ const ContactPage = () => {
   const [form] = Form.useForm();
 
   const onFinish = (values: any) => {
-    console.log('Form values:', values);
     message.success('Merci pour votre message ! Je vous répondrai bientôt.');
     form.resetFields();
   };

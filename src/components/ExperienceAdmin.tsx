@@ -43,7 +43,7 @@ const ExperienceAdmin: React.FC = () => {
       city: 'Ville',
       country: 'Pays',
       description: 'Description du poste',
-      technologies: ['Tech1', 'Tech2'],
+      tags: ['Tech1', 'Tech2'],
       icon: 'CodeOutlined'
     };
     addExperienceItem(newItem);

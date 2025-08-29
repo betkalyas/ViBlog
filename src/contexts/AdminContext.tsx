@@ -328,7 +328,6 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
       );
       await Promise.all(addBlogPromises);
       
-      console.log("Content saved successfully");
     } catch (error) {
       console.error("Error saving content:", error);
     }

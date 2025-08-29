@@ -1,16 +1,21 @@
-import { Typography, Timeline } from 'antd';
-import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
-import { useContext } from 'react';
-import { AdminContext } from '../contexts/AdminContext';
-import type { ExperienceItem } from '../types';
+import { Typography, Timeline } from "antd";
+import {
+  ClockCircleOutlined,
+  BankOutlined,
+  CodeOutlined,
+} from "@ant-design/icons";
+import { useContext } from "react";
+import { AdminContext } from "../contexts/AdminContext";
+import type { ExperienceItem } from "../types";
+import "./Experience.css";
 
 const { Title } = Typography;
 
 const getIconComponent = (iconName: string) => {
   switch (iconName) {
-    case 'BankOutlined':
+    case "BankOutlined":
       return <BankOutlined className="timeline-icon" />;
-    case 'CodeOutlined':
+    case "CodeOutlined":
       return <CodeOutlined className="timeline-icon" />;
     default:
       return <BankOutlined className="timeline-icon" />;
@@ -19,48 +24,35 @@ const getIconComponent = (iconName: string) => {
 
 const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
-  
-  // Get content from context (from Firebase) and sort by order field in descending order
-  const experienceContent = adminContext?.content?.experience || [];
-  
-  // Debug: Log the raw content and sorted content
-  console.log('Raw experience content:', experienceContent);
-  
-  const sortedExperienceContent = [...experienceContent].sort((a, b) => {
-    const orderA = a.order || 0;
-    const orderB = b.order || 0;
-    const result = orderB - orderA;
-    console.log(`Sorting: ${a.title} (${orderA}) vs ${b.title} (${orderB}) = ${result}`);
-    return result;
-  });
-  
-  console.log('Sorted experience content:', sortedExperienceContent);
 
-  const timelineItems = sortedExperienceContent.map((item: ExperienceItem) => ({
+  // Get content from context (from Firebase) and sort by order field in descending order
+  const experienceContent = (adminContext?.content?.experience || []).sort(
+    (a, b) => (b.order || 0) - (a.order || 0)
+  );
+
+  const timelineItems = experienceContent.map((item: ExperienceItem) => ({
     children: (
       <>
         <div className="timeline-header">
-          {getIconComponent(item.icon)}
+          <div className="timeline-date">
+            <ClockCircleOutlined /> {item.from} - {item.to}
+          </div>
           <div>
             <h3 className="timeline-title">{item.title}</h3>
-            <p className="timeline-company">{item.company}</p>
-            <p className="timeline-location">{item.city}, {item.country}</p>
+            <p className="timeline-company-location">
+              {item.company}, {item.city}, {item.country}
+            </p>
           </div>
         </div>
-        <p className="timeline-date">
-          <ClockCircleOutlined /> {item.from} - {item.to}
-        </p>
-        <p className="timeline-description">
-          {item.description}
-        </p>
+
+        <p className="timeline-description">{item.description}</p>
         <div className="timeline-technologies">
-          {item.technologies && item.technologies.map((tech, index) => (
-            <span key={index} className="timeline-tech">{tech}</span>
-          ))}
-        </div>
-        {/* Debug: Show order value */}
-        <div style={{ fontSize: '0.8em', color: '#999', marginTop: '5px' }}>
-          Order: {item.order || 0}
+          {item.tags &&
+            item.tags.map((tech, index) => (
+              <span key={index} className="timeline-tech">
+                {tech}
+              </span>
+            ))}
         </div>
       </>
     ),
@@ -72,9 +64,9 @@ const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
         Expérience
       </Title>
       {timelineItems.length > 0 ? (
-        <Timeline 
-          items={timelineItems} 
-          className="education-timeline"
+        <Timeline
+          items={timelineItems}
+          className="experience-timeline"
           mode="left"
         />
       ) : (

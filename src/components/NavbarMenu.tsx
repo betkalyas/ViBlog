@@ -1,4 +1,4 @@
-import { Menu, Dropdown } from 'antd';
+import { Dropdown } from 'antd';
 import { Link, useLocation } from 'react-router-dom';
 import { MenuOutlined } from '@ant-design/icons';
 import './NavbarMenu.css';

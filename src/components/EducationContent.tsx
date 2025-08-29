@@ -1,16 +1,21 @@
-import { Typography, Timeline } from 'antd';
-import { ClockCircleOutlined, BankOutlined, CodeOutlined } from '@ant-design/icons';
-import { useContext } from 'react';
-import { AdminContext } from '../contexts/AdminContext';
-import type { EducationItem } from '../types';
+import { Typography, Timeline } from "antd";
+import {
+  ClockCircleOutlined,
+  BankOutlined,
+  CodeOutlined,
+} from "@ant-design/icons";
+import { useContext } from "react";
+import { AdminContext } from "../contexts/AdminContext";
+import type { EducationItem } from "../types";
+import "./Education.css";
 
 const { Title } = Typography;
 
 const getIconComponent = (iconName: string) => {
   switch (iconName) {
-    case 'BankOutlined':
+    case "BankOutlined":
       return <BankOutlined className="timeline-icon" />;
-    case 'CodeOutlined':
+    case "CodeOutlined":
       return <CodeOutlined className="timeline-icon" />;
     default:
       return <BankOutlined className="timeline-icon" />;
@@ -19,46 +24,35 @@ const getIconComponent = (iconName: string) => {
 
 const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
-  
-  // Get content from context (from Firebase) and sort by order field in descending order
-  const educationContent = adminContext?.content?.education || [];
-  
-  // Debug: Log the raw content and sorted content
-  console.log('Raw education content:', educationContent);
-  
-  const sortedEducationContent = [...educationContent].sort((a, b) => {
-    const orderA = a.order || 0;
-    const orderB = b.order || 0;
-    const result = orderB - orderA;
-    console.log(`Sorting: ${a.titlle} (${orderA}) vs ${b.titlle} (${orderB}) = ${result}`);
-    return result;
-  });
-  
-  console.log('Sorted education content:', sortedEducationContent);
 
-  const timelineItems = sortedEducationContent.map((item: EducationItem) => ({
+  // Get content from context (from Firebase) and sort by order field in descending order
+  const educationContent = (adminContext?.content?.education || []).sort(
+    (a, b) => (b.order || 0) - (a.order || 0)
+  );
+
+  const timelineItems = educationContent.map((item: EducationItem) => ({
     children: (
       <>
         <div className="timeline-header">
-          {getIconComponent(item.icon)}
+          <div className="timeline-date">
+            <ClockCircleOutlined /> {item.from} - {item.to}
+          </div>
           <div>
-            <h3 className="timeline-title">{item.titlle}</h3>
+            <h3 className="timeline-title">{item.title}</h3>
             <p className="timeline-subtitle">{item.subtitle}</p>
-            <p className="timeline-institute">{item.institute}</p>
-            <p className="timeline-location">{item.city}, {item.country}</p>
+            <p className="timeline-institute-location">
+              {item.institute}, {item.city}, {item.country}
+            </p>
           </div>
         </div>
-        <p className="timeline-date">
-          <ClockCircleOutlined /> {item.from} - {item.to}
-        </p>
+
         <div className="timeline-tags">
-          {item.tages && item.tages.map((tag, index) => (
-            <span key={index} className="timeline-tag">{tag}</span>
-          ))}
-        </div>
-        {/* Debug: Show order value */}
-        <div style={{ fontSize: '0.8em', color: '#999', marginTop: '5px' }}>
-          Order: {item.order || 0}
+          {item.tages &&
+            item.tages.map((tag, index) => (
+              <span key={index} className="timeline-tag">
+                {tag}
+              </span>
+            ))}
         </div>
       </>
     ),
@@ -70,8 +64,8 @@ const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
         Éducation
       </Title>
       {timelineItems.length > 0 ? (
-        <Timeline 
-          items={timelineItems} 
+        <Timeline
+          items={timelineItems}
           className="education-timeline"
           mode="left"
         />

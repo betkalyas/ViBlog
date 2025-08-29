@@ -36,7 +36,7 @@ const EducationAdmin: React.FC = () => {
   const handleAddItem = () => {
     const newItem: EducationItem = {
       id: Date.now().toString(),
-      titlle: 'Nouveau titre',
+      title: 'Nouveau titre',
       subtitle: 'Sous-titre',
       institute: 'Institut',
       from: '2020',
