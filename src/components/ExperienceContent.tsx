@@ -20,10 +20,23 @@ const getIconComponent = (iconName: string) => {
 const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
   
-  // Get content from context (from Firebase)
+  // Get content from context (from Firebase) and sort by order field in descending order
   const experienceContent = adminContext?.content?.experience || [];
+  
+  // Debug: Log the raw content and sorted content
+  console.log('Raw experience content:', experienceContent);
+  
+  const sortedExperienceContent = [...experienceContent].sort((a, b) => {
+    const orderA = a.order || 0;
+    const orderB = b.order || 0;
+    const result = orderB - orderA;
+    console.log(`Sorting: ${a.title} (${orderA}) vs ${b.title} (${orderB}) = ${result}`);
+    return result;
+  });
+  
+  console.log('Sorted experience content:', sortedExperienceContent);
 
-  const timelineItems = experienceContent.map((item: ExperienceItem) => ({
+  const timelineItems = sortedExperienceContent.map((item: ExperienceItem) => ({
     children: (
       <>
         <div className="timeline-header">
@@ -44,6 +57,10 @@ const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
           {item.technologies && item.technologies.map((tech, index) => (
             <span key={index} className="timeline-tech">{tech}</span>
           ))}
+        </div>
+        {/* Debug: Show order value */}
+        <div style={{ fontSize: '0.8em', color: '#999', marginTop: '5px' }}>
+          Order: {item.order || 0}
         </div>
       </>
     ),

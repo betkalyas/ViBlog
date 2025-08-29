@@ -20,10 +20,23 @@ const getIconComponent = (iconName: string) => {
 const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
   
-  // Get content from context (from Firebase)
+  // Get content from context (from Firebase) and sort by order field in descending order
   const educationContent = adminContext?.content?.education || [];
+  
+  // Debug: Log the raw content and sorted content
+  console.log('Raw education content:', educationContent);
+  
+  const sortedEducationContent = [...educationContent].sort((a, b) => {
+    const orderA = a.order || 0;
+    const orderB = b.order || 0;
+    const result = orderB - orderA;
+    console.log(`Sorting: ${a.titlle} (${orderA}) vs ${b.titlle} (${orderB}) = ${result}`);
+    return result;
+  });
+  
+  console.log('Sorted education content:', sortedEducationContent);
 
-  const timelineItems = educationContent.map((item: EducationItem) => ({
+  const timelineItems = sortedEducationContent.map((item: EducationItem) => ({
     children: (
       <>
         <div className="timeline-header">
@@ -42,6 +55,10 @@ const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
           {item.tages && item.tages.map((tag, index) => (
             <span key={index} className="timeline-tag">{tag}</span>
           ))}
+        </div>
+        {/* Debug: Show order value */}
+        <div style={{ fontSize: '0.8em', color: '#999', marginTop: '5px' }}>
+          Order: {item.order || 0}
         </div>
       </>
     ),

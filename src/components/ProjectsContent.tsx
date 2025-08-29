@@ -2,6 +2,7 @@ import { Typography, Card, Tag, Row, Col } from 'antd';
 import { GithubOutlined, LinkOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import type { Project } from '../types';
 
 const { Title } = Typography;
 const { Meta } = Card;
@@ -9,13 +10,9 @@ const { Meta } = Card;
 const ProjectsContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
   
-  // Get content from context (from Firebase)
-  const projectsContent = adminContext?.content?.projects;
-
-  // Don't render if no content is available
-  if (!projectsContent) {
-    return null;
-  }
+  // Get content from context (from Firebase) and sort by order field in descending order
+  const projectsContent = (adminContext?.content?.projects || [])
+    .sort((a, b) => (b.order || 0) - (a.order || 0));
 
   return (
     <div className={isPage ? "page-content" : "projects-content"}>

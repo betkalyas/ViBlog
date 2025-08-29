@@ -2,19 +2,16 @@ import { Typography, Card, List, Divider, Row, Col } from 'antd';
 import { CalendarOutlined, UserOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
+import type { BlogPost } from '../types';
 
 const { Title, Text } = Typography;
 
 const BlogContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
   
-  // Get content from context (from Firebase)
-  const blogContent = adminContext?.content?.blog;
-
-  // Don't render if no content is available
-  if (!blogContent) {
-    return null;
-  }
+  // Get content from context (from Firebase) and sort by order field in descending order
+  const blogContent = (adminContext?.content?.blog || [])
+    .sort((a, b) => (b.order || 0) - (a.order || 0));
 
   return (
     <div className={isPage ? "page-content" : "blog-content"}>
@@ -33,7 +30,7 @@ const BlogContent = ({ isPage = false }: { isPage?: boolean }) => {
         itemLayout="vertical"
         size="large"
         dataSource={blogContent}
-        renderItem={(post) => (
+        renderItem={(post: BlogPost) => (
           <List.Item key={post.id} className="blog-list-item">
             <Card 
               className="blog-card"

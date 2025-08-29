@@ -64,7 +64,7 @@ export interface BlogPost {
   date: string;
   author: string;
   readTime: string;
-  category: string;
+  category: string[];
 }
 
 // User profile type
