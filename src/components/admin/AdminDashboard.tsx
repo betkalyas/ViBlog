@@ -75,7 +75,7 @@ const AdminDashboard: React.FC = () => {
         className="admin-sider custom-sider"
       >
         <div className="logo custom-logo">
-          {collapsed ? 'MP' : 'MyPortfolio'}
+          {collapsed ? 'VB' : 'ViBlog'}
         </div>
         <Menu
           theme="dark"

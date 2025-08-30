@@ -51,7 +51,7 @@ const LandingAdmin: React.FC = () => {
                   { required: true, message: "Veuillez entrer le titre !" },
                 ]}
               >
-                <Input placeholder="Bienvenue sur mon portfolio" />
+                <Input placeholder="Bienvenue sur mon ViBlog" />
               </Form.Item>
             </Col>
             <Col span={24}>

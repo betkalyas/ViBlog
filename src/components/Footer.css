@@ -96,7 +96,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--neutral-100);
-  color: var(--neutral-700);
+  color: var(--primary-500);
   font-size: 18px;
   transition: all 0.3s ease;
   text-decoration: none;

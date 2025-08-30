@@ -12,7 +12,7 @@ const LandingTitle = ({ title }: { title: string }) => {
           word + ' '
         )
       )}
-      <span className="highlight">Portfolio</span>
+      <span className="highlight">ViBlog</span>
     </Title>
   );
 };

@@ -24,7 +24,7 @@ const PageLayout = ({ children }: PageLayoutProps) => {
           <div className="header-container">
             <Navbar />
             <div className="logo">
-              <a href="/">My Portfolio</a>
+              <a href="/">ViBlog</a>
             </div>
             <div className="header-spacer"></div>
           </div>

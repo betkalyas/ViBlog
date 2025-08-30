@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Layout, Row, Col, Typography, Divider, Alert } from 'antd';
 import { 
-  FacebookOutlined, 
-  LinkedinOutlined, 
-  InstagramOutlined, 
-  GithubOutlined,
+  FacebookFilled, 
+  LinkedinFilled, 
+  InstagramFilled, 
+  GithubFilled,
+  TwitterCircleFilled,
   MailOutlined,
   EnvironmentOutlined,
   PhoneOutlined
@@ -38,7 +39,7 @@ const Footer = () => {
         <Row gutter={[32, 32]} className="footer-top">
           <Col xs={24} md={8}>
             <div className="footer-section">
-              <Title level={3} className="footer-title">My Portfolio</Title>
+              <Title level={3} className="footer-title">ViBlog</Title>
               <Text className="footer-description">
                 Création de solutions digitales innovantes et modernes. 
                 Passionné par le développement web et la technologie.
@@ -83,31 +84,13 @@ const Footer = () => {
               </Text>
               <div className="social-links">
                 <a 
-                  href="https://facebook.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-link"
-                  aria-label="Facebook"
-                >
-                  <FacebookOutlined />
-                </a>
-                <a 
                   href="https://linkedin.com" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="social-link"
                   aria-label="LinkedIn"
                 >
-                  <LinkedinOutlined />
-                </a>
-                <a 
-                  href="https://instagram.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="social-link"
-                  aria-label="Instagram"
-                >
-                  <InstagramOutlined />
+                  <LinkedinFilled />
                 </a>
                 <a 
                   href="https://github.com" 
@@ -116,7 +99,34 @@ const Footer = () => {
                   className="social-link"
                   aria-label="GitHub"
                 >
-                  <GithubOutlined />
+                  <GithubFilled />
+                </a>
+                <a 
+                  href="https://twitter.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="social-link"
+                  aria-label="Twitter"
+                >
+                  <TwitterCircleFilled />
+                </a>
+                <a 
+                  href="https://facebook.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="social-link"
+                  aria-label="Facebook"
+                >
+                  <FacebookFilled />
+                </a>
+                <a 
+                  href="https://instagram.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="social-link"
+                  aria-label="Instagram"
+                >
+                  <InstagramFilled />
                 </a>
               </div>
               
@@ -176,7 +186,7 @@ const Footer = () => {
           <Col span={24}>
             <div className="footer-copyright">
               <Text className="copyright-text">
-                Portfolio ©{currentYear} Créé par ylakteb à l'aide de Qwen Code
+                ViBlog ©{currentYear} Créé par ylakteb à l'aide de Qwen Code
               </Text>
             </div>
           </Col>

@@ -70,7 +70,7 @@ export default tseslint.config([
 
 ## Firebase Deployment
 
-This project is configured for Firebase hosting. To deploy your portfolio:
+This project is configured for Firebase hosting. To deploy your ViBlog:
 
 1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
 
@@ -109,4 +109,4 @@ This project is configured for Firebase hosting. To deploy your portfolio:
    npm run deploy
    ```
 
-The deployment will build the project and upload it to Firebase hosting. Your portfolio will be available at `https://your-project-id.firebaseapp.com`
+The deployment will build the project and upload it to Firebase hosting. Your ViBlog will be available at `https://your-project-id.firebaseapp.com`

@@ -15,7 +15,7 @@ import type {
   ExperienceItem, 
   Project, 
   BlogPost,
-  PortfolioContent
+  ViBlogContent
 } from '../types';
 
 // Default content (empty)
@@ -93,7 +93,7 @@ export const useContent = () => {
   }, []);
 
   // Get current content
-  const getCurrentContent = useCallback((): PortfolioContent => {
+  const getCurrentContent = useCallback((): ViBlogContent => {
     return {
       landing: landingContent,
       about: aboutContent,
@@ -105,7 +105,7 @@ export const useContent = () => {
   }, [landingContent, aboutContent, education, experience, projects, blog]);
 
   // Update content in state
-  const updateContent = (newContent: PortfolioContent) => {
+  const updateContent = (newContent: ViBlogContent) => {
     setLandingContent(newContent.landing);
     setAboutContent(newContent.about);
     setEducation(newContent.education);

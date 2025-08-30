@@ -9,7 +9,7 @@ import type {
   ExperienceItem, 
   Project, 
   BlogPost, 
-  PortfolioContent,
+  ViBlogContent,
   UserProfile
 } from '../types';
 
@@ -25,11 +25,11 @@ interface AdminContextType {
   isAdmin: boolean;
   isAnonymous: boolean;
   isLoading: boolean;
-  content: PortfolioContent;
+  content: ViBlogContent;
   loginWithGoogle: () => Promise<void>;
   loginAnonymously: () => Promise<void>;
   logout: () => Promise<void>;
-  updateContent: (newContent: PortfolioContent) => void;
+  updateContent: (newContent: ViBlogContent) => void;
   saveContent: () => Promise<void>;
   updateUserProfile: (profileData: Partial<UserProfile>) => Promise<void>;
   addEducationItem: (item: EducationItem) => Promise<void>;

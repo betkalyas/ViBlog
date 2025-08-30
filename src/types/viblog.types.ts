@@ -79,8 +79,8 @@ export interface UserProfile {
   lastLoginAt: Date;
 }
 
-// Main portfolio content type
-export interface PortfolioContent {
+// Main ViBlog content type
+export interface ViBlogContent {
   landing: LandingContent;
   about: AboutContent;
   education: EducationItem[];
