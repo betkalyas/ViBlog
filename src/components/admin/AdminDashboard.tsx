@@ -3,15 +3,16 @@ import { Layout, Menu, Button } from 'antd';
 import { 
   HomeOutlined, 
   UserOutlined, 
-  FolderOutlined, 
+  FolderOpenOutlined, 
   FileTextOutlined,
   MenuUnfoldOutlined,
   MenuFoldOutlined,
-  BankOutlined,
-  CodeOutlined
+  ReadOutlined,
+  RocketOutlined,
+  ToolOutlined
 } from '@ant-design/icons';
 import { AdminContext } from '../../contexts/AdminContext';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import UserDropdown from '../UserDropdown';
 import './AdminDashboard.css';
 
@@ -19,6 +20,7 @@ const { Header, Sider, Content } = Layout;
 
 const AdminDashboard: React.FC = () => {
   const adminContext = useContext(AdminContext);
+  const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = React.useState(false);
 
@@ -30,39 +32,43 @@ const AdminDashboard: React.FC = () => {
     {
       key: '/admin',
       icon: <HomeOutlined />,
-      label: <Link to="/admin">Tableau de bord</Link>,
+      label: 'Tableau de bord',
     },
     {
       key: '/admin/landing',
-      icon: <HomeOutlined />,
-      label: <Link to="/admin/landing">Page d'accueil</Link>,
+      icon: <RocketOutlined />,
+      label: 'Page d\'accueil',
     },
     {
       key: '/admin/about',
       icon: <UserOutlined />,
-      label: <Link to="/admin/about">À propos</Link>,
+      label: 'À propos',
     },
     {
       key: '/admin/education',
-      icon: <BankOutlined />,
-      label: <Link to="/admin/education">Éducation</Link>,
+      icon: <ReadOutlined />,
+      label: 'Éducation',
     },
     {
       key: '/admin/experience',
-      icon: <CodeOutlined />,
-      label: <Link to="/admin/experience">Expérience</Link>,
+      icon: <ToolOutlined />,
+      label: 'Expérience',
     },
     {
       key: '/admin/projects',
-      icon: <FolderOutlined />,
-      label: <Link to="/admin/projects">Projets</Link>,
+      icon: <FolderOpenOutlined />,
+      label: 'Projets',
     },
     {
       key: '/admin/blog',
       icon: <FileTextOutlined />,
-      label: <Link to="/admin/blog">Blog</Link>,
+      label: 'Blog',
     },
   ];
+
+  const handleMenuClick = ({ key }: { key: string }) => {
+    navigate(key);
+  };
 
   return (
     <Layout className="admin-dashboard">
@@ -82,6 +88,7 @@ const AdminDashboard: React.FC = () => {
           mode="inline"
           selectedKeys={[location.pathname]}
           items={menuItems}
+          onClick={handleMenuClick}
           inlineIndent={16}
           className="admin-menu custom-menu"
         />

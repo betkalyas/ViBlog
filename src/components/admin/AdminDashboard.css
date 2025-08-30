@@ -75,9 +75,10 @@
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 !important;
+  padding: 0 16px !important;
   text-align: center !important;
   height: 40px !important;
+  overflow: visible !important;
 }
 
 /* Center icons in collapsed mode */
@@ -118,4 +119,19 @@
   display: flex;
   align-items: center;
   height: 100%;
+}
+
+/* Tooltip for collapsed menu items */
+.ant-layout-sider-collapsed .custom-menu .ant-menu-item::after {
+  display: none !important;
+}
+
+/* Ensure menu item text is properly handled for tooltips */
+.ant-layout-sider-collapsed .ant-menu-item {
+  position: relative;
+}
+
+/* Fix for Ant Design tooltip positioning */
+.ant-layout-sider-collapsed .ant-menu-item .ant-tooltip {
+  display: block !important;
 }
