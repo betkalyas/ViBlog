@@ -33,13 +33,12 @@ const LandingContent = ({ isPage = false }: { isPage?: boolean }) => {
             <Paragraph className="landing-subtitle">
               {landingContent.subtitle}
             </Paragraph>
-            {adminContext && !adminContext.user && (
-              <LandingButtons
-                primaryButtonText={landingContent.primaryButtonText}
-                secondaryButtonText={landingContent.secondaryButtonText}
-                handleLogin={handleLogin}
-              />
-            )}
+            <LandingButtons
+              primaryButtonText={landingContent.primaryButtonText}
+              secondaryButtonText={landingContent.secondaryButtonText}
+              handleLogin={handleLogin}
+              showAdminButton={!adminContext || !adminContext.user}
+            />
           </div>
         </Col>
       </Row>

@@ -4,11 +4,13 @@ import { Link } from 'react-router-dom';
 const LandingButtons = ({ 
   primaryButtonText, 
   secondaryButtonText,
-  handleLogin
+  handleLogin,
+  showAdminButton = true
 }: { 
   primaryButtonText?: string; 
   secondaryButtonText?: string;
   handleLogin: () => void;
+  showAdminButton?: boolean;
 }) => {
   return (
     <div className="landing-buttons">
@@ -22,9 +24,11 @@ const LandingButtons = ({
           {secondaryButtonText || "Me contacter"}
         </Button>
       </Link>
-      <Button size="large" className="landing-button" onClick={handleLogin}>
-        Connexion Admin
-      </Button>
+      {showAdminButton && (
+        <Button size="large" className="landing-button" onClick={handleLogin}>
+          Connexion Admin
+        </Button>
+      )}
     </div>
   );
 };

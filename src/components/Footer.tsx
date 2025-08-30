@@ -104,6 +104,21 @@ const Footer = () => {
                   <GithubOutlined />
                 </a>
               </div>
+              
+              <div className="newsletter-section">
+                <Title level={4} className="newsletter-title">Newsletter</Title>
+                <Text className="newsletter-description">
+                  Abonnez-vous pour recevoir les dernières nouvelles et mises à jour
+                </Text>
+                <div className="newsletter-form">
+                  <input 
+                    type="email" 
+                    placeholder="Votre email" 
+                    className="newsletter-input"
+                  />
+                  <button className="newsletter-button">S'abonner</button>
+                </div>
+              </div>
             </div>
           </Col>
         </Row>
@@ -114,7 +129,7 @@ const Footer = () => {
           <Col span={24}>
             <div className="footer-copyright">
               <Text className="copyright-text">
-                Portfolio ©{currentYear} Créé avec passion par Moi
+                Portfolio ©{currentYear} Créé par ylakteb à l'aide de Qwen Code
               </Text>
             </div>
           </Col>
