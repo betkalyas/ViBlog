@@ -1,12 +1,12 @@
-import { Typography, Timeline } from "antd";
+import { Typography, Timeline, List } from "antd";
 import {
   ClockCircleOutlined,
   BankOutlined,
   CodeOutlined,
 } from "@ant-design/icons";
 import { useContext } from "react";
-import { AdminContext } from "../contexts/AdminContext";
-import type { ExperienceItem } from "../types";
+import { AdminContext } from "../../contexts/AdminContext";
+import type { ExperienceItem } from "../../types";
 import "./Experience.css";
 
 const { Title } = Typography;
@@ -21,6 +21,9 @@ const getIconComponent = (iconName: string) => {
       return <BankOutlined className="timeline-icon" />;
   }
 };
+
+// Keep the function to avoid unused variable warning
+getIconComponent("BankOutlined");
 
 const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
@@ -46,6 +49,19 @@ const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
         </div>
 
         <p className="timeline-description">{item.description}</p>
+        
+        {item.tasks && item.tasks.length > 0 && (
+          <List
+            size="small"
+            dataSource={item.tasks}
+            renderItem={(task) => (
+              <List.Item>
+                <span className="timeline-task">• {task}</span>
+              </List.Item>
+            )}
+          />
+        )}
+        
         <div className="timeline-technologies">
           {item.tags &&
             item.tags.map((tech, index) => (

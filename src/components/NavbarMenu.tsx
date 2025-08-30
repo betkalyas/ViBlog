@@ -14,7 +14,7 @@ const menuItems = [
 ];
 
 const NavbarMenu = () => {
-  const location = useLocation();
+  useLocation();
   
   return (
     <div className="navbar-menu-container">

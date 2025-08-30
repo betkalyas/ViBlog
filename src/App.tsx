@@ -6,22 +6,18 @@ import { useContext, useState, useEffect } from 'react';
 import { AdminContext } from './contexts/AdminContext';
 
 // Regular components for non-admin users
-import Landing from './components/Landing';
-import About from './components/About';
-import Projects from './components/Projects';
-import Blog from './components/Blog';
 import HomePageContent from './components/HomePageContent';
 
 // Admin components
-import AdminDashboard from './components/AdminDashboard';
+import AdminDashboard from './components/admin/AdminDashboard';
 
 // Admin section components
-import LandingAdmin from './components/LandingAdmin';
-import AboutAdmin from './components/AboutAdmin';
-import EducationAdmin from './components/EducationAdmin';
-import ExperienceAdmin from './components/ExperienceAdmin';
-import ProjectsAdmin from './components/ProjectsAdmin';
-import BlogAdmin from './components/BlogAdmin';
+import LandingAdmin from './components/admin/LandingAdmin';
+import AboutAdmin from './components/admin/AboutAdmin';
+import EducationAdmin from './components/admin/EducationAdmin';
+import { ExperienceAdmin } from './components/admin';
+import ProjectsAdmin from './components/admin/ProjectsAdmin';
+import BlogAdmin from './components/admin/BlogAdmin';
 
 // New pages
 import AboutPage from './pages/AboutPage';
@@ -43,7 +39,7 @@ const AppContent = () => {
     throw new Error('AppContent must be used within an AdminProvider');
   }
 
-  const { isAdmin, isLoading } = adminContext;
+  const { isLoading } = adminContext;
 
   // Handle hash-based routing
   useEffect(() => {

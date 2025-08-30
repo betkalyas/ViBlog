@@ -1,14 +1,14 @@
-import React, { useContext } from 'react';
-import { Form, Input, Button, Card, message, Row, Col } from 'antd';
-import { AdminContext } from '../contexts/AdminContext';
-import './AdminSection.css';
+import React, { useContext } from "react";
+import { Form, Input, Button, Card, message, Row, Col } from "antd";
+import { AdminContext } from "../../contexts/AdminContext";
+import "../AdminSection.css";
 
 const AboutAdmin: React.FC = () => {
   const adminContext = useContext(AdminContext);
   const [form] = Form.useForm();
 
   if (!adminContext) {
-    throw new Error('AboutAdmin must be used within an AdminProvider');
+    throw new Error("AboutAdmin must be used within an AdminProvider");
   }
 
   const { content, updateContent, saveContent } = adminContext;
@@ -18,22 +18,22 @@ const AboutAdmin: React.FC = () => {
     form.setFieldsValue({
       title: aboutContent.title,
       paragraphs: aboutContent.paragraphs,
-      stats: aboutContent.stats
+      stats: aboutContent.stats,
     });
   }, [aboutContent, form]);
 
-  const handleSave = async (values: any) => {
+  const handleSave = async (values: Record<string, unknown>) => {
     try {
       const updatedContent = {
         ...content,
-        about: values
+        about: values,
       };
       updateContent(updatedContent);
       await saveContent();
       message.success('Contenu "À propos" enregistré avec succès');
     } catch (error) {
       message.error('Échec de l\'enregistrement du contenu "À propos"');
-      console.error('Save error:', error);
+      console.error("Save error:", error);
     }
   };
 
@@ -48,7 +48,7 @@ const AboutAdmin: React.FC = () => {
           initialValues={{
             title: aboutContent.title,
             paragraphs: aboutContent.paragraphs,
-            stats: aboutContent.stats
+            stats: aboutContent.stats,
           }}
         >
           <Row gutter={16}>
@@ -56,7 +56,9 @@ const AboutAdmin: React.FC = () => {
               <Form.Item
                 name="title"
                 label="Titre"
-                rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
+                rules={[
+                  { required: true, message: "Veuillez entrer le titre !" },
+                ]}
               >
                 <Input placeholder="À propos de moi" />
               </Form.Item>
@@ -64,9 +66,14 @@ const AboutAdmin: React.FC = () => {
             {aboutContent.paragraphs.map((_, index) => (
               <Col span={24} key={index}>
                 <Form.Item
-                  name={['paragraphs', index]}
+                  name={["paragraphs", index]}
                   label={`Paragraphe ${index + 1}`}
-                  rules={[{ required: true, message: `Veuillez entrer le paragraphe ${index + 1} !` }]}
+                  rules={[
+                    {
+                      required: true,
+                      message: `Veuillez entrer le paragraphe ${index + 1} !`,
+                    },
+                  ]}
                 >
                   <Input.TextArea rows={4} />
                 </Form.Item>
@@ -79,16 +86,26 @@ const AboutAdmin: React.FC = () => {
               <Col span={8} key={index}>
                 <Card size="small" title={`Statistique ${index + 1}`}>
                   <Form.Item
-                    name={['stats', index, 'number']}
+                    name={["stats", index, "number"]}
                     label="Nombre"
-                    rules={[{ required: true, message: 'Veuillez entrer le nombre !' }]}
+                    rules={[
+                      {
+                        required: true,
+                        message: "Veuillez entrer le nombre !",
+                      },
+                    ]}
                   >
                     <Input placeholder="50+" />
                   </Form.Item>
                   <Form.Item
-                    name={['stats', index, 'label']}
+                    name={["stats", index, "label"]}
                     label="Libellé"
-                    rules={[{ required: true, message: 'Veuillez entrer le libellé !' }]}
+                    rules={[
+                      {
+                        required: true,
+                        message: "Veuillez entrer le libellé !",
+                      },
+                    ]}
                   >
                     <Input placeholder="Projets" />
                   </Form.Item>

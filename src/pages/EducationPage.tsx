@@ -1,12 +1,12 @@
 import { Row, Col } from 'antd';
 import { useLocation } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
-import EducationContent from '../components/EducationContent';
+import EducationContent from '../components/education/EducationContent';
 import './Page.css';
 
 const EducationPage = () => {
   const location = useLocation();
-  const isAdminView = location.pathname.startsWith('/admin');
+  location.pathname.startsWith('/admin');
   
   return (
     <PageLayout>

@@ -1,20 +1,18 @@
 import React, { useContext } from 'react';
-import { Layout, Menu, Button, message } from 'antd';
+import { Layout, Menu, Button } from 'antd';
 import { 
   HomeOutlined, 
   UserOutlined, 
-  ReadOutlined, 
   FolderOutlined, 
   FileTextOutlined,
-  LogoutOutlined,
   MenuUnfoldOutlined,
   MenuFoldOutlined,
   BankOutlined,
   CodeOutlined
 } from '@ant-design/icons';
-import { AdminContext } from '../contexts/AdminContext';
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import UserDropdown from './UserDropdown';
+import { AdminContext } from '../../contexts/AdminContext';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import UserDropdown from '../UserDropdown';
 import './AdminDashboard.css';
 
 const { Header, Sider, Content } = Layout;
@@ -22,25 +20,11 @@ const { Header, Sider, Content } = Layout;
 const AdminDashboard: React.FC = () => {
   const adminContext = useContext(AdminContext);
   const location = useLocation();
-  const navigate = useNavigate();
   const [collapsed, setCollapsed] = React.useState(false);
 
   if (!adminContext) {
     throw new Error('AdminDashboard must be used within an AdminProvider');
   }
-
-  const { logout } = adminContext;
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      message.success('Déconnecté avec succès');
-      navigate('/');
-    } catch (error) {
-      message.error('Échec de la déconnexion');
-      console.error('Logout error:', error);
-    }
-  };
 
   const menuItems = [
     {

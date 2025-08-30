@@ -1,8 +1,8 @@
-import { Typography, Card, List, Divider, Row, Col } from 'antd';
+import { Typography, Card, List, Divider } from 'antd';
 import { CalendarOutlined, UserOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import { useContext } from 'react';
-import { AdminContext } from '../contexts/AdminContext';
-import type { BlogPost } from '../types';
+import { AdminContext } from '../../contexts/AdminContext';
+import type { BlogPost } from '../../types';
 
 const { Title, Text } = Typography;
 

@@ -2,9 +2,10 @@ import React from 'react';
 import { Layout } from 'antd';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
+import Footer from './Footer';
 import './PageLayout.css';
 
-const { Header, Content, Footer } = Layout;
+const { Header, Content } = Layout;
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -32,13 +33,7 @@ const PageLayout = ({ children }: PageLayoutProps) => {
       <Content className="page-content">
         {children}
       </Content>
-      {showHeader && (
-        <Footer className="page-footer">
-          <div className="footer-container">
-            Portfolio ©2025 Created by Me
-          </div>
-        </Footer>
-      )}
+      {showHeader && <Footer />}
     </Layout>
   );
 };

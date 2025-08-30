@@ -1,44 +1,42 @@
-import React, { useContext } from 'react';
-import { Form, Input, Button, Card, message, Row, Col, Select } from 'antd';
-import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import { AdminContext } from '../contexts/AdminContext';
-import './AdminSection.css';
+import React, { useContext } from "react";
+import { Form, Input, Button, Card, message, Row, Col } from "antd";
+import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
+import { AdminContext } from "../../contexts/AdminContext";
+import "../AdminSection.css";
 
 const BlogAdmin: React.FC = () => {
   const adminContext = useContext(AdminContext);
   const [form] = Form.useForm();
 
   if (!adminContext) {
-    throw new Error('BlogAdmin must be used within an AdminProvider');
+    throw new Error("BlogAdmin must be used within an AdminProvider");
   }
 
-  const { content, updateContent, saveContent, addBlogPost, removeBlogPost } = adminContext;
+  const { content, updateContent, saveContent, addBlogPost, removeBlogPost } =
+    adminContext;
   const blogContent = content.blog;
 
-  const handleSave = async (values: any) => {
+  const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = {
-        ...content,
-        blog: values.blog
-      };
+      const updatedContent = { ...content, blog: values.blog };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Contenu du blog enregistré avec succès');
+      message.success("Contenu du blog enregistré avec succès");
     } catch (error) {
-      message.error('Échec de l\'enregistrement du contenu du blog');
-      console.error('Save error:', error);
+      message.error("Échec de l'enregistrement du contenu du blog");
+      console.error("Save error:", error);
     }
   };
 
   const handleAddPost = () => {
     const newPost = {
       id: Date.now().toString(),
-      title: 'Nouvel article de blog',
-      description: 'Brève description de votre article',
-      date: 'Mois JJ, AAAA',
-      author: 'Votre nom',
-      readTime: '5 min de lecture',
-      category: 'Technologie'
+      title: "Nouvel article de blog",
+      description: "Brève description de votre article",
+      date: "Mois JJ, AAAA",
+      author: "Votre nom",
+      readTime: "5 min de lecture",
+      category: "Technologie",
     };
     addBlogPost(newPost);
   };
@@ -58,17 +56,17 @@ const BlogAdmin: React.FC = () => {
           initialValues={{ blog: blogContent }}
         >
           <Form.List name="blog">
-            {(fields, { add, remove }) => (
+            {(fields) => (
               <>
                 {fields.map(({ key, name, ...restField }) => (
-                  <Card 
-                    key={key} 
+                  <Card
+                    key={key}
                     className="item-card"
                     title={`Article de blog ${name + 1}`}
                     extra={
-                      <Button 
-                        type="text" 
-                        icon={<DeleteOutlined />} 
+                      <Button
+                        type="text"
+                        icon={<DeleteOutlined />}
                         onClick={() => handleRemovePost(blogContent[name].id)}
                         danger
                       />
@@ -78,9 +76,14 @@ const BlogAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'title']}
+                          name={[name, "title"]}
                           label="Titre"
-                          rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer le titre !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Titre de l'article" />
                         </Form.Item>
@@ -88,9 +91,14 @@ const BlogAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'category']}
+                          name={[name, "category"]}
                           label="Catégorie"
-                          rules={[{ required: true, message: 'Veuillez entrer la catégorie !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer la catégorie !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Technologie" />
                         </Form.Item>
@@ -98,9 +106,14 @@ const BlogAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'date']}
+                          name={[name, "date"]}
                           label="Date"
-                          rules={[{ required: true, message: 'Veuillez entrer la date !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer la date !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Mois JJ, AAAA" />
                         </Form.Item>
@@ -108,9 +121,14 @@ const BlogAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'author']}
+                          name={[name, "author"]}
                           label="Auteur"
-                          rules={[{ required: true, message: 'Veuillez entrer l\'auteur !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer l'auteur !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Votre nom" />
                         </Form.Item>
@@ -118,9 +136,14 @@ const BlogAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'readTime']}
+                          name={[name, "readTime"]}
                           label="Temps de lecture"
-                          rules={[{ required: true, message: 'Veuillez entrer le temps de lecture !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer le temps de lecture !",
+                            },
+                          ]}
                         >
                           <Input placeholder="5 min de lecture" />
                         </Form.Item>
@@ -128,21 +151,29 @@ const BlogAdmin: React.FC = () => {
                       <Col span={24}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'description']}
+                          name={[name, "description"]}
                           label="Description"
-                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer la description !",
+                            },
+                          ]}
                         >
-                          <Input.TextArea rows={3} placeholder="Brève description de votre article" />
+                          <Input.TextArea
+                            rows={3}
+                            placeholder="Brève description de votre article"
+                          />
                         </Form.Item>
                       </Col>
                     </Row>
                   </Card>
                 ))}
                 <Form.Item>
-                  <Button 
-                    type="dashed" 
-                    onClick={handleAddPost} 
-                    block 
+                  <Button
+                    type="dashed"
+                    onClick={handleAddPost}
+                    block
                     icon={<PlusOutlined />}
                   >
                     Ajouter un article de blog

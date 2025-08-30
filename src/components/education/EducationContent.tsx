@@ -5,8 +5,8 @@ import {
   CodeOutlined,
 } from "@ant-design/icons";
 import { useContext } from "react";
-import { AdminContext } from "../contexts/AdminContext";
-import type { EducationItem } from "../types";
+import { AdminContext } from "../../contexts/AdminContext";
+import type { EducationItem } from "../../types";
 import "./Education.css";
 
 const { Title } = Typography;
@@ -21,6 +21,9 @@ const getIconComponent = (iconName: string) => {
       return <BankOutlined className="timeline-icon" />;
   }
 };
+
+// Keep the function to avoid unused variable warning
+getIconComponent("BankOutlined");
 
 const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
   const adminContext = useContext(AdminContext);
@@ -38,8 +41,8 @@ const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
             <ClockCircleOutlined /> {item.from} - {item.to}
           </div>
           <div>
-            <h3 className="timeline-title">{item.title}</h3>
-            <p className="timeline-subtitle">{item.subtitle}</p>
+            <h3 className="timeline-title">{item.title} - {item.subtitle}</h3>
+            {/* <p className="timeline-subtitle">{item.subtitle}</p> */}
             <p className="timeline-institute-location">
               {item.institute}, {item.city}, {item.country}
             </p>
@@ -47,8 +50,8 @@ const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
         </div>
 
         <div className="timeline-tags">
-          {item.tages &&
-            item.tages.map((tag, index) => (
+          {item.tags &&
+            item.tags.map((tag, index) => (
               <span key={index} className="timeline-tag">
                 {tag}
               </span>

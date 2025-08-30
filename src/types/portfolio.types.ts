@@ -41,6 +41,7 @@ export interface ExperienceItem {
   city: string;
   country: string;
   description: string;
+  tasks: string[];
   tags: string[];
   icon: string;
 }

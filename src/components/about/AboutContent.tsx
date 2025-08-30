@@ -1,7 +1,7 @@
 import { Typography } from 'antd';
 import { useContext } from 'react';
-import { AdminContext } from '../contexts/AdminContext';
-import type { AboutContent as AboutContentType } from '../types';
+import { AdminContext } from '../../contexts/AdminContext';
+import type { Stat } from '../../types';
 
 const { Title, Paragraph } = Typography;
 
@@ -18,7 +18,7 @@ const AboutContent = ({ isPage = false }: { isPage?: boolean }) => {
 
   // Sort stats by order field in descending order if they have an order field
   const sortedStats = aboutContent.stats 
-    ? [...aboutContent.stats].sort((a: any, b: any) => (b.order || 0) - (a.order || 0))
+    ? [...aboutContent.stats].sort((a: Stat, b: Stat) => (b.order || 0) - (a.order || 0))
     : [];
 
   return (

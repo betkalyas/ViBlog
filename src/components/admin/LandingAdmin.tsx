@@ -1,14 +1,14 @@
-import React, { useContext, useState } from 'react';
-import { Form, Input, Button, Card, message, Row, Col } from 'antd';
-import { AdminContext } from '../contexts/AdminContext';
-import './AdminSection.css';
+import React, { useContext } from "react";
+import { Form, Input, Button, Card, message, Row, Col } from "antd";
+import { AdminContext } from "../../contexts/AdminContext";
+import "../AdminSection.css";
 
 const LandingAdmin: React.FC = () => {
   const adminContext = useContext(AdminContext);
   const [form] = Form.useForm();
 
   if (!adminContext) {
-    throw new Error('LandingAdmin must be used within an AdminProvider');
+    throw new Error("LandingAdmin must be used within an AdminProvider");
   }
 
   const { content, updateContent, saveContent } = adminContext;
@@ -18,18 +18,17 @@ const LandingAdmin: React.FC = () => {
     form.setFieldsValue(landingContent);
   }, [landingContent, form]);
 
-  const handleSave = async (values: any) => {
+  const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = {
-        ...content,
-        landing: values
-      };
+      const updatedContent = { ...content, landing: values };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Contenu de la page d\'accueil enregistré avec succès');
+      message.success("Contenu de la page d'accueil enregistré avec succès");
     } catch (error) {
-      message.error('Échec de l\'enregistrement du contenu de la page d\'accueil');
-      console.error('Save error:', error);
+      message.error(
+        "Échec de l'enregistrement du contenu de la page d'accueil"
+      );
+      console.error("Save error:", error);
     }
   };
 
@@ -48,7 +47,9 @@ const LandingAdmin: React.FC = () => {
               <Form.Item
                 name="title"
                 label="Titre"
-                rules={[{ required: true, message: 'Veuillez entrer le titre !' }]}
+                rules={[
+                  { required: true, message: "Veuillez entrer le titre !" },
+                ]}
               >
                 <Input placeholder="Bienvenue sur mon portfolio" />
               </Form.Item>
@@ -57,9 +58,14 @@ const LandingAdmin: React.FC = () => {
               <Form.Item
                 name="subtitle"
                 label="Sous-titre"
-                rules={[{ required: true, message: 'Veuillez entrer le sous-titre !' }]}
+                rules={[
+                  {
+                    required: true,
+                    message: "Veuillez entrer le sous-titre !",
+                  },
+                ]}
               >
-                <Input.TextArea 
+                <Input.TextArea
                   placeholder="Je suis un développeur passionné créant des applications belles et fonctionnelles"
                   rows={3}
                 />
@@ -69,7 +75,12 @@ const LandingAdmin: React.FC = () => {
               <Form.Item
                 name="primaryButtonText"
                 label="Texte du bouton principal"
-                rules={[{ required: true, message: 'Veuillez entrer le texte du bouton principal !' }]}
+                rules={[
+                  {
+                    required: true,
+                    message: "Veuillez entrer le texte du bouton principal !",
+                  },
+                ]}
               >
                 <Input placeholder="Voir mes projets" />
               </Form.Item>
@@ -78,7 +89,12 @@ const LandingAdmin: React.FC = () => {
               <Form.Item
                 name="secondaryButtonText"
                 label="Texte du bouton secondaire"
-                rules={[{ required: true, message: 'Veuillez entrer le texte du bouton secondaire !' }]}
+                rules={[
+                  {
+                    required: true,
+                    message: "Veuillez entrer le texte du bouton secondaire !",
+                  },
+                ]}
               >
                 <Input placeholder="Me contacter" />
               </Form.Item>

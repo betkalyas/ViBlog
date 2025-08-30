@@ -28,3 +28,54 @@
   gap: 8px;
   margin-top: 16px;
 }
+
+/* Admin Experience Timeline Styles */
+.admin-experience-timeline .ant-timeline-item-content {
+  margin: 0 0 0 calc(var(--spacing-lg) + 4px);
+  padding: var(--spacing-lg);
+  background: var(--neutral-50);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.timeline-actions {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.action-icon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.edit-icon:hover {
+  color: var(--primary-500);
+}
+
+.delete-icon:hover {
+  color: #ff4d4f;
+}
+
+/* Responsive adjustments for admin timeline */
+@media (max-width: 768px) {
+  .admin-experience-timeline .ant-timeline-item-content {
+    margin-left: calc(var(--spacing-lg) + 4px);
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-experience-timeline .ant-timeline-item {
+    padding-bottom: var(--spacing-lg);
+  }
+  
+  .admin-experience-timeline .ant-timeline-item-content {
+    margin-left: calc(var(--spacing-md) + 4px);
+    padding: var(--spacing-sm);
+  }
+}

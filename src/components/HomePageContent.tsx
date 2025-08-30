@@ -1,9 +1,9 @@
-import Landing from "./Landing";
-import About from "./About";
-import Experience from "./Experience";
-import Education from "./Education";
-import Projects from "./Projects";
-import Blog from "./Blog";
+import Landing from "./landing/Landing";
+import About from "./about/About";
+import Experience from "./experience/Experience";
+import Education from "./education/Education";
+import Projects from "./projects/Projects";
+import Blog from "./blog/Blog";
 
 const HomePageContent = () => {
   return (

@@ -1,9 +1,9 @@
-import React, { useContext } from 'react';
-import { Form, Input, Button, Card, message, Row, Col, Select, Alert } from 'antd';
-import { PlusOutlined, DeleteOutlined } from '@ant-design/icons';
-import { AdminContext } from '../contexts/AdminContext';
-import type { ExperienceItem } from '../types';
-import './AdminSection.css';
+import React, { useContext } from "react";
+import { Form, Input, Button, Card, message, Row, Col, Select } from "antd";
+import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
+import { AdminContext } from "../../contexts/AdminContext";
+import type { ExperienceItem } from "../../types";
+import "../AdminSection.css";
 
 const { Option } = Select;
 
@@ -12,39 +12,42 @@ const ExperienceAdmin: React.FC = () => {
   const [form] = Form.useForm();
 
   if (!adminContext) {
-    throw new Error('ExperienceAdmin must be used within an AdminProvider');
+    throw new Error("ExperienceAdmin must be used within an AdminProvider");
   }
 
-  const { content, updateContent, saveContent, addExperienceItem, removeExperienceItem } = adminContext;
+  const {
+    content,
+    updateContent,
+    saveContent,
+    addExperienceItem,
+    removeExperienceItem,
+  } = adminContext;
   const experienceContent = content.experience;
 
-  const handleSave = async (values: any) => {
+  const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = {
-        ...content,
-        experience: values.experience
-      };
+      const updatedContent = { ...content, experience: values.experience };
       updateContent(updatedContent);
       await saveContent();
-      message.success('Contenu de l\'expérience enregistré avec succès');
+      message.success("Contenu de l'expérience enregistré avec succès");
     } catch (error) {
-      message.error('Échec de l\'enregistrement du contenu de l\'expérience');
-      console.error('Save error:', error);
+      message.error("Échec de l'enregistrement du contenu de l'expérience");
+      console.error("Save error:", error);
     }
   };
 
   const handleAddItem = () => {
     const newItem: ExperienceItem = {
       id: Date.now().toString(),
-      title: 'Nouveau poste',
-      company: 'Nom de l\'entreprise',
-      from: '2020',
-      to: '2021',
-      city: 'Ville',
-      country: 'Pays',
-      description: 'Description du poste',
-      tags: ['Tech1', 'Tech2'],
-      icon: 'CodeOutlined'
+      title: "Nouveau poste",
+      company: "Nom de l'entreprise",
+      from: "2020",
+      to: "2021",
+      city: "Ville",
+      country: "Pays",
+      description: "Description du poste",
+      tags: ["Tech1", "Tech2"],
+      icon: "CodeOutlined",
     };
     addExperienceItem(newItem);
   };
@@ -64,18 +67,20 @@ const ExperienceAdmin: React.FC = () => {
           initialValues={{ experience: experienceContent }}
         >
           <Form.List name="experience">
-            {(fields, { add, remove }) => (
+            {(fields) => (
               <>
                 {fields.map(({ key, name, ...restField }) => (
-                  <Card 
-                    key={key} 
+                  <Card
+                    key={key}
                     className="item-card"
                     title={`Élément d'expérience ${name + 1}`}
                     extra={
-                      <Button 
-                        type="text" 
-                        icon={<DeleteOutlined />} 
-                        onClick={() => handleRemoveItem(experienceContent[name].id)}
+                      <Button
+                        type="text"
+                        icon={<DeleteOutlined />}
+                        onClick={() =>
+                          handleRemoveItem(experienceContent[name].id)
+                        }
                         danger
                       />
                     }
@@ -84,9 +89,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'title']}
+                          name={[name, "title"]}
                           label="Titre du poste"
-                          rules={[{ required: true, message: 'Veuillez entrer le titre du poste !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer le titre du poste !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Développeur Frontend" />
                         </Form.Item>
@@ -94,9 +104,15 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'company']}
+                          name={[name, "company"]}
                           label="Entreprise"
-                          rules={[{ required: true, message: 'Veuillez entrer le nom de l\'entreprise !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message:
+                                "Veuillez entrer le nom de l'entreprise !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Nom de l'entreprise" />
                         </Form.Item>
@@ -104,9 +120,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={6}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'from']}
+                          name={[name, "from"]}
                           label="De"
-                          rules={[{ required: true, message: 'Veuillez entrer l\'année de début !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer l'année de début !",
+                            },
+                          ]}
                         >
                           <Input placeholder="2022" />
                         </Form.Item>
@@ -114,9 +135,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={6}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'to']}
+                          name={[name, "to"]}
                           label="À"
-                          rules={[{ required: true, message: 'Veuillez entrer l\'année de fin !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer l'année de fin !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Présent" />
                         </Form.Item>
@@ -124,9 +150,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'city']}
+                          name={[name, "city"]}
                           label="Ville"
-                          rules={[{ required: true, message: 'Veuillez entrer la ville !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer la ville !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Casablanca" />
                         </Form.Item>
@@ -134,9 +165,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'country']}
+                          name={[name, "country"]}
                           label="Pays"
-                          rules={[{ required: true, message: 'Veuillez entrer le pays !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer le pays !",
+                            },
+                          ]}
                         >
                           <Input placeholder="Maroc" />
                         </Form.Item>
@@ -144,21 +180,37 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={24}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'description']}
+                          name={[name, "description"]}
                           label="Description"
-                          rules={[{ required: true, message: 'Veuillez entrer la description !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer la description !",
+                            },
+                          ]}
                         >
-                          <Input.TextArea rows={3} placeholder="Description du poste et responsabilités" />
+                          <Input.TextArea
+                            rows={3}
+                            placeholder="Description du poste et responsabilités"
+                          />
                         </Form.Item>
                       </Col>
                       <Col span={24}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'technologies']}
+                          name={[name, "technologies"]}
                           label="Technologies"
-                          rules={[{ required: true, message: 'Veuillez entrer les technologies !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez entrer les technologies !",
+                            },
+                          ]}
                         >
-                          <Select mode="tags" placeholder="Sélectionnez ou entrez des technologies">
+                          <Select
+                            mode="tags"
+                            placeholder="Sélectionnez ou entrez des technologies"
+                          >
                             <Option value="React">React</Option>
                             <Option value="TypeScript">TypeScript</Option>
                             <Option value="Node.js">Node.js</Option>
@@ -168,9 +220,14 @@ const ExperienceAdmin: React.FC = () => {
                       <Col span={12}>
                         <Form.Item
                           {...restField}
-                          name={[name, 'icon']}
+                          name={[name, "icon"]}
                           label="Icône"
-                          rules={[{ required: true, message: 'Veuillez sélectionner une icône !' }]}
+                          rules={[
+                            {
+                              required: true,
+                              message: "Veuillez sélectionner une icône !",
+                            },
+                          ]}
                         >
                           <Select placeholder="Sélectionnez une icône">
                             <Option value="BankOutlined">Banque</Option>
@@ -182,10 +239,10 @@ const ExperienceAdmin: React.FC = () => {
                   </Card>
                 ))}
                 <Form.Item>
-                  <Button 
-                    type="dashed" 
-                    onClick={handleAddItem} 
-                    block 
+                  <Button
+                    type="dashed"
+                    onClick={handleAddItem}
+                    block
                     icon={<PlusOutlined />}
                   >
                     Ajouter un élément d'expérience
