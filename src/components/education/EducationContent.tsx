@@ -41,8 +41,8 @@ const EducationContent = ({ isPage = false }: { isPage?: boolean }) => {
             <ClockCircleOutlined /> {item.from} - {item.to}
           </div>
           <div>
-            <h3 className="timeline-title">{item.title} - {item.subtitle}</h3>
-            {/* <p className="timeline-subtitle">{item.subtitle}</p> */}
+            <h3 className="timeline-title">{item.title}</h3>
+            <p className="timeline-subtitle">{item.subtitle}</p>
             <p className="timeline-institute-location">
               {item.institute}, {item.city}, {item.country}
             </p>

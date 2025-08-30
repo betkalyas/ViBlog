@@ -55,8 +55,8 @@ const ExperienceContent = ({ isPage = false }: { isPage?: boolean }) => {
             size="small"
             dataSource={item.tasks}
             renderItem={(task) => (
-              <List.Item>
-                <span className="timeline-task">• {task}</span>
+              <List.Item className="timeline-task-item">
+                <span className="timeline-task">{task}</span>
               </List.Item>
             )}
           />
