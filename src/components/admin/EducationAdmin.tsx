@@ -18,8 +18,8 @@ const EducationAdmin: React.FC = () => {
   const {
     content,
     addEducationItem,
+    updateEducationItem,
     removeEducationItem,
-    updateContent,
   } = adminContext;
   const educationContent = content.education || [];
 
@@ -37,14 +37,10 @@ const EducationAdmin: React.FC = () => {
     try {
       if (editingItem) {
         // Update existing item
-        const updatedEducation = educationContent.map(edu => 
-          edu.id === item.id ? item : edu
-        );
-        const updatedContent = { ...content, education: updatedEducation };
-        updateContent(updatedContent);
+        await updateEducationItem(item);
       } else {
         // Add new item
-        addEducationItem(item);
+        await addEducationItem(item);
       }
       setModalOpen(false);
       setEditingItem(undefined);
@@ -57,7 +53,7 @@ const EducationAdmin: React.FC = () => {
 
   const handleModalDelete = async (id: string) => {
     try {
-      removeEducationItem(id);
+      await removeEducationItem(id);
       setModalOpen(false);
       setEditingItem(undefined);
       message.success("Élément d'éducation supprimé avec succès");

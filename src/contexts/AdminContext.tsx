@@ -33,8 +33,10 @@ interface AdminContextType {
   saveContent: () => Promise<void>;
   updateUserProfile: (profileData: Partial<UserProfile>) => Promise<void>;
   addEducationItem: (item: EducationItem) => Promise<void>;
+  updateEducationItem: (item: EducationItem) => Promise<void>;
   removeEducationItem: (id: string) => Promise<void>;
   addExperienceItem: (item: ExperienceItem) => Promise<void>;
+  updateExperienceItem: (item: ExperienceItem) => Promise<void>;
   removeExperienceItem: (id: string) => Promise<void>;
   addProject: (project: Project) => Promise<void>;
   removeProject: (id: string) => Promise<void>;
@@ -67,8 +69,10 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     updateContent,
     saveContent,
     addEducationItem,
+    updateEducationItem,
     removeEducationItem,
     addExperienceItem,
+    updateExperienceItem,
     removeExperienceItem,
     addProject,
     removeProject,
@@ -110,8 +114,10 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     saveContent,
     updateUserProfile,
     addEducationItem,
+    updateEducationItem,
     removeEducationItem,
     addExperienceItem,
+    updateExperienceItem,
     removeExperienceItem,
     addProject,
     removeProject,

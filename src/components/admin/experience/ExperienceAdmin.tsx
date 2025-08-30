@@ -18,8 +18,8 @@ const ExperienceAdmin: React.FC = () => {
   const {
     content,
     addExperienceItem,
+    updateExperienceItem,
     removeExperienceItem,
-    setExperience,
   } = adminContext;
   const experienceContent = content.experience || [];
 
@@ -37,13 +37,10 @@ const ExperienceAdmin: React.FC = () => {
     try {
       if (editingItem) {
         // Update existing item
-        const updatedExperience = experienceContent.map(exp => 
-          exp.id === item.id ? item : exp
-        );
-        setExperience(updatedExperience);
+        await updateExperienceItem(item);
       } else {
         // Add new item
-        addExperienceItem(item);
+        await addExperienceItem(item);
       }
       setModalOpen(false);
       setEditingItem(undefined);
@@ -56,7 +53,7 @@ const ExperienceAdmin: React.FC = () => {
 
   const handleModalDelete = async (id: string) => {
     try {
-      removeExperienceItem(id);
+      await removeExperienceItem(id);
       setModalOpen(false);
       setEditingItem(undefined);
       message.success("Élément d'expérience supprimé avec succès");

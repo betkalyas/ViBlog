@@ -191,6 +191,21 @@ export const useContent = () => {
     }
   };
 
+  const updateEducationItem = async (item: EducationItem) => {
+    const currentContent = getCurrentContent();
+    const updatedEducation = currentContent.education.map(edu => 
+      edu.id === item.id ? item : edu
+    );
+    
+    setEducation(updatedEducation);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "education", item.id), item);
+    } catch (error) {
+      console.error("Error updating education item:", error);
+    }
+  };
+
   const removeEducationItem = async (id: string) => {
     const currentContent = getCurrentContent();
     const updatedEducation = currentContent.education.filter(item => item.id !== id);
@@ -214,6 +229,21 @@ export const useContent = () => {
       await setDoc(doc(db, "experience", item.id), item);
     } catch (error) {
       console.error("Error adding experience item:", error);
+    }
+  };
+
+  const updateExperienceItem = async (item: ExperienceItem) => {
+    const currentContent = getCurrentContent();
+    const updatedExperience = currentContent.experience.map(exp => 
+      exp.id === item.id ? item : exp
+    );
+    
+    setExperience(updatedExperience);
+    // Save to Firestore
+    try {
+      await setDoc(doc(db, "experience", item.id), item);
+    } catch (error) {
+      console.error("Error updating experience item:", error);
     }
   };
 
@@ -300,8 +330,10 @@ export const useContent = () => {
     updateContent,
     saveContent,
     addEducationItem,
+    updateEducationItem,
     removeEducationItem,
     addExperienceItem,
+    updateExperienceItem,
     removeExperienceItem,
     addProject,
     removeProject,
