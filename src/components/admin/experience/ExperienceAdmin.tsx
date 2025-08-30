@@ -33,16 +33,6 @@ const ExperienceAdmin: React.FC = () => {
     setModalOpen(true);
   };
 
-  const handleDeleteItem = (id: string) => {
-    try {
-      removeExperienceItem(id);
-      message.success("Élément d'expérience supprimé avec succès");
-    } catch (error) {
-      message.error("Échec de la suppression de l'élément d'expérience");
-      console.error("Delete error:", error);
-    }
-  };
-
   const handleModalOk = async (item: ExperienceItem) => {
     try {
       if (editingItem) {
@@ -98,7 +88,6 @@ const ExperienceAdmin: React.FC = () => {
         <ExperienceTimelineView 
           items={experienceContent} 
           onEdit={handleEditItem} 
-          onDelete={handleDeleteItem} 
         />
       </Card>
       

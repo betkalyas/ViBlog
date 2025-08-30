@@ -2,7 +2,6 @@ import { Timeline, List } from "antd";
 import {
   ClockCircleOutlined,
   EditOutlined,
-  DeleteOutlined,
 } from "@ant-design/icons";
 import type { ExperienceItem } from "../../../../../types";
 import "../../../AdminSection.css";
@@ -10,13 +9,11 @@ import "../../../AdminSection.css";
 interface ExperienceTimelineViewProps {
   items: ExperienceItem[];
   onEdit: (item: ExperienceItem) => void;
-  onDelete: (id: string) => void;
 }
 
 const ExperienceTimelineView = ({
   items,
   onEdit,
-  onDelete,
 }: ExperienceTimelineViewProps) => {
   const timelineItems = items
     .sort((a, b) => (b.order || 0) - (a.order || 0))
@@ -32,10 +29,6 @@ const ExperienceTimelineView = ({
                 <EditOutlined
                   className="action-icon edit-icon"
                   onClick={() => onEdit(item)}
-                />
-                <DeleteOutlined
-                  className="action-icon delete-icon"
-                  onClick={() => onDelete(item.id)}
                 />
               </div>
               <h3 className="timeline-title">{item.title}</h3>

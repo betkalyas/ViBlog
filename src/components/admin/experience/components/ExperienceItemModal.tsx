@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Form, Input, Select, Modal, Row, Col, Button, Popconfirm, Space } from "antd";
+import { Form, Input, Select, Modal, Row, Col, Button, Popconfirm } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 import type { ExperienceItem } from "../../../../../types";
 
@@ -37,6 +37,7 @@ const ExperienceItemModal = ({
         description: "",
         tasks: [""],
         tags: [],
+        order: undefined,
       });
     }
   }, [open, initialValues, form]);
@@ -48,10 +49,14 @@ const ExperienceItemModal = ({
         // Filter out empty tasks
         const filteredTasks = values.tasks?.filter((task: string) => task.trim() !== "") || [];
         
+        // Convert order to number if provided
+        const orderValue = values.order ? Number(values.order) : undefined;
+        
         // If editing an existing item, preserve the ID
         const experienceItem: ExperienceItem = {
           ...values,
           tasks: filteredTasks,
+          order: orderValue,
           id: initialValues?.id || Date.now().toString(),
         };
         onOk(experienceItem);
@@ -121,6 +126,14 @@ const ExperienceItemModal = ({
               ]}
             >
               <Input placeholder="Développeur Frontend" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              name="order"
+              label="Ordre d'affichage"
+            >
+              <Input type="number" placeholder="Numéro d'ordre (optionnel)" />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -213,16 +226,21 @@ const ExperienceItemModal = ({
                 {(fields, { add, remove }) => (
                   <>
                     {fields.map(({ key, name, ...restField }) => (
-                      <Space key={key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                      <div key={key} style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
                         <Form.Item
                           {...restField}
                           name={[name]}
                           rules={[{ required: true, message: 'Veuillez entrer une tâche !' }]}
+                          style={{ flex: 1, margin: 0 }}
                         >
                           <Input placeholder="Tâche" />
                         </Form.Item>
-                        <Button icon={<DeleteOutlined />} onClick={() => remove(name)} />
-                      </Space>
+                        <Button 
+                          icon={<DeleteOutlined />} 
+                          onClick={() => remove(name)} 
+                          style={{ marginLeft: 8 }}
+                        />
+                      </div>
                     ))}
                     <Button type="dashed" onClick={() => add()} block icon={<PlusOutlined />}>
                       Ajouter une tâche

@@ -19,7 +19,7 @@ const EducationAdmin: React.FC = () => {
     content,
     addEducationItem,
     removeEducationItem,
-    updateEducationItem,
+    updateContent,
   } = adminContext;
   const educationContent = content.education || [];
 
@@ -33,21 +33,15 @@ const EducationAdmin: React.FC = () => {
     setModalOpen(true);
   };
 
-  const handleDeleteItem = (id: string) => {
-    try {
-      removeEducationItem(id);
-      message.success("Élément d'éducation supprimé avec succès");
-    } catch (error) {
-      message.error("Échec de la suppression de l'élément d'éducation");
-      console.error("Delete error:", error);
-    }
-  };
-
   const handleModalOk = async (item: EducationItem) => {
     try {
       if (editingItem) {
         // Update existing item
-        updateEducationItem(item);
+        const updatedEducation = educationContent.map(edu => 
+          edu.id === item.id ? item : edu
+        );
+        const updatedContent = { ...content, education: updatedEducation };
+        updateContent(updatedContent);
       } else {
         // Add new item
         addEducationItem(item);
@@ -95,7 +89,6 @@ const EducationAdmin: React.FC = () => {
         <EducationTimelineView 
           items={educationContent} 
           onEdit={handleEditItem} 
-          onDelete={handleDeleteItem} 
         />
       </Card>
       

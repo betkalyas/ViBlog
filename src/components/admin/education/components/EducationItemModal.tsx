@@ -35,6 +35,7 @@ const EducationItemModal = ({
         city: "",
         country: "",
         tags: [],
+        order: undefined,
       });
     }
   }, [open, initialValues, form]);
@@ -43,9 +44,13 @@ const EducationItemModal = ({
     form
       .validateFields()
       .then((values) => {
+        // Convert order to number if provided
+        const orderValue = values.order ? Number(values.order) : undefined;
+        
         // If editing an existing item, preserve the ID
         const educationItem: EducationItem = {
           ...values,
+          order: orderValue,
           id: initialValues?.id || Date.now().toString(),
         };
         onOk(educationItem);
@@ -115,6 +120,14 @@ const EducationItemModal = ({
               ]}
             >
               <Input placeholder="Baccalaureat professionnelle energie renouvelables" />
+            </Form.Item>
+          </Col>
+          <Col span={12}>
+            <Form.Item
+              name="order"
+              label="Ordre d'affichage"
+            >
+              <Input type="number" placeholder="Numéro d'ordre (optionnel)" />
             </Form.Item>
           </Col>
           <Col span={12}>
