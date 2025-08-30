@@ -135,3 +135,16 @@
 .ant-layout-sider-collapsed .ant-menu-item .ant-tooltip {
   display: block !important;
 }
+
+/* Admin page specific styles */
+.footer-admin,
+.users-admin,
+.newsletter-admin {
+  padding: 24px;
+}
+
+.footer-admin .ant-card,
+.users-admin .ant-card,
+.newsletter-admin .ant-card {
+  margin-bottom: 24px;
+}

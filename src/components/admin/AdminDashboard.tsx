@@ -9,7 +9,10 @@ import {
   MenuFoldOutlined,
   ReadOutlined,
   RocketOutlined,
-  ToolOutlined
+  ToolOutlined,
+  DownSquareOutlined,
+  TeamOutlined,
+  MailOutlined
 } from '@ant-design/icons';
 import { AdminContext } from '../../contexts/AdminContext';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
@@ -63,6 +66,21 @@ const AdminDashboard: React.FC = () => {
       key: '/admin/blog',
       icon: <FileTextOutlined />,
       label: 'Blog',
+    },
+    {
+      key: '/admin/footer',
+      icon: <DownSquareOutlined />,
+      label: 'Pied de page',
+    },
+    {
+      key: '/admin/users',
+      icon: <TeamOutlined />,
+      label: 'Utilisateurs',
+    },
+    {
+      key: '/admin/newsletter',
+      icon: <MailOutlined />,
+      label: 'Newsletter',
     },
   ];
 

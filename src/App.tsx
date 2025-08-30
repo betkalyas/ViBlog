@@ -10,14 +10,15 @@ import HomePageContent from './components/HomePageContent';
 
 // Admin components
 import AdminDashboard from './components/admin/AdminDashboard';
-
-// Admin section components
 import LandingAdmin from './components/admin/LandingAdmin';
 import AboutAdmin from './components/admin/AboutAdmin';
 import EducationAdmin from './components/admin/EducationAdmin';
 import { ExperienceAdmin } from './components/admin';
 import ProjectsAdmin from './components/admin/ProjectsAdmin';
 import BlogAdmin from './components/admin/BlogAdmin';
+import FooterAdmin from './components/admin/footer/FooterAdmin';
+import UsersAdmin from './components/admin/users/UsersAdmin';
+import NewsletterAdmin from './components/admin/newsletter/NewsletterAdmin';
 
 // New pages
 import AboutPage from './pages/AboutPage';
@@ -111,6 +112,9 @@ function App() {
             <Route path="experience" element={<ExperienceAdmin />} />
             <Route path="projects" element={<ProjectsAdmin />} />
             <Route path="blog" element={<BlogAdmin />} />
+            <Route path="footer" element={<FooterAdmin />} />
+            <Route path="users" element={<UsersAdmin />} />
+            <Route path="newsletter" element={<NewsletterAdmin />} />
           </Route>
         </Routes>
       </Router>
