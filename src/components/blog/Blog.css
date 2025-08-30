@@ -10,18 +10,29 @@
 }
 
 .blog-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
 }
 
 .blog-title {
+  text-align: left;
   margin-bottom: var(--spacing-md);
   color: var(--text-primary);
+  position: relative;
+  padding-bottom: var(--spacing-md);
+  font-size: 2rem;
+  font-weight: 700;
 }
 
-.blog-title:after {
-  left: 50%;
-  transform: translateX(-50%);
+.blog-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--primary-500);
+  border-radius: 2px;
 }
 
 .blog-subtitle {
@@ -155,6 +166,10 @@
     padding: var(--spacing-xl);
   }
   
+  .blog-title {
+    font-size: 1.75rem;
+  }
+  
   .blog-card-cover {
     height: 160px;
   }
@@ -173,6 +188,10 @@
 @media (max-width: 480px) {
   .blog-content {
     padding: var(--spacing-lg);
+  }
+  
+  .blog-title {
+    font-size: 1.5rem;
   }
   
   .blog-card-cover {

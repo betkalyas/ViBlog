@@ -6,20 +6,21 @@
 }
 
 .education-title, .page-title {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
   color: var(--text-primary);
   position: relative;
   padding-bottom: var(--spacing-md);
+  font-size: 2rem;
+  font-weight: 700;
 }
 
 .education-title::after, .page-title::after {
   content: "";
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
+  left: 0;
+  width: 60px;
   height: 4px;
   background: var(--primary-500);
   border-radius: 2px;
@@ -116,6 +117,8 @@
   width: 20px;
   height: 20px;
   border-width: 3px;
+  left: -7px;
+  margin-top: 2px;
 }
 
 .education-timeline .ant-timeline-item-head-blue {
@@ -125,6 +128,7 @@
 
 .education-timeline .ant-timeline-item-tail {
   border-left: 3px solid var(--neutral-200);
+  left: 3px;
 }
 
 /* Hover effects for better UX */
@@ -146,8 +150,21 @@
     padding: var(--spacing-lg);
   }
   
+  .education-timeline .ant-timeline-item-head {
+    left: -7px;
+    margin-top: 2px;
+  }
+  
+  .education-timeline .ant-timeline-item-tail {
+    left: 3px;
+  }
+  
   .timeline-header {
     gap: var(--spacing-xs);
+  }
+  
+  .education-title, .page-title {
+    font-size: 1.75rem;
   }
   
   .timeline-title {
@@ -177,6 +194,19 @@
     padding: var(--spacing-md);
   }
   
+  .education-timeline .ant-timeline-item-head {
+    left: -7px;
+    margin-top: 2px;
+  }
+  
+  .education-timeline .ant-timeline-item-tail {
+    left: 3px;
+  }
+  
+  .education-title, .page-title {
+    font-size: 1.5rem;
+  }
+  
   .timeline-title {
     font-size: 1.2rem;
   }
@@ -192,9 +222,5 @@
   .timeline-tag {
     font-size: 0.8rem;
     padding: var(--spacing-xs) var(--spacing-sm);
-  }
-  
-  .education-title::after, .page-title::after {
-    width: 60px;
   }
 }

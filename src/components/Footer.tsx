@@ -1,5 +1,5 @@
-import React from 'react';
-import { Layout, Row, Col, Typography, Divider } from 'antd';
+import React, { useState } from 'react';
+import { Layout, Row, Col, Typography, Divider, Alert } from 'antd';
 import { 
   FacebookOutlined, 
   LinkedinOutlined, 
@@ -9,6 +9,7 @@ import {
   EnvironmentOutlined,
   PhoneOutlined
 } from '@ant-design/icons';
+import { useNewsletter } from '../hooks/useNewsletter';
 import './Footer.css';
 
 const { Footer: AntFooter } = Layout;
@@ -16,6 +17,20 @@ const { Title, Text } = Typography;
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+  const { isSubmitting, isSubmitted, error, subscribeToNewsletter } = useNewsletter();
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const success = await subscribeToNewsletter(email);
+    
+    if (success) {
+      // Success is handled by the hook state (isSubmitted)
+      setEmail(''); // Clear the input field
+    }
+    // Error is handled by the hook state (error)
+  };
 
   return (
     <AntFooter className="custom-footer">
@@ -110,14 +125,46 @@ const Footer = () => {
                 <Text className="newsletter-description">
                   Abonnez-vous pour recevoir les dernières nouvelles et mises à jour
                 </Text>
-                <div className="newsletter-form">
-                  <input 
-                    type="email" 
-                    placeholder="Votre email" 
-                    className="newsletter-input"
+                
+                {isSubmitted ? (
+                  <Alert
+                    message="Inscription réussie!"
+                    description="Merci pour votre inscription à la newsletter. Vous recevrez bientôt nos dernières mises à jour."
+                    type="success"
+                    showIcon
+                    className="newsletter-alert"
                   />
-                  <button className="newsletter-button">S'abonner</button>
-                </div>
+                ) : (
+                  <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+                    {error && (
+                      <Alert
+                        message="Erreur"
+                        description={error}
+                        type="error"
+                        showIcon
+                        className="newsletter-alert"
+                        closable
+                      />
+                    )}
+                    
+                    <input 
+                      type="email" 
+                      placeholder="Votre email" 
+                      className="newsletter-input"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      disabled={isSubmitting}
+                      required
+                    />
+                    <button 
+                      className="newsletter-button" 
+                      type="submit"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? 'Envoi...' : "S'abonner"}
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
           </Col>

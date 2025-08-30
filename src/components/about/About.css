@@ -15,14 +15,24 @@
 }
 
 .about-title {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-xl);
   color: var(--text-primary);
+  position: relative;
+  padding-bottom: var(--spacing-md);
+  font-size: 2rem;
+  font-weight: 700;
 }
 
-.about-title:after {
-  left: 50%;
-  transform: translateX(-50%);
+.about-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--primary-500);
+  border-radius: 2px;
 }
 
 .about-text {
@@ -70,6 +80,10 @@
     padding: var(--spacing-xl);
   }
   
+  .about-title {
+    font-size: 1.75rem;
+  }
+  
   .about-stats {
     flex-direction: column;
     align-items: center;
@@ -89,6 +103,10 @@
   
   .about-content {
     padding: var(--spacing-lg);
+  }
+  
+  .about-title {
+    font-size: 1.5rem;
   }
   
   .stat-number {
