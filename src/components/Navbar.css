@@ -3,6 +3,7 @@
   align-items: center;
   height: 100%;
   width: 100%;
+  position: relative;
 }
 
 .navbar-menu {
@@ -31,9 +32,20 @@
 }
 
 .navbar-user {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
   z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar-user {
+    /* No additional margin needed on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-user {
+    /* No additional margin needed on smaller screens */
+  }
 }

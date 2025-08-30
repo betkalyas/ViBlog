@@ -8,6 +8,9 @@
   border-radius: 50%;
   background-color: var(--neutral-100);
   transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .user-dropdown-button:hover {
@@ -46,22 +49,32 @@
   background-color: var(--neutral-100);
 }
 
-/* Responsive adjustments for small screens */
-@media (max-width: 768px) {
-  .user-dropdown-button {
-    width: 36px;
-    height: 36px;
-  }
-  
-  .user-info {
-    padding: 6px 10px;
-  }
-  
-  .user-name {
-    font-size: 0.9rem;
-  }
-  
-  .user-role {
-    font-size: 0.75rem;
-  }
+/* Consistent sizing across all screen sizes */
+.user-dropdown-button {
+  width: 40px;
+  height: 40px;
+}
+
+.user-info {
+  padding: 8px 12px;
+}
+
+.user-name {
+  font-size: 0.9rem;
+}
+
+.user-role {
+  font-size: 0.85rem;
+}
+
+/* Ensure dropdown menu doesn't go outside screen */
+.ant-dropdown {
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Prevent text wrapping in dropdown */
+.ant-dropdown-menu-item {
+  white-space: nowrap;
 }

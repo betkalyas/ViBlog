@@ -13,6 +13,7 @@ const Navbar = () => {
   return (
     <div className="navbar-container">
       <NavbarMenu />
+      <div className="header-spacer"></div>
       {showUserDropdown && (
         <div className="navbar-user">
           <UserDropdown />

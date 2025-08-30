@@ -45,7 +45,7 @@
 .navbar-container {
   display: flex;
   align-items: center;
-  width: auto;
+  width: 100%;
 }
 
 .navbar-menu {
@@ -54,13 +54,12 @@
 }
 
 .navbar-user {
-  margin-left: var(--spacing-lg);
   display: flex;
   align-items: center;
 }
 
 .header-spacer {
-  width: 40px; /* Same width as the hamburger menu to balance the layout */
+  width: 40px; /* Same width as the user dropdown to balance the layout */
 }
 
 .page-content {
@@ -96,8 +95,8 @@
     font-size: 1.2rem;
   }
   
-  .navbar-user {
-    margin-left: var(--spacing-md);
+  .header-spacer {
+    width: 36px; /* Match user dropdown size on medium screens */
   }
   
   .footer-container {
@@ -112,10 +111,12 @@
   
   .logo {
     font-size: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
   }
   
-  .navbar-user {
-    margin-left: var(--spacing-sm);
+  .header-spacer {
+    width: 32px; /* Match user dropdown size on small screens */
   }
   
   .footer-container {
