@@ -6,13 +6,16 @@ export interface LandingContent {
   secondaryButtonText: string;
 }
 
+export interface Stat {
+  number: string;
+  label: string;
+  order: number;
+}
+
 export interface AboutContent {
   title: string;
   paragraphs: string[];
-  stats: {
-    number: string;
-    label: string;
-  }[];
+  stats: Stat[];
 }
 
 // Education and Experience types
@@ -27,7 +30,7 @@ export interface EducationItem {
   to: string;
   city: string;
   country: string;
-  tages: string[];
+  tags: string[];
   icon: string;
 }
 

@@ -20,7 +20,7 @@ setPersistence(auth, browserLocalPersistence)
   });
 
 interface AdminContextType {
-  user: unknown;
+  user: import('firebase/auth').User | null;
   userProfile: UserProfile | null;
   isAdmin: boolean;
   isAnonymous: boolean;

@@ -20,7 +20,15 @@ const LandingAdmin: React.FC = () => {
 
   const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = { ...content, landing: values };
+      const updatedContent = { 
+        ...content, 
+        landing: {
+          title: values.title as string,
+          subtitle: values.subtitle as string,
+          primaryButtonText: values.primaryButtonText as string,
+          secondaryButtonText: values.secondaryButtonText as string,
+        } 
+      };
       updateContent(updatedContent);
       await saveContent();
       message.success("Contenu de la page d'accueil enregistré avec succès");

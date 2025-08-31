@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Form, Input, Select, Modal, Row, Col, Button, Popconfirm } from "antd";
-import type { EducationItem } from "../../../../../types";
+import type { EducationItem } from "../../../../types";
 
 /**
  * Modal for adding, editing, or deleting an education item

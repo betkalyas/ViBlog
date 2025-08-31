@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Form, Input, Select, Modal, Row, Col, Button, Popconfirm } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
-import type { ExperienceItem } from "../../../../../types";
+import type { ExperienceItem } from "../../../../types";
 
 /**
  * Modal for adding, editing, or deleting an experience item

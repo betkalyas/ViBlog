@@ -26,7 +26,11 @@ const AboutAdmin: React.FC = () => {
     try {
       const updatedContent = {
         ...content,
-        about: values,
+        about: {
+          title: values.title as string,
+          paragraphs: values.paragraphs as string[],
+          stats: values.stats as { number: string; label: string; order: number }[],
+        },
       };
       updateContent(updatedContent);
       await saveContent();
@@ -63,59 +67,27 @@ const AboutAdmin: React.FC = () => {
                 <Input placeholder="À propos de moi" />
               </Form.Item>
             </Col>
-            {aboutContent.paragraphs.map((_, index) => (
-              <Col span={24} key={index}>
-                <Form.Item
-                  name={["paragraphs", index]}
-                  label={`Paragraphe ${index + 1}`}
-                  rules={[
-                    {
-                      required: true,
-                      message: `Veuillez entrer le paragraphe ${index + 1} !`,
-                    },
-                  ]}
-                >
-                  <Input.TextArea rows={4} />
-                </Form.Item>
-              </Col>
-            ))}
             <Col span={24}>
-              <h3>Statistiques</h3>
+              <Form.Item
+                name="paragraphs"
+                label="Paragraphes"
+                rules={[
+                  {
+                    required: true,
+                    message: "Veuillez entrer au moins un paragraphe !",
+                  },
+                ]}
+              >
+                <Input.TextArea
+                  placeholder="Description de vous-même"
+                  autoSize={{ minRows: 4, maxRows: 10 }}
+                />
+              </Form.Item>
             </Col>
-            {aboutContent.stats.map((_, index) => (
-              <Col span={8} key={index}>
-                <Card size="small" title={`Statistique ${index + 1}`}>
-                  <Form.Item
-                    name={["stats", index, "number"]}
-                    label="Nombre"
-                    rules={[
-                      {
-                        required: true,
-                        message: "Veuillez entrer le nombre !",
-                      },
-                    ]}
-                  >
-                    <Input placeholder="50+" />
-                  </Form.Item>
-                  <Form.Item
-                    name={["stats", index, "label"]}
-                    label="Libellé"
-                    rules={[
-                      {
-                        required: true,
-                        message: "Veuillez entrer le libellé !",
-                      },
-                    ]}
-                  >
-                    <Input placeholder="Projets" />
-                  </Form.Item>
-                </Card>
-              </Col>
-            ))}
           </Row>
           <Form.Item>
             <Button type="primary" htmlType="submit">
-              Enregistrer les modifications
+              Enregistrer
             </Button>
           </Form.Item>
         </Form>

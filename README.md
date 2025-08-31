@@ -110,3 +110,51 @@ This project is configured for Firebase hosting. To deploy your ViBlog:
    ```
 
 The deployment will build the project and upload it to Firebase hosting. Your ViBlog will be available at `https://your-project-id.firebaseapp.com`
+
+## GitHub Actions Deployment Pipeline
+
+This project includes a GitHub Actions workflow for automatic deployment to Firebase Hosting:
+
+1. **Workflow File**: `.github/workflows/deploy.yml`
+2. **Trigger**: Automatically deploys on pushes to `main` or `master` branches
+3. **Process**: 
+   - Checks out code
+   - Sets up Node.js environment
+   - Installs dependencies
+   - Builds the project
+   - Deploys to Firebase Hosting
+
+### Setting Up GitHub Actions
+
+1. Generate a Firebase service account key in Firebase Console
+2. Add the following secrets to your GitHub repository:
+   - `FIREBASE_SERVICE_ACCOUNT`: Firebase service account JSON
+   - `VITE_FIREBASE_API_KEY`: Your Firebase API key
+   - `VITE_FIREBASE_AUTH_DOMAIN`: Your Firebase auth domain
+   - `VITE_FIREBASE_PROJECT_ID`: Your Firebase project ID
+   - `VITE_FIREBASE_STORAGE_BUCKET`: Your Firebase storage bucket
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`: Your Firebase messaging sender ID
+   - `VITE_FIREBASE_APP_ID`: Your Firebase app ID
+   - `VITE_FIREBASE_MEASUREMENT_ID`: Your Firebase measurement ID
+
+The pipeline will automatically deploy your ViBlog whenever you push changes to your main branch!
+
+## Firestore Security Rules
+
+The application implements role-based access control with the following permissions:
+
+- **Anonymous Users**: Can read all public content (portfolio data, blog posts, etc.)
+- **Registered Users**: Can read all public content 
+- **Admin Users**: Can read all public content AND read/write/update/delete in admin views
+
+The security rules are defined in `firestore.rules` and include:
+- Public content collections (content, education, experience, projects, blog) are readable by everyone
+- Write access to content collections is restricted to admin users only
+- Newsletter subscriptions can be created by anyone but only admins can read/manage them
+- User profiles can only be read/written by the user themselves or admins
+- Admin and editor lists are only accessible by admins
+
+To deploy the security rules:
+```bash
+firebase deploy --only firestore
+```

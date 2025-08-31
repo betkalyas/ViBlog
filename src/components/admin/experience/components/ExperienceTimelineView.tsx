@@ -3,7 +3,7 @@ import {
   ClockCircleOutlined,
   EditOutlined,
 } from "@ant-design/icons";
-import type { ExperienceItem } from "../../../../../types";
+import type { ExperienceItem } from "../../../../types";
 import "../../../AdminSection.css";
 
 interface ExperienceTimelineViewProps {

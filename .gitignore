@@ -15,6 +15,7 @@ dist-ssr
 # Firebase config (do not commit actual config values)
 .env.local
 .env.production
+firebase-service-account.json
 
 # Editor directories and files
 .vscode/*

@@ -3,7 +3,7 @@ import {
   ClockCircleOutlined,
   EditOutlined,
 } from "@ant-design/icons";
-import type { EducationItem } from "../../../../../types";
+import type { EducationItem } from "../../../../types";
 import "../../../AdminSection.css";
 
 interface EducationTimelineViewProps {

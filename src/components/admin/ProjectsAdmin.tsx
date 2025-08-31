@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Form, Input, Button, Card, message, Row, Col, Select } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 import { AdminContext } from "../../contexts/AdminContext";
+import type { Project } from "../../types";
 import "../AdminSection.css";
 
 const ProjectsAdmin: React.FC = () => {
@@ -18,7 +19,7 @@ const ProjectsAdmin: React.FC = () => {
 
   const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = { ...content, projects: values.projects };
+      const updatedContent = { ...content, projects: values.projects as Project[] };
       updateContent(updatedContent);
       await saveContent();
       message.success("Contenu des projets enregistré avec succès");
@@ -31,6 +32,7 @@ const ProjectsAdmin: React.FC = () => {
   const handleAddProject = () => {
     const newProject = {
       id: Date.now().toString(),
+      order: 0,
       title: "Nouveau projet",
       description: "Description du projet",
       tags: ["React", "TypeScript"],

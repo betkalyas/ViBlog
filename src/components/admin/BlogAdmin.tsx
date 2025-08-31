@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Form, Input, Button, Card, message, Row, Col } from "antd";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 import { AdminContext } from "../../contexts/AdminContext";
+import type { BlogPost } from "../../types";
 import "../AdminSection.css";
 
 const BlogAdmin: React.FC = () => {
@@ -18,7 +19,7 @@ const BlogAdmin: React.FC = () => {
 
   const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = { ...content, blog: values.blog };
+      const updatedContent = { ...content, blog: values.blog as BlogPost[] };
       updateContent(updatedContent);
       await saveContent();
       message.success("Contenu du blog enregistré avec succès");
@@ -31,12 +32,13 @@ const BlogAdmin: React.FC = () => {
   const handleAddPost = () => {
     const newPost = {
       id: Date.now().toString(),
+      order: 0,
       title: "Nouvel article de blog",
       description: "Brève description de votre article",
       date: "Mois JJ, AAAA",
       author: "Votre nom",
       readTime: "5 min de lecture",
-      category: "Technologie",
+      category: ["Technologie"],
     };
     addBlogPost(newPost);
   };

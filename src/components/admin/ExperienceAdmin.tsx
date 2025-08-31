@@ -26,7 +26,7 @@ const ExperienceAdmin: React.FC = () => {
 
   const handleSave = async (values: Record<string, unknown>) => {
     try {
-      const updatedContent = { ...content, experience: values.experience };
+      const updatedContent = { ...content, experience: values.experience as ExperienceItem[] };
       updateContent(updatedContent);
       await saveContent();
       message.success("Contenu de l'expérience enregistré avec succès");
@@ -39,6 +39,7 @@ const ExperienceAdmin: React.FC = () => {
   const handleAddItem = () => {
     const newItem: ExperienceItem = {
       id: Date.now().toString(),
+      order: 0,
       title: "Nouveau poste",
       company: "Nom de l'entreprise",
       from: "2020",
@@ -46,6 +47,7 @@ const ExperienceAdmin: React.FC = () => {
       city: "Ville",
       country: "Pays",
       description: "Description du poste",
+      tasks: [],
       tags: ["Tech1", "Tech2"],
       icon: "CodeOutlined",
     };

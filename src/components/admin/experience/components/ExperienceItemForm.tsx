@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Form, Input, Select, Modal, Row, Col } from "antd";
-import type { ExperienceItem } from "../../../../../types";
+import type { ExperienceItem } from "../../../../types";
 
 /**
  * Modal form for adding a new experience item
