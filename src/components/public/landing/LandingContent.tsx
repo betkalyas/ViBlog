@@ -27,7 +27,7 @@ const LandingContent = ({ isPage = false }: { isPage?: boolean }) => {
   return (
     <div className={isPage ? "page-content" : "landing-content"}>
       <Row justify="center" align="middle">
-        <Col xs={22} sm={20} md={16} lg={12}>
+        <Col xs={24} sm={22} md={20} lg={18} xl={16}> {/* Increased column sizes for bigger container */}
           <div className="landing-text">
             <LandingTitle title={landingContent.title} />
             <Paragraph className="landing-subtitle">
