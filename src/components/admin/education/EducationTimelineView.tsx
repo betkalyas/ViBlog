@@ -4,7 +4,7 @@ import {
   EditOutlined,
 } from "@ant-design/icons";
 import type { EducationItem } from "../../../types";
-import "../../AdminSection.css";
+import "../AdminSection.css";
 
 interface EducationTimelineViewProps {
   items: EducationItem[];

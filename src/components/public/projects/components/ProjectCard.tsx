@@ -1,6 +1,6 @@
 import { Card, Tag } from "antd";
 import { GithubOutlined, LinkOutlined } from "@ant-design/icons";
-import type { Project } from "../../../types";
+import type { Project } from "../../../../types";
 
 const { Meta } = Card;
 
@@ -47,7 +47,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <>
             <p className="project-description">{project.description}</p>
             <div className="project-tags">
-              {project.tags.map((tag, index) => (
+              {project.tags.map((tag: string, index: number) => (
                 <Tag color="blue" key={index}>
                   {tag}
                 </Tag>

@@ -84,7 +84,7 @@ const Footer = () => {
               </Text>
               <div className="social-links">
                 <a 
-                  href="https://linkedin.com" 
+                  href="https://www.linkedin.com/in/yassinelakteb/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="social-link"
@@ -93,7 +93,7 @@ const Footer = () => {
                   <LinkedinFilled />
                 </a>
                 <a 
-                  href="https://github.com" 
+                  href="https://github.com/betkalyas" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="social-link"
@@ -111,7 +111,7 @@ const Footer = () => {
                   <TwitterCircleFilled />
                 </a>
                 <a 
-                  href="https://facebook.com" 
+                  href="https://www.facebook.com/Betkal" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="social-link"

@@ -3,6 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "yassinelakteb",
     "public": "dist",
     "ignore": [
       "firebase.json",
