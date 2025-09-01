@@ -1,9 +1,9 @@
 import React, { useContext, useState } from "react";
 import { Button, Card, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { AdminContext } from "../../../contexts/AdminContext";
-import type { ExperienceItem } from "../../../types";
-import "../../AdminSection.css";
+import { AdminContext } from "../../contexts/AdminContext";
+import type { ExperienceItem } from "../../types";
+import "../AdminSection.css";
 import { ExperienceItemModal, ExperienceTimelineView } from "./components";
 
 const ExperienceAdmin: React.FC = () => {

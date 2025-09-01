@@ -1,0 +1,47 @@
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+  margin: 0 10px;
+}
+
+.theme-toggle-switch {
+  background-color: var(--primary-500) !important;
+}
+
+.theme-toggle-switch:hover {
+  background-color: var(--primary-600) !important;
+}
+
+.ant-switch-checked {
+  background-color: var(--primary-500) !important;
+}
+
+.ant-switch-checked:hover {
+  background-color: var(--primary-600) !important;
+}
+
+/* Dark theme specific styles */
+:root.dark-theme .theme-toggle-switch {
+  background-color: var(--primary-600) !important;
+}
+
+:root.dark-theme .theme-toggle-switch:hover {
+  background-color: var(--primary-500) !important;
+}
+
+:root.dark-theme .ant-switch-checked {
+  background-color: var(--primary-600) !important;
+}
+
+:root.dark-theme .ant-switch-checked:hover {
+  background-color: var(--primary-500) !important;
+}
+
+/* Ensure the switch is visible in both themes */
+.ant-switch {
+  background-color: var(--neutral-300) !important;
+}
+
+:root.dark-theme .ant-switch {
+  background-color: var(--neutral-600) !important;
+}

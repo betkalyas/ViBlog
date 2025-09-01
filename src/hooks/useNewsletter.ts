@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { collection, addDoc, query, where, getDocs } from "firebase/firestore";
 import { db } from "../firebase";
+
+// Import Firebase functions dynamically when needed
+const getFirebaseFirestoreFunctions = async () => {
+  const { collection, addDoc, query, where, getDocs } = await import('firebase/firestore');
+  return { collection, addDoc, query, where, getDocs };
+};
 
 interface NewsletterSubscription {
   email: string;
@@ -30,6 +35,8 @@ export const useNewsletter = () => {
         throw new Error("Veuillez entrer une adresse email valide.");
       }
 
+      const { collection, query, where, getDocs, addDoc } = await getFirebaseFirestoreFunctions();
+      
       // Check if email already exists in newsletter collection
       const q = query(
         collection(db, "newsletter"),
@@ -57,9 +64,7 @@ export const useNewsletter = () => {
       return true;
     } catch (err) {
       const errorMessage =
-        err instanceof Error
-          ? err.message
-          : "Une erreur est survenue lors de l'inscription.";
+        err instanceof Error ? err.message : "Une erreur inconnue s'est produite.";
       setError(errorMessage);
       return false;
     } finally {

@@ -1,0 +1,25 @@
+.landing-content-view {
+  margin-bottom: 24px;
+}
+
+.landing-content-preview {
+  text-align: center;
+  padding: 24px;
+}
+
+.landing-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 24px !important;
+}
+
+.landing-buttons-preview {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.preview-button {
+  min-width: 120px;
+}

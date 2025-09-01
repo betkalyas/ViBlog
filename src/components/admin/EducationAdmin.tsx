@@ -3,8 +3,8 @@ import { Button, Card, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { AdminContext } from "../../contexts/AdminContext";
 import type { EducationItem } from "../../types";
-import "../AdminSection.css";
-import { EducationItemModal, EducationTimelineView } from "./education/components";
+import "./AdminSection.css";
+import { EducationItemModal, EducationTimelineView } from "./education";
 
 const EducationAdmin: React.FC = () => {
   const adminContext = useContext(AdminContext);

@@ -1,7 +1,7 @@
-export { default as PageLayout } from './PageLayout';
-export { default as UserProfile } from './UserProfile';
-export { default as Navbar } from './Navbar';
-export { default as NavbarMenu } from './NavbarMenu';
-export { default as UserDropdown } from './UserDropdown';
-export { default as HomePageContent } from './HomePageContent';
-export { default as Footer } from './Footer';
+export { default as PageLayout } from './public/PageLayout';
+export { default as UserProfile } from './public/UserProfile';
+export { default as Navbar } from './reusable/Navbar';
+export { default as NavbarMenu } from './reusable/NavbarMenu';
+export { default as UserDropdown } from './reusable/UserDropdown';
+export { default as HomePageContent } from './public/HomePageContent';
+export { default as Footer } from './reusable/Footer';

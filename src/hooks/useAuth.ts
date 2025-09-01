@@ -1,9 +1,18 @@
 import { useState, useEffect } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { auth, googleProvider, db } from '../firebase';
 import type { User } from 'firebase/auth';
 import type { UserProfile } from '../types';
+
+// Import Firebase functions dynamically when needed
+const getFirebaseAuthFunctions = async () => {
+  const { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously } = await import('firebase/auth');
+  return { onAuthStateChanged, signInWithPopup, signOut, signInAnonymously };
+};
+
+const getFirebaseFirestoreFunctions = async () => {
+  const { doc, getDoc, setDoc, updateDoc } = await import('firebase/firestore');
+  return { doc, getDoc, setDoc, updateDoc };
+};
 
 export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -14,6 +23,7 @@ export const useAuth = () => {
 
   // Function to create or update user profile
   const createUserProfile = async (user: User): Promise<UserProfile> => {
+    const { doc, getDoc, setDoc, updateDoc } = await getFirebaseFirestoreFunctions();
     const userDocRef = doc(db, "users", user.uid);
     const userDoc = await getDoc(userDocRef);
     
@@ -61,37 +71,48 @@ export const useAuth = () => {
 
   // Check auth state
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setUser(user);
-        setIsAnonymous(user.isAnonymous || false);
-        
-        // Create or update user profile
-        try {
-          const profile = await createUserProfile(user);
-          setUserProfile(profile);
+    let unsubscribe: () => void;
+    
+    getFirebaseAuthFunctions().then(({ onAuthStateChanged }) => {
+      unsubscribe = onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          setUser(user);
+          setIsAnonymous(user.isAnonymous || false);
           
-          // Set role flags based on profile
-          setIsAdmin(profile.role === 'admin');
-        } catch (error) {
-          console.error("Error creating user profile:", error);
+          // Create or update user profile
+          try {
+            const profile = await createUserProfile(user);
+            setUserProfile(profile);
+            
+            // Check if user is admin
+            setIsAdmin(profile.role === 'admin');
+          } catch (error) {
+            console.error("Error creating user profile:", error);
+          }
+        } else {
+          setUser(null);
           setUserProfile(null);
           setIsAdmin(false);
+          setIsAnonymous(false);
         }
-      } else {
-        setUser(null);
-        setUserProfile(null);
-        setIsAdmin(false);
-        setIsAnonymous(false);
-      }
+        setIsLoading(false);
+      });
+    }).catch((error) => {
+      console.error("Error importing Firebase auth functions:", error);
       setIsLoading(false);
     });
 
-    return () => unsubscribe();
+    // Cleanup subscription on unmount
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
   }, []);
 
   const loginWithGoogle = async () => {
     try {
+      const { signInWithPopup } = await getFirebaseAuthFunctions();
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
       console.error("Error signing in with Google:", error);
@@ -100,6 +121,7 @@ export const useAuth = () => {
 
   const loginAnonymously = async () => {
     try {
+      const { signInAnonymously } = await getFirebaseAuthFunctions();
       await signInAnonymously(auth);
     } catch (error) {
       console.error("Error signing in anonymously:", error);
@@ -108,9 +130,31 @@ export const useAuth = () => {
 
   const logout = async () => {
     try {
+      const { signOut } = await getFirebaseAuthFunctions();
       await signOut(auth);
     } catch (error) {
       console.error("Error signing out:", error);
+    }
+  };
+
+  const updateUserProfile = async (profileData: Partial<UserProfile>) => {
+    if (!user) return;
+    
+    try {
+      const { doc, updateDoc } = await getFirebaseFirestoreFunctions();
+      const userDocRef = doc(db, "users", user.uid);
+      await updateDoc(userDocRef, profileData);
+      
+      // Update local state
+      if (userProfile) {
+        setUserProfile({
+          ...userProfile,
+          ...profileData
+        });
+      }
+    } catch (error) {
+      console.error("Error updating user profile:", error);
+      throw error;
     }
   };
 
@@ -122,6 +166,7 @@ export const useAuth = () => {
     isLoading,
     loginWithGoogle,
     loginAnonymously,
-    logout
+    logout,
+    updateUserProfile
   };
 };

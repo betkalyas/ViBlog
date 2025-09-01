@@ -60,7 +60,8 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
     isLoading,
     loginWithGoogle,
     loginAnonymously,
-    logout
+    logout,
+    updateUserProfile: authUpdateUserProfile
   } = useAuth();
 
   const {
@@ -93,11 +94,12 @@ export const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {
   }, [isLoading, loadContentFromFirestore]);
 
   const updateUserProfile = async (profileData: Partial<UserProfile>) => {
-    // This function would need to be moved to useAuth hook
-    // For now, we'll keep it here but it should be refactored
-    console.warn("updateUserProfile needs to be implemented in useAuth hook");
-    // Use profileData to avoid unused variable warning
-    console.log(profileData);
+    try {
+      await authUpdateUserProfile(profileData);
+    } catch (error) {
+      console.error("Error updating user profile:", error);
+      throw error;
+    }
   };
 
   const value = {

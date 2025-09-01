@@ -1,12 +1,4 @@
 import { useState, useCallback } from 'react';
-import { 
-  doc, 
-  getDoc, 
-  setDoc, 
-  collection, 
-  getDocs, 
-  deleteDoc 
-} from 'firebase/firestore';
 import { db } from '../firebase';
 import type { 
   LandingContent, 
@@ -17,6 +9,12 @@ import type {
   BlogPost,
   ViBlogContent
 } from '../types';
+
+// Import Firebase functions dynamically when needed
+const getFirebaseFunctions = async () => {
+  const { doc, getDoc, setDoc, collection, getDocs, deleteDoc } = await import('firebase/firestore');
+  return { doc, getDoc, setDoc, collection, getDocs, deleteDoc };
+};
 
 // Default content (empty)
 const defaultLandingContent: LandingContent = {
@@ -48,6 +46,8 @@ export const useContent = () => {
   // Load content from Firestore
   const loadContentFromFirestore = useCallback(async () => {
     try {
+      const { doc, getDoc, collection, getDocs } = await getFirebaseFunctions();
+      
       // Load landing content
       const landingDoc = await getDoc(doc(db, "content", "landing"));
       if (landingDoc.exists()) {
@@ -117,6 +117,7 @@ export const useContent = () => {
   // Save all content to Firestore
   const saveContent = async () => {
     try {
+      const { doc, setDoc, collection, getDocs, deleteDoc } = await getFirebaseFunctions();
       const currentContent = getCurrentContent();
       
       // Save landing content
@@ -185,6 +186,7 @@ export const useContent = () => {
     setEducation(updatedEducation);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "education", item.id), item);
     } catch (error) {
       console.error("Error adding education item:", error);
@@ -200,6 +202,7 @@ export const useContent = () => {
     setEducation(updatedEducation);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "education", item.id), item);
     } catch (error) {
       console.error("Error updating education item:", error);
@@ -213,6 +216,7 @@ export const useContent = () => {
     setEducation(updatedEducation);
     // Remove from Firestore
     try {
+      const { doc, deleteDoc } = await getFirebaseFunctions();
       await deleteDoc(doc(db, "education", id));
     } catch (error) {
       console.error("Error removing education item:", error);
@@ -226,6 +230,7 @@ export const useContent = () => {
     setExperience(updatedExperience);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "experience", item.id), item);
     } catch (error) {
       console.error("Error adding experience item:", error);
@@ -241,6 +246,7 @@ export const useContent = () => {
     setExperience(updatedExperience);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "experience", item.id), item);
     } catch (error) {
       console.error("Error updating experience item:", error);
@@ -279,6 +285,7 @@ export const useContent = () => {
     setProjects(updatedProjects);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "projects", project.id), project);
     } catch (error) {
       console.error("Error adding project:", error);
@@ -292,6 +299,7 @@ export const useContent = () => {
     setProjects(updatedProjects);
     // Remove from Firestore
     try {
+      const { doc, deleteDoc } = await getFirebaseFunctions();
       await deleteDoc(doc(db, "projects", id));
     } catch (error) {
       console.error("Error removing project:", error);
@@ -305,6 +313,7 @@ export const useContent = () => {
     setBlog(updatedBlog);
     // Save to Firestore
     try {
+      const { doc, setDoc } = await getFirebaseFunctions();
       await setDoc(doc(db, "blog", post.id), post);
     } catch (error) {
       console.error("Error adding blog post:", error);
@@ -318,6 +327,7 @@ export const useContent = () => {
     setBlog(updatedBlog);
     // Remove from Firestore
     try {
+      const { doc, deleteDoc } = await getFirebaseFunctions();
       await deleteDoc(doc(db, "blog", id));
     } catch (error) {
       console.error("Error removing blog post:", error);

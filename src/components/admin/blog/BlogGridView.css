@@ -1,0 +1,7 @@
+.blog-grid-view {
+  margin-top: 16px;
+}
+
+.blog-grid-view .ant-list-items {
+  row-gap: 24px;
+}

@@ -1,7 +1,7 @@
 import { Row, Col } from 'antd';
 import { useLocation } from 'react-router-dom';
-import PageLayout from '../components/PageLayout';
-import EducationContent from '../components/education/EducationContent';
+import PageLayout from '../components/public/PageLayout';
+import EducationContent from '../components/public/education/EducationContent';
 import './Page.css';
 
 const EducationPage = () => {

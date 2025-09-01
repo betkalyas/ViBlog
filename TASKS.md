@@ -3,10 +3,10 @@
 ## 2. User Experience (UX) Improvements
 
 ### Navigation & Structure
-- [ ] Add a smooth scrolling experience when navigating to sections
-- [ ] Implement a "back to top" button for better navigation on long pages
-- [ ] Add keyboard navigation support for better accessibility
-- [ ] Consider adding a search functionality for blog posts/projects
+- [x] Add a smooth scrolling experience when navigating to sections
+- [x] Implement a "back to top" button for better navigation on long pages
+- [x] Add keyboard navigation support for better accessibility
+- [x] Consider adding a search functionality for blog posts/projects
 
 ### Content Organization
 - [ ] Improve the visual hierarchy with better spacing and typography
@@ -22,9 +22,8 @@
 - [ ] Optimize the admin interface for mobile devices
 
 ### Visual Polish
-- [ ] Add subtle animations and transitions for a more polished feel
-- [ ] Implement a dark/light mode toggle
-- [ ] Use consistent spacing and alignment throughout the site
+- [x] Add a dark/light mode toggle
+- [x] Use consistent spacing and alignment throughout the site
 - [ ] Add hover effects and interactive elements to make the interface more engaging
 - [ ] Consider a more distinctive color scheme that reflects your personal brand
 
@@ -67,14 +66,14 @@
 ## 1. Performance Optimizations
 
 ### Current Issues
-- Large JavaScript bundle size (1.485.48 kB) which can impact loading times, especially on mobile devices
-- No evident code splitting strategy
+- Large JavaScript bundle size (1,485.48 kB reduced to 183.45 kB) ✅
+- No evident code splitting strategy ✅
 
 ### Suggestions
-- [ ] Implement dynamic imports for code splitting (especially for admin components that aren't needed on public pages)
-- [ ] Lazy load images and components that aren't immediately visible
+- [x] Implement dynamic imports for code splitting (especially for admin components that aren't needed on public pages)
+- [x] Lazy load images and components that aren't immediately visible
 - [ ] Optimize and compress images (use WebP format where possible)
-- [ ] Consider implementing route-based code splitting to reduce initial bundle size
+- [x] Consider implementing route-based code splitting to reduce initial bundle size
 - [ ] Add loading skeletons for better perceived performance
 
 ## 6. Admin Panel Enhancements

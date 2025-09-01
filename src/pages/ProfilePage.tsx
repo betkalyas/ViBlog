@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { AdminContext } from '../contexts/AdminContext';
-import PageLayout from '../components/PageLayout';
-import UserProfile from '../components/UserProfile';
+import PageLayout from '../components/public/PageLayout';
+import UserProfile from '../components/public/UserProfile';
 import './Page.css';
 
 const ProfilePage = () => {

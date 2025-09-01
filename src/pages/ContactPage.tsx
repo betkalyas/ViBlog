@@ -1,6 +1,6 @@
 import { Row, Col, Typography } from 'antd';
 import { useLocation } from 'react-router-dom';
-import PageLayout from '../components/PageLayout';
+import PageLayout from '../components/public/PageLayout';
 import ContactInfo from './components/ContactInfo';
 import ContactForm from './components/ContactForm';
 import './Page.css';

@@ -1,9 +1,9 @@
-import React, { useContext } from 'react';
-import { Layout, Menu, Button } from 'antd';
-import { 
-  HomeOutlined, 
-  UserOutlined, 
-  FolderOpenOutlined, 
+import React, { useContext } from "react";
+import { Layout, Menu, Button } from "antd";
+import {
+  HomeOutlined,
+  UserOutlined,
+  FolderOpenOutlined,
   FileTextOutlined,
   MenuUnfoldOutlined,
   MenuFoldOutlined,
@@ -12,12 +12,12 @@ import {
   ToolOutlined,
   DownSquareOutlined,
   TeamOutlined,
-  MailOutlined
-} from '@ant-design/icons';
-import { AdminContext } from '../../contexts/AdminContext';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import UserDropdown from '../UserDropdown';
-import './AdminDashboard.css';
+  MailOutlined,
+} from "@ant-design/icons";
+import { AdminContext } from "../../contexts/AdminContext";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import UserDropdown from "../reusable/UserDropdown";
+import "./AdminDashboard.css";
 
 const { Header, Sider, Content } = Layout;
 
@@ -28,59 +28,59 @@ const AdminDashboard: React.FC = () => {
   const [collapsed, setCollapsed] = React.useState(false);
 
   if (!adminContext) {
-    throw new Error('AdminDashboard must be used within an AdminProvider');
+    throw new Error("AdminDashboard must be used within an AdminProvider");
   }
 
   const menuItems = [
     {
-      key: '/admin',
+      key: "/admin",
       icon: <HomeOutlined />,
-      label: 'Tableau de bord',
+      label: "Tableau de bord",
     },
     {
-      key: '/admin/landing',
+      key: "/admin/landing",
       icon: <RocketOutlined />,
-      label: 'Page d\'accueil',
+      label: "Page d'accueil",
     },
     {
-      key: '/admin/about',
+      key: "/admin/about",
       icon: <UserOutlined />,
-      label: 'À propos',
+      label: "À propos",
     },
     {
-      key: '/admin/education',
+      key: "/admin/education",
       icon: <ReadOutlined />,
-      label: 'Éducation',
+      label: "Éducation",
     },
     {
-      key: '/admin/experience',
+      key: "/admin/experience",
       icon: <ToolOutlined />,
-      label: 'Expérience',
+      label: "Expérience",
     },
     {
-      key: '/admin/projects',
+      key: "/admin/projects",
       icon: <FolderOpenOutlined />,
-      label: 'Projets',
+      label: "Projets",
     },
     {
-      key: '/admin/blog',
+      key: "/admin/blog",
       icon: <FileTextOutlined />,
-      label: 'Blog',
+      label: "Blog",
     },
     {
-      key: '/admin/footer',
+      key: "/admin/footer",
       icon: <DownSquareOutlined />,
-      label: 'Pied de page',
+      label: "Pied de page",
     },
     {
-      key: '/admin/users',
+      key: "/admin/users",
       icon: <TeamOutlined />,
-      label: 'Utilisateurs',
+      label: "Utilisateurs",
     },
     {
-      key: '/admin/newsletter',
+      key: "/admin/newsletter",
       icon: <MailOutlined />,
-      label: 'Newsletter',
+      label: "Newsletter",
     },
   ];
 
@@ -90,17 +90,15 @@ const AdminDashboard: React.FC = () => {
 
   return (
     <Layout className="admin-dashboard">
-      <Sider 
-        trigger={null} 
-        collapsible 
+      <Sider
+        trigger={null}
+        collapsible
         collapsed={collapsed}
         width={250}
         collapsedWidth={80}
         className="admin-sider custom-sider"
       >
-        <div className="logo custom-logo">
-          {collapsed ? 'VB' : 'ViBlog'}
-        </div>
+        <div className="logo custom-logo">{collapsed ? "VB" : "ViBlog"}</div>
         <Menu
           theme="dark"
           mode="inline"
@@ -118,7 +116,7 @@ const AdminDashboard: React.FC = () => {
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
             onClick={() => setCollapsed(!collapsed)}
             style={{
-              fontSize: '16px',
+              fontSize: "16px",
               width: 64,
               height: 64,
             }}
@@ -129,9 +127,7 @@ const AdminDashboard: React.FC = () => {
             </div>
           </div>
         </Header>
-        <Content
-          className="admin-content custom-content"
-        >
+        <Content className="admin-content custom-content">
           <Outlet />
         </Content>
       </Layout>
